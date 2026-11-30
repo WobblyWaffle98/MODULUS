@@ -785,6 +785,31 @@ button{border-radius:6px}
 .wl.on{background:var(--p2);box-shadow:inset 0 -2px var(--ac)}.wl.sp{cursor:default;flex-basis:130px}
 .lvt{width:100%;border-collapse:collapse;font-size:12px}.lvt td{padding:4px 0;border-bottom:1px solid var(--ln)}
 .lvt td:nth-child(2){text-align:right;font-family:var(--sf)}.lvt td:nth-child(3){text-align:right;padding-left:8px;font-size:11px}
+
+/* ---- Desk layout v2: authoritative layout, declutter ---- */
+header{align-items:center;padding:10px 20px;background:var(--p)}
+.head-l{align-items:center;gap:24px}.tick{align-items:baseline;gap:12px}.tick #inst{order:-1;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.strip{padding:6px 20px;background:var(--bg)}.strip .sel2{order:-1}.strip #perf{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#app-tabs{padding:0 20px}.panel-index,.panel-subtitle{display:none}
+.card{border-top:1px solid var(--ln)}
+#monitor-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:12px;padding:12px 16px 24px;overflow:auto}
+#monitor-view .card{min-height:0;overflow:visible;padding:14px 16px;gap:10px;border-radius:4px}
+#monitor-view #chart-card{grid-column:1/span 8;grid-row:1;min-height:440px}
+#monitor-view #snap{grid-column:9/span 4;grid-row:1}
+#monitor-view #rules{grid-column:1/span 8;grid-row:2}
+#monitor-view #alerts{grid-column:9/span 4;grid-row:2}
+#monitor-view .box{flex:1;min-height:340px}
+#monitor-view .grow{min-height:0;max-height:320px;overflow:auto}
+#monitor-view h3{margin:6px 0 0;font:600 11px var(--ss);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+#monitor-view .big{font-size:46px}
+.rules-split{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1fr);gap:22px}
+.rules-list{border-left:1px solid var(--ln);padding-left:22px;min-width:0}
+@media(max-width:1100px){
+ #monitor-view #chart-card{grid-column:1/-1;grid-row:1}#monitor-view #snap{grid-column:1/span 6;grid-row:2}
+ #monitor-view #alerts{grid-column:7/span 6;grid-row:2}#monitor-view #rules{grid-column:1/-1;grid-row:3}}
+@media(max-width:760px){
+ #monitor-view #chart-card,#monitor-view #snap,#monitor-view #alerts,#monitor-view #rules{grid-column:1/-1;grid-row:auto}
+ #monitor-view{overflow:visible}.rules-split{grid-template-columns:1fr}.rules-list{border-left:0;padding-left:0}#monitor-view .big{font-size:38px}}
 </style></head><body>
 <header>
   <div class="head-l">
@@ -805,33 +830,10 @@ button{border-radius:6px}
   </div>
 
 </div>
-<<<<<<< HEAD
-=======
 <div class="wlbar" id="wl" aria-label="Energy watchlist"></div>
->>>>>>> 1e8551b (Claude changes)
 <nav id="app-tabs" role="tablist" aria-label="Dashboard pages"><button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button><button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button></nav>
 <main id="monitor-view">
-  <section class="card" aria-label="Rules and alerts">
-    <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
-    <div class="bld">
-      <div class="seg" id="k">
-        <button data-k="lvl" aria-pressed="true">Price</button>
-        <button data-k="mom" aria-pressed="false">Momentum</button>
-        <button data-k="ta" aria-pressed="false">Technical</button>
-      </div>
-      <div class="row" id="ff"></div>
-      <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
-      <ol id="dr"></ol>
-      <div class="row">
-        <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
-        <button class="btn" id="save">Save rule</button>
-      </div>
-      <p id="msg" role="status"></p>
-    </div>
-    <div class="grow" id="list"></div>
-  </section>
-
-  <section class="card chart-pane" aria-label="Price chart">
+  <section class="card chart-pane" id="chart-card" aria-label="Price chart">
     <div class="hd">
       <div><span class="panel-kicker">PRICE ACTION</span><h2>Price chart</h2><p class="panel-subtitle">Explore the selected benchmark across intraday and historical ranges.</p></div>
       <div class="seg sm" id="rg">
@@ -855,31 +857,37 @@ button{border-radius:6px}
     <div class="box" id="ch"></div>
   </section>
 
-  <section class="card" aria-label="Live monitor">
-    <div class="panel-heading"><div><span class="panel-kicker">LIVE STATUS</span><h2>Live monitor</h2></div><span class="live-indicator"><i></i> Monitoring</span></div>
-    <div>
-      <div class="big" id="bp">—</div>
-      <p class="note" id="bs" style="margin-top:6px"></p>
-    </div>
-    <p class="note" id="act"></p>
-    <div>
-      <p class="note" id="cd"></p>
-      <div class="bar"><i id="cdb"></i></div>
-    </div>
-    <div class="row">
-      <select id="poll" aria-label="Check interval">
-        <option value="30">Every 30 s</option>
-        <option value="60">Every 1 min</option>
-        <option value="120">Every 2 min</option>
-        <option value="300">Every 5 min</option>
-      </select>
-      <button class="btn ghost" id="ref">Refresh now</button>
-    </div>
-    <div class="row">
-      <button class="btn ghost" id="nt">Enable notifications</button>
-      <label class="lg"><input type="checkbox" id="snd"> Sound</label>
-    </div>
+  <section class="card" id="snap" aria-label="Market snapshot">
+    <div class="panel-heading"><div><span class="panel-kicker">LIVE</span><h2>Market snapshot</h2></div><span class="live-indicator"><i></i> Live</span></div>
+    <div><div class="big" id="bp">—</div><p class="note" id="bs" style="margin-top:6px"></p></div>
     <h3>Key levels</h3><div id="lv"></div>
+  </section>
+  <section class="card" id="rules" aria-label="Rules and alerts">
+    <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
+    <div class="rules-split"><div class="bld"><h3>New rule</h3>
+      <div class="seg" id="k">
+        <button data-k="lvl" aria-pressed="true">Price</button>
+        <button data-k="mom" aria-pressed="false">Momentum</button>
+        <button data-k="ta" aria-pressed="false">Technical</button>
+      </div>
+      <div class="row" id="ff"></div>
+      <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
+      <ol id="dr"></ol>
+      <div class="row">
+        <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
+        <button class="btn" id="save">Save rule</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </div>
+    <div class="rules-list"><h3>Your rules</h3><div class="grow" id="list"></div></div></div>
+  </section>
+
+  <section class="card" id="alerts" aria-label="Alert center">
+    <div class="panel-heading"><div><span class="panel-kicker">MONITORING</span><h2>Alert center</h2></div></div>
+    <p class="note" id="act"></p>
+    <div><p class="note" id="cd"></p><div class="bar"><i id="cdb"></i></div></div>
+    <div class="row"><select id="poll" aria-label="Check interval"><option value="30">Every 30 s</option><option value="60">Every 1 min</option><option value="120">Every 2 min</option><option value="300">Every 5 min</option></select><button class="btn ghost" id="ref">Refresh now</button></div>
+    <div class="row"><button class="btn ghost" id="nt">Enable notifications</button><label class="lg"><input type="checkbox" id="snd"> Sound</label></div>
     <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
     <div class="grow" id="evl"></div>
   </section>
