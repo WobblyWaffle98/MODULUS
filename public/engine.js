@@ -81,16 +81,31 @@
     return { met: r.m === 'any' ? res.some((x) => x.met) : res.every((x) => x.met), res };
   }
 
-  // Edge-triggered: fires only when the rule goes from not met to met. First evaluation after activation is a silent baseline.
+ 
+  // Persistent alerts: fire on every monitoring cycle while the rule is met.
   function step(r, d, now) {
     const e = evalRule(r, d, r.last == null ? null : r.last, now);
-    let fire = null;
-    if (r.st == null) r.st = e.met;
-    else { if (e.met && !r.st) fire = e; r.st = e.met; }
-    const n = d.intra.length; r.last = n > 1 ? d.intra[n - 2].t : d.intra[0].t - 1; // re-scan the still-forming bar on the next check
-    r.ev = { met: e.met, res: e.res.map((x) => ({ txt: x.txt, met: x.met, info: x.info })), t: now || Date.now() };
+
+    const fire = e.met ? e : null;
+
+    r.st = e.met;
+
+    const n = d.intra.length;
+    r.last = n > 1 ? d.intra[n - 2].t : d.intra[0].t - 1;
+
+    r.ev = {
+      met: e.met,
+      res: e.res.map((x) => ({
+        txt: x.txt,
+        met: x.met,
+        info: x.info
+      })),
+      t: now || Date.now()
+    };
+
     return fire;
   }
+
 
   const api = { sma, ema, txt, evalCond, evalRule, step, ld, closedDaily, WIN, OPS };
   if (typeof module !== 'undefined') module.exports = api; else g.HZ = api;
