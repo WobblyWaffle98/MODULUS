@@ -61,3 +61,17 @@ Rules can contain multiple conditions:
 - Alerts are client-side only. They do not run while the page is closed, and browser background-tab throttling can delay checks and notifications.
 - Options data, an options volatility surface and a futures curve are not included.
 - Always-on server-side alerts would require a server-side scheduler plus persistent storage and a delivery channel such as email or Telegram.
+
+## Analysis tabs (feature branch)
+
+The analytics workspace adds three tabs alongside the existing Monitor:
+
+- **Seasonality:** calendar-month average returns, sample counts and positive-month frequency, based on consecutive monthly closes in the selected sample.
+- **Monte Carlo:** resamples observed daily percentage returns with replacement to generate scenario paths. The interface reports terminal percentiles and the simulated share of paths above the starting price. These are scenarios, not forecasts or guarantees.
+- **Historical analysis:** daily close minimum, maximum, mean, median, population standard deviation, period change, price range and observed intraday low/high.
+
+### Analysis lookback
+
+The analytics period defaults to **1 year**. Choose 1 month, 3 months, 6 months, 1 year, 2 years or 5 years, or select custom start and end dates. Custom requests retrieve up to 5 years of daily Yahoo Finance history and filter it to the chosen dates. The selected instrument is shared with the Monitor.
+
+All analysis uses Yahoo Finance daily bars. Results depend on the data Yahoo supplies and the selected date range. Seasonality is descriptive; one-year samples contain only one observation for each calendar month and are not enough to establish a robust recurring pattern. Monte Carlo uses a simple historical-return bootstrap and does not model changing regimes, volatility clustering, jumps, or market frictions.
