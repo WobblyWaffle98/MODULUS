@@ -107,6 +107,15 @@
   }
 
 
-  const api = { sma, ema, txt, evalCond, evalRule, step, ld, closedDaily, WIN, OPS };
+  // Trader helpers: Wilder-style average true range and classic floor pivots.
+  const atr = (b, n) => {
+    n = n || 14;
+    if (b.length <= n) return null;
+    const tr = b.map((x, i) => (i ? Math.max(x.h - x.l, Math.abs(x.h - b[i - 1].c), Math.abs(x.l - b[i - 1].c)) : x.h - x.l));
+    return tr.slice(-n).reduce((s, x) => s + x, 0) / n;
+  };
+  const pivots = (p) => { const P = (p.h + p.l + p.c) / 3, r = p.h - p.l; return { P, r1: 2 * P - p.l, r2: P + r, s1: 2 * P - p.h, s2: P - r }; };
+
+  const api = { atr, pivots, sma, ema, txt, evalCond, evalRule, step, ld, closedDaily, WIN, OPS };
   if (typeof module !== 'undefined') module.exports = api; else g.HZ = api;
 })(typeof window !== 'undefined' ? window : globalThis);

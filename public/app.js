@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),f2=x=>x.toFixed(2),sg=x=>(x>=0?'+':'')+x.toFixed(2);
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const NAMES={'BZ=F':'Brent crude, front month','CL=F':'WTI crude, front month'};
+const NAMES={'BZ=F':'Brent crude, front month','CL=F':'WTI crude, front month','NG=F':'Henry Hub natural gas, front month','HO=F':'NY Harbor ULSD, front month','RB=F':'RBOB gasoline, front month','TTF=F':'Dutch TTF gas, front month'};
+const UN=s=>({'NG=F':'$/MMBtu','HO=F':'$/gal','RB=F':'$/gal','TTF=F':'€/MWh'})[s]||'$/bbl';
 let SYM=LS('hz-sym','BZ=F'),RULES=LS('hz-rules',null),EVS=LS('hz-evs',[]),SET=Object.assign({poll:60,notif:false,sound:true},LS('hz-set',{})),CR='3M',K='lvl',draft=[],MD='all',TM=null,CERR=null;
 if(!Array.isArray(RULES))RULES=[{n:'Hourly shock',sym:'BZ=F',c:[{k:'mom',dir:'moves',amt:3,unit:'%',win:60}],m:'all',on:false,st:null,last:null}];
 const DATA={};
@@ -46,8 +47,8 @@ function renderEvs(){$('#evl').innerHTML=EVS.length?EVS.map((x,i)=>`<div class="
 /* ---------- rules ---------- */
 const msg=t=>$('#msg').textContent=t,opt=(l,v)=>l.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('');
 function form(){const l=last(DATA[SYM]),def=l?Math.round(l.c):'';let h;
- if(K=='lvl')h=`<select id="lo" aria-label="Condition">${opt(Object.entries(HZ.OPS))}</select><input class="f" id="lv" value="${def}" size="7" inputmode="decimal" aria-label="Price level"> $/bbl`;
- else if(K=='mom')h=`<select id="md" aria-label="Direction">${opt([['moves','moves up or down'],['rises','rises'],['falls','falls']])}</select> by <input class="f" id="ma" value="3" size="4" inputmode="decimal" aria-label="Amount"><select id="mu" aria-label="Unit">${opt([['%','%'],['$','$/bbl']])}</select> within <select id="mw" aria-label="Time window">${opt(Object.entries(HZ.WIN))}</select>`;
+ if(K=='lvl')h=`<select id="lo" aria-label="Condition">${opt(Object.entries(HZ.OPS))}</select><input class="f" id="lv" value="${def}" size="7" inputmode="decimal" aria-label="Price level"> ${UN(SYM)}`;
+ else if(K=='mom')h=`<select id="md" aria-label="Direction">${opt([['moves','moves up or down'],['rises','rises'],['falls','falls']])}</select> by <input class="f" id="ma" value="3" size="4" inputmode="decimal" aria-label="Amount"><select id="mu" aria-label="Unit">${opt([['%','%'],['$',UN(SYM)]])}</select> within <select id="mw" aria-label="Time window">${opt(Object.entries(HZ.WIN))}</select>`;
  else{const A=[['price','daily close'],['SMA 20','20-day SMA'],['EMA 9','9-day EMA']],B=[['SMA 50','50-day SMA'],['EMA 21','21-day EMA'],['SMA 200','200-day SMA'],['SMA 20','20-day SMA']];h=`<select id="ta">${opt(A)}</select><select id="to">${opt([['xa','crosses above'],['xb','crosses below']])}</select><select id="tb">${opt(B)}</select>`}
  $('#ff').innerHTML=h}
 function cond(){const v=id=>$('#'+id).value;
@@ -105,10 +106,25 @@ function draw(x){const el=$('#ch'),W=el.clientWidth,H=el.clientHeight;if(W<60||H
  el.onmousemove=e=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-40)/(W-50)*n))),b=bars[i],c=$('#cx');c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible');$('#rd').textContent=`${lab(b.t)}  O ${f2(b.o)}  H ${f2(b.h)}  L ${f2(b.l)}  C ${f2(b.c)}`+(S20[i]?`  SMA20 ${f2(S20[i])}`:'')+(S50[i]?`  SMA50 ${f2(S50[i])}`:'')};
  el.onmouseleave=()=>{$('#cx').setAttribute('visibility','hidden');$('#rd').textContent=RD0}}
 const RD0='Hover the chart for prices';
-function renderAll(){renderHead();renderMon();drawL();renderEvs();chart()}
+function renderAll(){renderHead();renderMon();drawL();renderEvs();renderLv();drawWl();chart()}
 addEventListener('resize',chart);$('#rd').textContent=RD0;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='MODULUS'});
+/* ---------- trader desk: session clock, watchlist, key levels ---------- */
+function clk(){const n=new Date(),et=new Date(n.toLocaleString('en-US',{timeZone:'America/New_York'})),w=et.getDay(),h=et.getHours()+et.getMinutes()/60,closed=w==6||(w==5&&h>=17)||(w==0&&h<18)||(h>=17&&h<18);
+ $('#clk').innerHTML=`<span class="${closed?'dn':'up'}">● CME energy ${closed?'closed / break':'open'}</span> · ${n.toISOString().slice(11,19)} UTC · ${n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} local`}
+setInterval(clk,1000);clk();
+const WATCH=['BZ=F','CL=F','NG=F','HO=F','RB=F','TTF=F'];let WQ={};
+async function wl(){try{const r=await fetch('/.netlify/functions/yahoo?symbols='+WATCH.join(',')),j=await r.json();WQ={};j.quotes.forEach(q=>WQ[q.sym]=q);drawWl()}catch(e){}}
+function drawWl(){const b=WQ['BZ=F'],w=WQ['CL=F'];let h=WATCH.map(s=>{const q=WQ[s],t=s.replace('=F','');if(!q||q.err)return`<button class="wl" data-s="${s}"><span>${t}</span><b>—</b></button>`;const c=(q.px/q.prev-1)*100;return`<button class="wl${s==SYM?' on':''}" data-s="${s}" title="${esc(NAMES[s])}"><span>${t} · ${UN(s)}</span><b>${f2(q.px)}</b><em class="${c>=0?'up':'dn'}">${sg(c)}%</em></button>`}).join('');
+ if(b&&w&&!b.err&&!w.err)h+=`<div class="wl sp" title="Brent minus WTI front month"><span>BRENT–WTI</span><b>${f2(b.px-w.px)}</b><em class="mu">$/bbl</em></div>`;$('#wl').innerHTML=h}
+$('#wl').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&b.dataset.s!=SYM)setSym(b.dataset.s)};setInterval(wl,60000);wl();
+function renderLv(){const d=DATA[SYM]||{},l=last(d),box=$('#lv');if(!l||!d.daily){box.innerHTML='<p class="note">Loading levels…</p>';return}
+ const o=off(d),cl=HZ.closedDaily({daily:d.daily,off:o}),p=cl[cl.length-1];if(!p){box.innerHTML='';return}
+ const td=HZ.ld(Date.now(),o),tb=d.intra.filter(b=>HZ.ld(b.t,o)==td),dh=tb.length?Math.max(...tb.map(b=>b.h)):null,dlw=tb.length?Math.min(...tb.map(b=>b.l)):null,
+ yl=Math.min(...d.daily.map(b=>b.l)),yh=Math.max(...d.daily.map(b=>b.h)),a=HZ.atr(cl),pv=HZ.pivots(p),u=UN(SYM),pos=(l.c-yl)/(yh-yl)*100,
+ R=(a1,b1,c1)=>`<tr><td>${a1}</td><td>${b1}</td><td class="mu">${c1||''}</td></tr>`;
+ box.innerHTML=`<table class="lvt">${R('Previous close',f2(p.c),HZ.ld(p.t,o))}${dh!=null?R('Today low – high',f2(dlw)+' – '+f2(dh),'5m bars'):''}${R('52-week low – high',f2(yl)+' – '+f2(yh),Math.round(pos)+'% of range')}${a?R('ATR (14d)',f2(a),f2(a/l.c*100)+'% of price · '+u):''}${R('Pivot',f2(pv.P))}${R('R1 / R2',f2(pv.r1)+' / '+f2(pv.r2),'resistance')}${R('S1 / S2',f2(pv.s1)+' / '+f2(pv.s2),'support')}</table>`}
 setSym(SYM);drawD();ntLabel();
 
 // Read-only bridge for the analysis tabs. The live monitor keeps its one-year daily cache.

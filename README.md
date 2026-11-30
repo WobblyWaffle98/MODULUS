@@ -11,6 +11,15 @@ public/app.js                 UI, polling, alerts, chart and browser notificatio
 public/sw.js                  service worker for browser notifications
 ```
 
+## Trader desk features
+
+- **Energy complex:** Brent, WTI, Henry Hub gas (`NG=F`), ULSD (`HO=F`), RBOB (`RB=F`) and Dutch TTF (`TTF=F`), with per-instrument units ($/bbl, $/MMBtu, $/gal, €/MWh).
+- **Watchlist bar:** live price and daily change for the whole complex plus the Brent–WTI spread. Click a tile to switch instrument. Quotes come from the `symbols` mode of the Netlify function.
+- **Session clock:** UTC and local time with a CME energy open / closed indicator.
+- **Key levels:** previous close, today's range, 52-week range, ATR(14) and classic pivots with R1/R2 and S1/S2.
+- **Risk metrics (Analysis tab):** historical 1-day VaR at 95% and 99%, maximum drawdown, best and worst day.
+- **Offline shell:** the service worker caches the app shell (network-first); price data is never cached.
+
 ## Deploy
 
 **Git (recommended):** push this folder to a GitHub repository, then in Netlify choose **Add new site > Import from Git**.
