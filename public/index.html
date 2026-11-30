@@ -51,13 +51,18 @@ header{
 
 main{
   flex:1;min-height:0;display:grid;
-  grid-template-columns:minmax(310px,1fr) minmax(420px,1.95fr) minmax(295px,.95fr);
-  gap:1px;background:var(--ln)
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-content:start;gap:12px;padding:14px 18px 28px;background:var(--bg)
 }
 .card{
-  background:var(--p);padding:16px 18px;min-width:0;min-height:0;
-  display:flex;flex-direction:column;overflow:auto;gap:12px
+  background:var(--p);padding:16px 18px;min-width:0;min-height:360px;
+  display:flex;flex-direction:column;overflow:auto;gap:12px;
+  border:1px solid var(--ln);border-radius:7px;box-shadow:0 5px 20px #00000012
 }
+.card[aria-label="Rules and alerts"]{grid-column:span 3}
+.card[aria-label="Price chart"]{grid-column:span 6}
+.card[aria-label="Live monitor"]{grid-column:span 3}
+.card.chart-pane{background:var(--p)}
 .card.chart-pane{background:var(--bg)}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2{font:400 20px var(--sf);margin:0;letter-spacing:-.01em}
@@ -125,8 +130,8 @@ ol li{
 #msg{min-height:17px;margin:0;color:var(--mu);font-size:12px}
 
 .box{
-  flex:1;min-height:160px;position:relative;
-  background:var(--p);border:1px solid var(--ln);border-radius:4px
+  flex:1;min-height:260px;position:relative;
+  background:var(--bg);border:1px solid var(--ln);border-radius:6px
 }
 .box svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{fill:var(--mu);font:10px var(--ss)}
@@ -144,11 +149,18 @@ svg text{fill:var(--mu);font:10px var(--ss)}
 .ri .tag{margin-right:4px}
 .src-note{margin-left:auto;color:var(--mu)}
 
-@media(max-width:1000px){
-  body{height:auto;overflow:auto}
-  main{grid-template-columns:1fr;gap:0;background:none}
-  .card,.card.chart-pane{background:var(--p);border-bottom:1px solid var(--ln);overflow:visible}
-  .box{min-height:240px}
+@media(max-width:1100px){
+  main{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .card[aria-label="Rules and alerts"]{grid-column:span 3}
+  .card[aria-label="Price chart"]{grid-column:span 3}
+  .card[aria-label="Live monitor"]{grid-column:1/-1;min-height:260px}
+}
+@media(max-width:760px){
+  body{height:auto;min-height:100dvh;overflow:auto}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}
+  .card[aria-label="Rules and alerts"],.card[aria-label="Price chart"],.card[aria-label="Live monitor"]{grid-column:1/-1;min-height:unset}
+  .card{overflow:visible}
+  .box{min-height:250px}
 }
 
 #app-tabs{display:flex;gap:0;padding:0 22px;background:var(--p);border-bottom:1px solid var(--ln)}
@@ -169,6 +181,46 @@ svg text{fill:var(--mu);font:10px var(--ss)}
 .analysis-table th{color:var(--mu);font-weight:500}
 .analysis-status{color:var(--mu);font-size:12px;min-height:18px}
 @media(max-width:760px){#analysis-view{padding:12px}.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-chart{height:230px}}
+
+/* Unified dashboard + restrained PETRONAS-inspired teal */
+:root{--ac:#00a19a;--up:#4fc7a1}
+:root[data-theme=light]{--ac:#008b83;--up:#178b68}
+body{background:var(--bg)}
+header{border-top:3px solid var(--ac);padding-top:10px;background:var(--p)}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:.16em}
+.brand:before{content:"";display:inline-block;width:8px;height:19px;border-radius:2px;background:var(--ac);transform:skew(-12deg)}
+.tick b{font-size:25px}
+.strip{border-bottom:1px solid var(--ln);padding:9px 18px}
+.analytics-dashboard{display:contents}
+.analysis-tools{grid-column:1/-1;margin:0;display:flex;align-items:end;gap:10px 14px;padding:10px 14px;border-color:color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:7px}
+.analysis-tools select,.analysis-tools input{min-height:34px}
+.analysis-panel{grid-column:span 4;min-width:0;margin:0;padding:14px;border-radius:7px;box-shadow:0 5px 20px #00000012}
+.analysis-panel .hd{align-items:center}
+.analysis-panel h2{font-size:18px}
+.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.metric{padding:9px;border-radius:5px}
+.metric b{font-size:19px}
+.analysis-chart{height:180px}
+.analysis-table{font-size:11px}
+.analysis-table th,.analysis-table td{padding:6px 5px}
+#analysis-status{margin-left:auto}
+.seg button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--ac)}
+.btn{background:var(--ac);color:#071a18}
+.btn.ghost:hover{border-color:var(--ac);color:var(--ac)}
+@media(max-width:1100px){
+  .analysis-panel{grid-column:span 3}
+  .analysis-tools{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .analysis-panel{grid-column:1/-1}
+  .analysis-tools{grid-column:1/-1;align-items:stretch}
+  .analysis-tools label{min-width:130px}
+  #analysis-status{margin-left:0;width:100%}
+  .analysis-chart{height:210px}
+  .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header{padding-left:12px;padding-right:12px}
+  .strip{padding:8px 12px}
+}
 </style></head><body>
 <header>
   <div class="head-l">
@@ -188,12 +240,6 @@ svg text{fill:var(--mu);font:10px var(--ss)}
     </span>
   </div>
 </div>
-<nav id="app-tabs" aria-label="Main sections">
-<button data-view="monitor-view" aria-pressed="true">Monitor</button>
-<button data-view="seasonality-panel" aria-pressed="false">Seasonality</button>
-<button data-view="montecarlo-panel" aria-pressed="false">Monte Carlo</button>
-<button data-view="history-panel" aria-pressed="false">Historical analysis</button>
-</nav>
 <main id="monitor-view">
   <section class="card" aria-label="Rules and alerts">
     <h2>Rules &amp; alerts</h2>
@@ -266,8 +312,7 @@ svg text{fill:var(--mu);font:10px var(--ss)}
     <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
     <div class="grow" id="evl"></div>
   </section>
-</main>
-<section id="analysis-view" hidden>
+<section id="analysis-view" class="analytics-dashboard">
 <div class="analysis-tools">
 <label>Lookback period<select id="analysis-period">
 <option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
@@ -284,7 +329,7 @@ svg text{fill:var(--mu);font:10px var(--ss)}
 <div id="seasonality-table"></div>
 <p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
 </section>
-<section id="montecarlo-panel" class="analysis-panel" hidden>
+<section id="montecarlo-panel" class="analysis-panel">
 <div class="hd"><h2>Monte Carlo scenarios</h2><span class="note">Historical daily-return bootstrap</span></div>
 <div class="row" style="margin:12px 0">
 <label class="lg">Forecast trading days <input class="f" id="mc-horizon" type="number" min="5" max="504" value="90" style="width:85px"></label>
@@ -295,10 +340,10 @@ svg text{fill:var(--mu);font:10px var(--ss)}
 <div class="analysis-chart" id="mc-chart"></div>
 <p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
 </section>
-<section id="history-panel" class="analysis-panel" hidden>
+<section id="history-panel" class="analysis-panel">
 <div class="hd"><h2>Historical price statistics</h2><span class="note">Based on daily closing prices in the selected period</span></div>
 <div class="analysis-grid" id="history-metrics"></div>
 <div id="history-table"></div>
 </section>
-</section><div class="toast" id="toast" hidden role="status"></div>
+</section></main><div class="toast" id="toast" hidden role="status"></div>
 <script src="engine.js"></script><script src="app.js"></script><script src="analytics.js"></script></body></html>
