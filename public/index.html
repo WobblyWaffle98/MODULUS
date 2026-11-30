@@ -412,6 +412,158 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
  #analysis-view .metric b{font-size:16px}
  .monitor-intro h1{font-size:24px}
 }
+
+/* ================= USER-CENTRED PANEL SYSTEM ================= */
+:root{--ac:#00a19a;--up:#4fc7a1}
+:root[data-theme=light]{--ac:#008b83;--up:#178b68}
+body{height:100dvh;min-height:0;overflow:hidden}
+header{padding:12px clamp(14px,2.2vw,32px) 10px;flex:0 0 auto}
+.strip{padding:9px clamp(14px,2.2vw,32px);gap:10px 20px;flex:0 0 auto}
+#app-tabs{padding:0 clamp(14px,2.2vw,32px);flex:0 0 auto;gap:8px}
+#app-tabs button{padding:13px 20px 11px;font-size:12px;letter-spacing:.05em}
+#app-tabs button[aria-selected=true]{color:var(--ac)}
+#monitor-view,#analysis-view{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable}
+#monitor-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(12px,1.25vw,18px);padding:clamp(14px,2vw,28px) clamp(14px,2.2vw,32px) 36px}
+#monitor-view[hidden],#analysis-view[hidden]{display:none!important}
+.monitor-intro{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:4px 2px 7px}
+.monitor-hero-main h1,.analysis-intro h1{font:400 clamp(28px,3vw,40px)/1.08 var(--sf);letter-spacing:-.03em;margin:7px 0 6px}
+.monitor-hero-main p,.analysis-intro p{font-size:13px;color:var(--mu);margin:0;max-width:700px}
+.eyebrow{display:block;color:var(--ac);font:600 10px var(--ss);letter-spacing:.17em}
+.intro-status{min-width:170px;grid-template-columns:10px auto;gap:3px 10px;padding:13px 15px;border:1px solid var(--ln);border-radius:8px;background:var(--p);box-shadow:0 8px 24px #00000012}
+.intro-status>span:nth-child(2){font-size:10px;font-weight:600;letter-spacing:.12em}
+.status-dot{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 16%,transparent)}
+#monitor-view .card{grid-column:span 4;min-width:0;min-height:360px;padding:clamp(14px,1.5vw,22px);gap:14px;overflow:visible;border:1px solid var(--ln);border-radius:10px;background:var(--p);box-shadow:0 8px 26px #00000013}
+#monitor-view .card[aria-label="Price chart"]{grid-column:1/span 8;grid-row:2;min-height:510px;background:var(--p)}
+#monitor-view .card[aria-label="Live monitor"]{grid-column:9/span 4;grid-row:2;min-height:510px}
+#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:3;min-height:330px;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;align-items:start}
+#monitor-view .card[aria-label="Rules and alerts"]>.panel-heading{grid-column:1/-1}
+#monitor-view .card[aria-label="Rules and alerts"]>.bld{grid-column:1;grid-row:2;margin:0;min-width:0;padding:14px;border-radius:8px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#monitor-view .card[aria-label="Rules and alerts"]>.bld>#k,
+#monitor-view .card[aria-label="Rules and alerts"]>.bld>#ff,
+#monitor-view .card[aria-label="Rules and alerts"]>.bld>#dr,
+#monitor-view .card[aria-label="Rules and alerts"]>.bld>.row,
+#monitor-view .card[aria-label="Rules and alerts"]>.bld>#msg{grid-column:1/-1}
+#monitor-view .card[aria-label="Rules and alerts"]>.grow{grid-column:2;grid-row:2;min-width:0;max-height:none;overflow:visible;padding-left:18px;border-left:1px solid var(--ln)}
+#monitor-view #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+#monitor-view .ri{padding:13px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+#monitor-view .ri:first-child{border-top:1px solid var(--ln);padding-top:13px}
+#monitor-view .card h2{font-size:22px}
+.panel-heading,.panel-heading>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.panel-heading>div{display:block}
+.panel-kicker,.visual-label{font:600 9px var(--ss);letter-spacing:.15em;color:var(--ac)}
+.panel-subtitle{font-size:11px;color:var(--mu);margin:5px 0 0}
+.panel-index{font:400 28px var(--sf);color:color-mix(in srgb,var(--ac) 50%,var(--mu))}
+.live-indicator{display:inline-flex;align-items:center;gap:7px;color:var(--up);font-size:10px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--up) 35%,var(--ln));border-radius:20px;white-space:nowrap}
+.live-indicator i{width:6px;height:6px;border-radius:50%;background:var(--up)}
+#monitor-view .card[aria-label="Price chart"] .hd{align-items:center}
+#monitor-view .card[aria-label="Price chart"] .box{flex:1;min-height:340px;border-radius:8px;background:var(--bg)}
+#monitor-view .card[aria-label="Live monitor"] .big{font-size:clamp(38px,3.3vw,52px)}
+#monitor-view .card[aria-label="Live monitor"] #evl{max-height:170px;overflow:auto;padding-right:4px}
+#monitor-view .card[aria-label="Live monitor"] .bar{height:3px;border-radius:4px}
+#monitor-view .card[aria-label="Live monitor"] .row{gap:8px}
+#monitor-view .card[aria-label="Live monitor"] .btn.ghost{min-height:34px}
+#perf{display:flex;gap:7px;flex-wrap:wrap}
+#perf .pill{background:var(--bg);border-radius:5px;padding:5px 9px;font-size:10px}
+#perf .pill b{margin-left:4px}
+#analysis-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(14px,1.4vw,20px);padding:clamp(14px,2vw,28px) clamp(14px,2.2vw,32px) 42px;background:var(--bg)}
+.analysis-intro{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:2px 2px 4px}
+.analysis-period-note{font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:10px 12px;background:var(--p)}
+#analysis-view .analysis-tools{grid-column:1/-1;display:flex;align-items:flex-end;gap:12px 18px;flex-wrap:wrap;margin:0;padding:15px 17px;border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:8px;background:var(--p)}
+#analysis-view .analysis-tools label{font-size:11px;gap:5px}
+#analysis-view .analysis-tools select,#analysis-view .analysis-tools input{min-height:36px;padding:7px 9px}
+#analysis-view .analysis-tools #analysis-status{margin-left:auto;align-self:center}
+#analysis-view .analysis-panel{grid-column:span 6;min-width:0;min-height:300px;margin:0;padding:clamp(15px,1.6vw,23px);display:flex;flex-direction:column;gap:13px;overflow:visible;border:1px solid var(--ln);border-radius:10px;background:var(--p);box-shadow:0 8px 26px #00000012}
+#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:1/-1}
+#analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
+#analysis-view #history-panel{grid-column:1/-1}
+#analysis-view .analysis-panel h2{font:400 23px var(--sf);letter-spacing:-.02em}
+#analysis-view .analysis-panel .hd{align-items:flex-start}
+#analysis-view .analysis-panel .hd>div{display:block}
+#analysis-view .analysis-panel .analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:3px 0}
+#analysis-view .metric{min-height:74px;padding:11px 13px;border-radius:7px;background:var(--bg)}
+#analysis-view .metric span{font-size:10px;letter-spacing:.02em}
+#analysis-view .metric b{font-size:clamp(18px,1.7vw,24px);margin-top:4px}
+#analysis-view .seasonality-visuals{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+#analysis-view .seasonality-chart-wrap,#analysis-view .seasonality-heatmap-wrap,#analysis-view .mc-chart-wrap,#analysis-view .mc-percentile-wrap{min-width:0;padding:13px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+#analysis-view .visual-label{margin-bottom:9px}
+#analysis-view .analysis-chart{height:250px;min-width:0}
+#analysis-view #seasonality-heatmap{display:grid;grid-template-columns:40px repeat(12,minmax(24px,1fr));gap:4px;align-content:start;overflow-x:auto;padding:7px 0}
+#analysis-view .hm-head,#analysis-view .hm-year{font-size:10px;color:var(--mu);text-align:center;align-self:center}
+#analysis-view .hm-cell{height:27px;border-radius:4px;font-size:9px;min-width:0}
+#analysis-view .seasonality-heatmap-wrap{display:flex;flex-direction:column}
+#analysis-view .seasonality-heatmap{flex:1}
+#analysis-view #seasonality-table{overflow-x:auto}
+#analysis-view #seasonality-table table{width:100%}
+#analysis-view .mc-results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+#analysis-view .mc-chart-wrap .analysis-chart{height:260px}
+#analysis-view .mc-percentile-wrap{min-width:0;overflow:hidden}
+#analysis-view #mc-percentiles{overflow-x:auto}
+#analysis-view #mc-percentiles table{width:100%;min-width:680px;border-collapse:collapse;font-size:11px}
+#analysis-view #mc-percentiles th,#analysis-view #mc-percentiles td{padding:10px 7px;text-align:right;border-bottom:1px solid var(--ln)}
+#analysis-view #mc-percentiles th:first-child,#analysis-view #mc-percentiles td:first-child{text-align:left}
+#analysis-view #mc-percentiles tr:first-child th{color:var(--mu);font-weight:600}
+#analysis-view .analysis-table{width:100%;border-collapse:collapse;font-size:11px}
+#analysis-view .analysis-table th,#analysis-view .analysis-table td{padding:9px 8px;border-bottom:1px solid var(--ln)}
+#analysis-view .analysis-table th{color:var(--mu);font-weight:600}
+#analysis-view #history-panel .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#analysis-view #history-table{overflow-x:auto}
+#analysis-view .note{line-height:1.5}
+@media(min-width:1500px){
+ #monitor-view .card[aria-label="Price chart"]{min-height:560px}
+ #monitor-view .card[aria-label="Live monitor"]{min-height:560px}
+ #monitor-view .card[aria-label="Price chart"] .box{min-height:390px}
+ #analysis-view .analysis-chart{height:285px}
+ #analysis-view .mc-chart-wrap .analysis-chart{height:300px}
+}
+@media(max-width:1100px){
+ #monitor-view .card[aria-label="Price chart"]{grid-column:1/-1;grid-row:2;min-height:460px}
+ #monitor-view .card[aria-label="Live monitor"]{grid-column:1/-1;grid-row:3;min-height:330px}
+ #monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:4}
+ #analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
+ #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:1fr}
+ #analysis-view .seasonality-chart-wrap .analysis-chart,#analysis-view .mc-chart-wrap .analysis-chart{height:240px}
+}
+@media(max-width:700px){
+ body{height:auto;min-height:100dvh;overflow:auto}
+ header{flex-wrap:wrap;gap:8px;padding:12px}
+ .head-l{gap:10px}
+ .tick b{font-size:20px}
+ .strip{padding:8px 12px}
+ #app-tabs{position:sticky;top:0;z-index:10;padding:0 10px}
+ #app-tabs button{flex:1;padding:12px 8px}
+ #monitor-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 30px;gap:12px}
+ .monitor-intro{align-items:flex-start}
+ .monitor-hero-main h1{font-size:27px}
+ .intro-status{display:none}
+ #monitor-view .card[aria-label="Price chart"],#monitor-view .card[aria-label="Live monitor"],#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:auto;min-height:unset;padding:14px}
+ #monitor-view .card[aria-label="Price chart"]{min-height:390px}
+ #monitor-view .card[aria-label="Price chart"] .box{min-height:280px}
+ #monitor-view .card[aria-label="Live monitor"]{min-height:300px}
+ #monitor-view .card[aria-label="Rules and alerts"]{display:flex;min-height:unset}
+ #monitor-view .card[aria-label="Rules and alerts"]>.bld{display:grid;grid-template-columns:1fr 1fr}
+ #monitor-view .card[aria-label="Rules and alerts"]>.grow{padding:0;border:0}
+ #monitor-view #list{grid-template-columns:1fr}
+ #analysis-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 32px;gap:12px}
+ .analysis-intro{display:block}
+ .analysis-intro h1{font-size:27px}
+ .analysis-period-note{display:inline-block;margin-top:10px}
+ #analysis-view .analysis-tools{align-items:flex-start;padding:12px}
+ #analysis-view .analysis-tools label{min-width:min(100%,140px)}
+ #analysis-view .analysis-tools #analysis-status{width:100%;margin:0}
+ #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:1/-1;padding:14px;min-height:unset}
+ #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:minmax(0,1fr)}
+ #analysis-view .analysis-chart,#analysis-view .mc-chart-wrap .analysis-chart{height:220px}
+ #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #analysis-view .seasonality-heatmap{grid-template-columns:34px repeat(12,minmax(25px,1fr))}
+ #analysis-view .hm-cell{height:23px}
+ #analysis-view #mc-percentiles table{min-width:700px}
+}
+@media(max-width:380px){
+ #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #analysis-view .metric{padding:8px}
+ #analysis-view .metric b{font-size:16px}
+ .monitor-hero-main h1,.analysis-intro h1{font-size:24px}
+}
 </style></head><body>
 <header>
   <div class="head-l">
@@ -435,11 +587,11 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
 <nav id="app-tabs" role="tablist" aria-label="Dashboard pages"><button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button><button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button></nav>
 <main id="monitor-view">
   <section class="monitor-intro">
-    <div><span class="eyebrow">MARKET OVERVIEW</span><h1>Energy markets, at a glance.</h1><p>Live pricing, price action and alert activity in one workspace.</p></div>
-    <div class="intro-status"><span class="status-dot"></span><span>MARKET MONITOR</span><small>Delayed market data</small></div>
+    <div class="monitor-hero-main"><span class="eyebrow">MODULUS / MARKET MONITOR</span><h1>Energy markets, at a glance.</h1><p>Price action, market context and alert activity for your selected crude benchmark.</p></div>
+    <div class="intro-status"><span class="status-dot"></span><span>MARKET DATA</span><small>Yahoo Finance · delayed quotes</small></div>
   </section>
   <section class="card" aria-label="Rules and alerts">
-    <h2>Rules &amp; alerts</h2>
+    <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
     <div class="bld">
       <div class="seg" id="k">
         <button data-k="lvl" aria-pressed="true">Price</button>
@@ -460,7 +612,7 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
 
   <section class="card chart-pane" aria-label="Price chart">
     <div class="hd">
-      <h2>Price chart</h2>
+      <div><span class="panel-kicker">PRICE ACTION</span><h2>Price chart</h2><p class="panel-subtitle">Explore the selected benchmark across intraday and historical ranges.</p></div>
       <div class="seg sm" id="rg">
         <button data-r="1D" aria-pressed="false">1D</button>
         <button data-r="5D" aria-pressed="false">5D</button>
@@ -483,7 +635,7 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
   </section>
 
   <section class="card" aria-label="Live monitor">
-    <h2>Live monitor</h2>
+    <div class="panel-heading"><div><span class="panel-kicker">LIVE STATUS</span><h2>Live monitor</h2></div><span class="live-indicator"><i></i> Monitoring</span></div>
     <div>
       <div class="big" id="bp">—</div>
       <p class="note" id="bs" style="margin-top:6px"></p>
@@ -511,6 +663,7 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
   </section>
 </main>
 <section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+<div class="analysis-intro"><div><span class="eyebrow">MODULUS / RESEARCH</span><h1>Analysis workspace</h1><p>Explore historical behaviour, scenario ranges and market risk using the same selected benchmark.</p></div><span class="analysis-period-note">One shared lookback for all historical panels</span></div>
 <div class="analysis-tools">
 <label>Lookback period<select id="analysis-period">
 <option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
@@ -524,8 +677,7 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
 <section id="seasonality-panel" class="analysis-panel">
 <div class="hd"><h2>Seasonality analysis</h2><span class="note">Average calendar-month return across selected history</span></div>
 <div class="analysis-grid" id="seasonality-metrics"></div>
-<div class="analysis-chart" id="seasonality-chart"></div>
-<div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div>
+<div class="seasonality-visuals"><div class="seasonality-chart-wrap"><div class="visual-label">AVERAGE RETURN BY CALENDAR MONTH</div><div class="analysis-chart" id="seasonality-chart"></div></div><div class="seasonality-heatmap-wrap"><div class="visual-label">MONTHLY RETURN HEATMAP</div><div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div></div></div>
 <div id="seasonality-table"></div>
 <p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
 </section>
@@ -537,20 +689,19 @@ header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
 <button class="btn" id="mc-run">Run simulation</button>
 </div>
 <div class="analysis-grid" id="mc-metrics"></div>
-<div id="mc-percentiles"></div>
-<div class="analysis-chart" id="mc-chart"></div>
+<div class="mc-results"><div class="mc-chart-wrap"><div class="visual-label">MEDIAN SIMULATED PATH</div><div class="analysis-chart" id="mc-chart"></div></div><div class="mc-percentile-wrap"><div class="visual-label">TERMINAL OUTCOME DISTRIBUTION</div><div id="mc-percentiles"></div></div></div>
 <p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
 </section>
-<section id="momentum-panel" class="analysis-panel"><div class="hd"><h2>Momentum lookbacks</h2><span class="note">Price performance and trend strength</span></div><div class="analysis-grid" id="momentum-metrics"></div><div id="momentum-table"></div></section>
+<section id="momentum-panel" class="analysis-panel"><div class="hd"><div><span class="panel-kicker">TREND &amp; PERFORMANCE</span><h2>Momentum lookbacks</h2><p class="panel-subtitle">Returns, RSI and distance from key moving averages.</p></div></div><div class="analysis-grid" id="momentum-metrics"></div><div id="momentum-table"></div></section>
 <section id="volatility-panel" class="analysis-panel">
-<div class="hd"><h2>Historical volatility</h2><span class="note">Annualised realised volatility from daily log returns</span></div>
+<div class="hd"><div><span class="panel-kicker">RISK PROFILE</span><h2>Historical volatility</h2><p class="panel-subtitle">Annualised realised volatility from daily log returns.</p></div></div>
 <div class="analysis-grid" id="volatility-metrics"></div>
 <div class="analysis-chart" id="volatility-chart"></div>
 <div id="volatility-table"></div>
 <p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
 </section>
 <section id="history-panel" class="analysis-panel">
-<div class="hd"><h2>Historical price statistics</h2><span class="note">Based on daily closing prices in the selected period</span></div>
+<div class="hd"><div><span class="panel-kicker">PRICE DISTRIBUTION</span><h2>Historical price statistics</h2><p class="panel-subtitle">Descriptive range and central-tendency statistics for the selected period.</p></div></div>
 <div class="analysis-grid" id="history-metrics"></div>
 <div id="history-table"></div>
 </section>
