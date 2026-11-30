@@ -17,7 +17,7 @@ const off=d=>(d.meta&&d.meta.gmtoffset)||0,last=d=>d&&d.intra&&d.intra[d.intra.l
 let NEXT=0,CHK=false;
 async function tick(){clearTimeout(TM);CHK=true;renderCd();try{await tick2()}finally{CHK=false;NEXT=Date.now()+SET.poll*1000;TM=setTimeout(tick,SET.poll*1000);renderCd()}}
 async function tick2(){const syms=new Set([SYM,...RULES.filter(r=>r.on).map(r=>r.sym)]);await Promise.all([...syms].map(refresh));
- for(const r of RULES.filter(r=>r.on)){const d=DATA[r.sym];if(!d||!d.intra||!d.intra.length)continue;const dd={intra:d.intra,daily:d.daily||[],off:off(d)},e=HZ.step(r,dd,Date.now());if(e)fire(r,e,false,last(d).c)}
+ for(const r of RULES.filter(r=>r.on)){const d=DATA[r.sym];if(!d||d.err||!d.intra||!d.intra.length)continue;const dd={intra:d.intra,daily:d.daily||[],off:off(d),unit:UN(r.sym)},e=HZ.step(r,dd,Date.now());if(e)fire(r,e,false,last(d).c)}
  SV('hz-rules',RULES);renderAll()}
 /* ---------- alerts ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,6000)}
@@ -55,21 +55,21 @@ function cond(){const v=id=>$('#'+id).value;
  if(K=='lvl'){const x=+v('lv');if(!(x>0)){msg('Enter a price level above zero.');return}return{k:'lvl',op:v('lo'),v:x}}
  if(K=='mom'){const x=+v('ma');if(!(x>0)){msg('Enter an amount above zero.');return}return{k:'mom',dir:v('md'),amt:x,unit:v('mu'),win:+v('mw')}}
  if(v('ta')==v('tb')){msg('Pick two different lines to compare.');return}return{k:'ta',a:v('ta'),op:v('to'),b:v('tb')}}
-function drawD(){$('#dr').innerHTML=draft.map((c,i)=>`<li><span>${i?`<span class="op">${MD=='all'?'AND':'OR'}</span>`:''}${esc(HZ.txt(c))}</span><button class="x" data-i="${i}" aria-label="Remove condition">✕</button></li>`).join('')+(draft.length>1?`<li><select id="mdm" aria-label="Combine conditions"><option value="all"${MD=='all'?' selected':''}>All conditions must be met</option><option value="any"${MD=='any'?' selected':''}>Any condition is enough</option></select></li>`:'')}
-function drawL(){$('#list').innerHTML=RULES.length?RULES.map((r,i)=>{const ev=r.on&&r.ev,mc=ev?ev.res.filter(x=>x.met).length:0,st=!r.on?'Inactive':r.st?'Rule is met now. It alerts again only after it stops being met and then triggers anew.':'Armed and waiting.';
+function drawD(){$('#dr').innerHTML=draft.map((c,i)=>`<li><span>${i?`<span class="op">${MD=='all'?'AND':'OR'}</span>`:''}${esc(HZ.txt(c,UN(SYM)))}</span><button class="x" data-i="${i}" aria-label="Remove condition">✕</button></li>`).join('')+(draft.length>1?`<li><select id="mdm" aria-label="Combine conditions"><option value="all"${MD=='all'?' selected':''}>All conditions must be met</option><option value="any"${MD=='any'?' selected':''}>Any condition is enough</option></select></li>`:'')}
+function drawL(){$('#list').innerHTML=RULES.length?RULES.map((r,i)=>{const ev=r.on&&r.ev,mc=ev?ev.res.filter(x=>x.met).length:0,st=!r.on?'Inactive':r.st?'Rule is met now. Alerts on each check while it remains met.':'Armed and waiting.';
  return`<div class="ri"><b>${esc(r.n)}</b><span class="tag">${esc(r.sym)}</span><span class="tag ${r.on?'on':''}">${r.on?'Active':'Inactive'}</span>
- ${r.c.map((c,j)=>`<div class="mu">${ev&&ev.res[j]&&ev.res[j].met?'●':'○'} ${esc(HZ.txt(c))}${ev&&ev.res[j]?`<div class="note" style="margin-left:14px">${esc(ev.res[j].info)}</div>`:''}</div>`).join('')}
+ ${r.c.map((c,j)=>`<div class="mu">${ev&&ev.res[j]&&ev.res[j].met?'●':'○'} ${esc(HZ.txt(c,UN(r.sym)))}${ev&&ev.res[j]?`<div class="note" style="margin-left:14px">${esc(ev.res[j].info)}</div>`:''}</div>`).join('')}
  <div class="note">${r.c.length>1&&r.on?`${mc} of ${r.c.length} conditions met. ${r.m=='all'?'All are needed.':'Any one is enough.'} `:''}${st}</div>
  <div class="acts"><button class="btn ghost" data-a="t" data-i="${i}">${r.on?'Deactivate':'Activate'}</button><button class="btn ghost" data-a="f" data-i="${i}">Test alert</button><button class="x" data-a="d" data-i="${i}">Delete</button></div></div>`}).join(''):'<p class="mu">No rules yet. Build one above.</p>'}
 $('#k').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;$$('#k button').forEach(x=>x.setAttribute('aria-pressed',x==b));form();msg('')}};
 $('#addc').onclick=()=>{const c=cond();if(c){draft.push(c);drawD();msg('Condition added. Add another or save the rule.')}};
 $('#dr').onclick=e=>{const b=e.target.closest('button');if(b){draft.splice(+b.dataset.i,1);drawD()}};
 $('#dr').onchange=e=>{if(e.target.id=='mdm'){MD=e.target.value;drawD()}};
-$('#save').onclick=()=>{if(!draft.length){const c=cond();if(!c)return;draft.push(c)}const n=$('#rn').value.trim()||'Rule '+(RULES.length+1);RULES.push({n,sym:SYM,c:draft,m:MD,on:false,st:null,last:null});draft=[];MD='all';$('#rn').value='';drawD();SV('hz-rules',RULES);drawL();msg('Saved "'+n+'" for '+SYM+'. Press Activate in the list to start monitoring.')};
+$('#save').onclick=()=>{if(!draft.length){const c=cond();if(!c)return;draft.push(c)}const n=$('#rn').value.trim()||'Rule '+(RULES.length+1);RULES.push({n,sym:SYM,c:draft,m:MD,on:false,st:null,last:null,lastD:null});draft=[];MD='all';$('#rn').value='';drawD();SV('hz-rules',RULES);drawL();msg('Saved "'+n+'" for '+SYM+'. Press Activate in the list to start monitoring.')};
 $('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,r=RULES[i];
  if(b.dataset.a=='d'){RULES.splice(i,1);msg('Deleted "'+r.n+'".')}
- else if(b.dataset.a=='t'){r.on=!r.on;r.st=null;r.last=null;r.ev=null;msg(r.on?`"${r.n}" is active. It alerts when the condition changes from not met to met.`:`"${r.n}" is inactive.`);SV('hz-rules',RULES);drawL();if(r.on)await tick();return}
- else if(b.dataset.a=='f'){const d=DATA[r.sym],l=last(d);if(!l){msg('No price data yet, so a test alert cannot be built.');return}fire(r,HZ.evalRule(r,{intra:d.intra,daily:d.daily||[],off:off(d)},null),true,l.c);msg('Test alert logged. Check the Triggered alerts list.')}
+ else if(b.dataset.a=='t'){r.on=!r.on;r.st=null;r.last=null;r.lastD=null;r.ev=null;msg(r.on?`"${r.n}" is active. Alerts on each check while met.`:`"${r.n}" is inactive.`);SV('hz-rules',RULES);if(r.on){drawL();await tick()}else renderAll();return}
+ else if(b.dataset.a=='f'){if(!last(DATA[r.sym]))await refresh(r.sym);const d=DATA[r.sym],l=last(d);if(!l){msg('No price data yet, so a test alert cannot be built.');return}fire(r,HZ.evalRule(r,{intra:d.intra,daily:d.daily||[],off:off(d),unit:UN(r.sym)},null,Date.now()),true,l.c);msg('Test alert logged. Check the Triggered alerts list.')}
  SV('hz-rules',RULES);renderAll()};
 $('#evl').onclick=e=>{const b=e.target.closest('button');if(b){EVS.splice(+b.dataset.i,1);SV('hz-evs',EVS);renderEvs()}};
 $('#clr').onclick=()=>{EVS=[];SV('hz-evs',EVS);renderEvs()};
