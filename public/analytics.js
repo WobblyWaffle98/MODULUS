@@ -97,20 +97,68 @@
     let days=0;for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)days++;}
     return days;
   }
+  function drawMcCone(res){
+    const el=$('#mc-chart'), rd=$('#mc-readout'); if(!el)return;
+    if(!res||!res.horizon){el.innerHTML='';return;}
+    const steps=Math.min(res.horizon,48);
+    const idx=Array.from({length:steps+1},(_,i)=>Math.round(res.horizon*i/steps));
+    const p30=idx.map(i=>quantile(res.fan[i],.30));
+    const p50=idx.map(i=>quantile(res.fan[i],.50));
+    const p80=idx.map(i=>quantile(res.fan[i],.80));
+    const W=Math.max(300,el.clientWidth||700),H=Math.max(220,el.clientHeight||260),L=50,R=52,T=16,B=28;
+    const all=[res.spot,...p30,...p80].filter(Number.isFinite);
+    let min=Math.min(...all),max=Math.max(...all);if(min===max){min-=1;max+=1;}const pad=(max-min)*.08;min-=pad;max+=pad;
+    const X=k=>L+k/Math.max(1,idx.length-1)*(W-L-R),Y=v=>T+(max-v)/(max-min)*(H-T-B);
+    const pts=arr=>arr.map((v,k)=>X(k)+','+Y(v)).join(' ');
+    const conePts=[...p80.map((v,k)=>X(k)+','+Y(v)),...[...p30].reverse().map((v,k)=>X(idx.length-1-k)+','+Y(v))].join(' ');
+    let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Monte Carlo P30 to P80 probability cone">';
+    for(let i=0;i<5;i++){const v=min+(max-min)*i/4,y=Y(v);svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--ln)" stroke-width=".7"/><text x="2" y="'+(y+3)+'">'+v.toFixed(1)+'</text>';}
+    const ySpot=Y(res.spot);
+    svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ySpot+'" y2="'+ySpot+'" stroke="var(--mu)" stroke-opacity=".45" stroke-dasharray="3 3"/>';
+    svg+='<polygon fill="var(--ac)" fill-opacity=".18" points="'+conePts+'"/>';
+    svg+='<polyline fill="none" stroke="var(--up)" stroke-width="1.6" stroke-dasharray="4 3" points="'+pts(p80)+'"/>';
+    svg+='<polyline fill="none" stroke="var(--dn)" stroke-width="1.6" stroke-dasharray="4 3" points="'+pts(p30)+'"/>';
+    svg+='<polyline fill="none" stroke="var(--ac-hi, var(--ac))" stroke-width="2.2" points="'+pts(p50)+'"/>';
+    const xEnd=X(idx.length-1)+5;
+    let y80=Y(p80.at(-1))+3,y50=Y(p50.at(-1))+3,y30=Y(p30.at(-1))+3;
+    if(y50-y80<12)y80=y50-12;if(y30-y50<12)y30=y50+12;
+    svg+='<text x="'+xEnd+'" y="'+y80+'" style="fill:var(--up);font-weight:600">P80</text>';
+    svg+='<text x="'+xEnd+'" y="'+y50+'" style="fill:var(--ac-hi, var(--ac));font-weight:600">P50</text>';
+    svg+='<text x="'+xEnd+'" y="'+y30+'" style="fill:var(--dn);font-weight:600">P30</text>';
+    svg+='<text x="'+L+'" y="'+(H-8)+'">Today</text><text x="'+(W-R-84)+'" y="'+(H-8)+'">'+res.horizon+' trading days</text>';
+    svg+='<line id="mc-cx" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--mu)" stroke-dasharray="2 3" visibility="hidden"/>';
+    svg+='<circle id="mc-d80" r="3.5" fill="var(--up)" visibility="hidden"/><circle id="mc-d50" r="3.5" fill="var(--ac-hi, var(--ac))" visibility="hidden"/><circle id="mc-d30" r="3.5" fill="var(--dn)" visibility="hidden"/></svg>';
+    el.innerHTML=svg;
+    const baseTxt='P30 '+money(p30.at(-1))+' · P50 '+money(p50.at(-1))+' · P80 '+money(p80.at(-1))+' (hover cone to inspect)';
+    if(rd)rd.textContent=baseTxt;
+    el.onmousemove=e=>{
+      const r=el.getBoundingClientRect();
+      const k=Math.max(0,Math.min(idx.length-1,Math.round((e.clientX-r.left-L)/Math.max(1,W-L-R)*(idx.length-1))));
+      const cx=$('#mc-cx'),d80=$('#mc-d80'),d50=$('#mc-d50'),d30=$('#mc-d30'),x=X(k);
+      if(cx){cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.setAttribute('visibility','visible');}
+      if(d80){d80.setAttribute('cx',x);d80.setAttribute('cy',Y(p80[k]));d80.setAttribute('visibility','visible');}
+      if(d50){d50.setAttribute('cx',x);d50.setAttribute('cy',Y(p50[k]));d50.setAttribute('visibility','visible');}
+      if(d30){d30.setAttribute('cx',x);d30.setAttribute('cy',Y(p30[k]));d30.setAttribute('visibility','visible');}
+      if(rd)rd.textContent='Day '+idx[k]+'  ·  P30 '+money(p30[k])+'  ·  P50 '+money(p50[k])+'  ·  P80 '+money(p80[k]);
+    };
+    el.onmouseleave=()=>{
+      ['#mc-cx','#mc-d80','#mc-d50','#mc-d30'].forEach(s=>{const n=$(s);if(n)n.setAttribute('visibility','hidden');});
+      if(rd)rd.textContent=baseTxt;
+    };
+  }
   function montecarlo(){
     const a=selectedBars(),rets=[];for(let i=1;i<a.length;i++)if(a[i-1].c>0&&a[i].c>0)rets.push(a[i].c/a[i-1].c-1);
     const horizon=Math.min(756,tradingDaysTo($('#mc-date').value)),count=Number($('#mc-count').value)||1000,spot=a.length?a[a.length-1].c:NaN;
     $('#mc-days').textContent='≈ '+horizon+' trading days (weekends excluded; holidays not adjusted)';
-    if(horizon<1){$('#mc-metrics').innerHTML=metric('Forecast date','Choose a future date');$('#mc-percentiles').innerHTML='';$('#mc-chart').innerHTML='';return;}
-    if(rets.length<20||!Number.isFinite(spot)){ $('#mc-metrics').innerHTML=metric('Status','Need 21+ daily closes');$('#mc-chart').innerHTML='';return;}
+    if(horizon<1){$('#mc-metrics').innerHTML=metric('Forecast date','Choose a future date');$('#mc-percentiles').innerHTML='';$('#mc-chart').innerHTML='';if($('#mc-readout'))$('#mc-readout').textContent='';return;}
+    if(rets.length<20||!Number.isFinite(spot)){ $('#mc-metrics').innerHTML=metric('Status','Need 21+ daily closes');$('#mc-chart').innerHTML='';if($('#mc-readout'))$('#mc-readout').textContent='';return;}
     const finals=[],fan=Array.from({length:horizon+1},()=>[]);
     for(let s=0;s<count;s++){let p=spot;fan[0].push(p);for(let d=1;d<=horizon;d++){p*=1+rets[Math.floor(Math.random()*rets.length)];fan[d].push(p);}finals.push(p);}
     mcResult={fan,finals,spot,horizon,count};
     const levels=[5,10,20,30,40,50,60,70,80,90,95],vals=levels.map(q=>quantile(finals,q/100));
-    $('#mc-metrics').innerHTML=metric('Starting price',money(spot))+metric('Median P50',money(vals[5]))+metric('Forecast date',fmtDate(new Date($('#mc-date').value+'T12:00:00').getTime()))+metric('Simulations',count.toLocaleString());
+    $('#mc-metrics').innerHTML=metric('Starting price',money(spot))+metric('P30 (downside)',money(vals[3]))+metric('Median P50',money(vals[5]))+metric('P80 (upside)',money(vals[8]))+metric('Forecast date',fmtDate(new Date($('#mc-date').value+'T12:00:00').getTime()))+metric('Simulations',count.toLocaleString());
     $('#mc-percentiles').innerHTML='<table><thead><tr><th>Percentile</th>'+levels.map(q=>'<th>P'+q+'</th>').join('')+'</tr></thead><tbody><tr><td>Price</td>'+vals.map(v=>'<td>'+money(v)+'</td>').join('')+'</tr><tr><td>Return</td>'+vals.map(v=>'<td>'+pct((v/spot-1)*100)+'</td>').join('')+'</tr></tbody></table>';
-    const steps=12,idx=Array.from({length:steps+1},(_,i)=>Math.round(horizon*i/steps));
-    chartSvg('#mc-chart',[{values:idx.map(i=>quantile(fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:horizon+' trading days'});
+    drawMcCone(mcResult);
   }
 
   function rollingVolatility(closes,windowSize){
@@ -166,5 +214,5 @@
   $('#mc-date').addEventListener('change',montecarlo);
   window.addEventListener('modulus:symbol',load);
   const today=new Date().toISOString().slice(0,10);$('#analysis-to').value=today;const oneYear=new Date();oneYear.setFullYear(oneYear.getFullYear()-1);$('#analysis-from').value=oneYear.toISOString().slice(0,10);const forecast=new Date();forecast.setDate(forecast.getDate()+126);$('#mc-date').value=forecast.toISOString().slice(0,10);
-  window.addEventListener('resize',()=>{seasonality();historicalVolatility();if(mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
+  window.addEventListener('resize',()=>{seasonality();historicalVolatility();if(mcResult)drawMcCone(mcResult);});
 })();

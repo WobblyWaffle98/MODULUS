@@ -1333,7 +1333,15 @@ ol li {
     <div class="analysis-grid" id="mc-metrics"></div>
     <div class="mc-results">
       <div class="mc-chart-wrap">
-        <div class="visual-label">MEDIAN SIMULATED PATH</div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <div class="visual-label" style="margin:0">PROBABILITY CONE (P30 – P80 &amp; P50 MEDIAN)</div>
+          <div class="lg">
+            <span style="color:var(--up)">┅ P80</span>
+            <span style="color:var(--ac-hi)">━ P50</span>
+            <span style="color:var(--dn)">┅ P30</span>
+          </div>
+        </div>
+        <div class="note" id="mc-readout" style="font-family:var(--sf);font-size:11px;margin-bottom:6px">Hover the cone to inspect simulated percentiles</div>
         <div class="analysis-chart" id="mc-chart"></div>
       </div>
       <div class="mc-percentile-wrap">
