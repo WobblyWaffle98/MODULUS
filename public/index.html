@@ -1,1359 +1,1915 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07080a">
-<title>MODULUS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-(() => {
-  try {
-    const t = localStorage.getItem('modulus-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-})();
-</script>
-<style>
-/* ==========================================================================
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <title>MODULUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('modulus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { }
+    })();
+  </script>
+  <style>
+    /* ==========================================================================
    MODULUS · VELVET OBSIDIAN BENTO × PETRONAS EMERALD
+   MODULUS · COSMIC OBSIDIAN × PETRONAS EMERALD
+   Deep-space fintech aesthetic · Glassmorphism + backdrop-blur
    ========================================================================== */
-:root {
-  --outer: #060709;
-  --shell: #0b0e10;
-  --bg: #080b0c;
-  --p: #111618;
-  --p2: #171f22;
-  --glass: linear-gradient(165deg, rgba(255, 255, 255, 0.046) 0%, rgba(255, 255, 255, 0.014) 100%);
-  --glass-hi: linear-gradient(165deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.022) 100%);
-  --well: rgba(4, 7, 8, 0.56);
-  --ln: rgba(255, 255, 255, 0.075);
-  --ln-hi: rgba(255, 255, 255, 0.145);
-  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.075);
-  --tx: #eff5f4;
-  --tx-soft: #b8c9c7;
-  --mu: #738886;
-  --ac: #00a19c;        /* PETRONAS Emerald Teal */
-  --ac-hi: #00d2b8;     /* Luminous Emerald */
-  --ac-soft: rgba(0, 161, 156, 0.14);
-  --ac-glow: rgba(0, 210, 184, 0.30);
-  --up: #00d4a1;
-  --dn: #f26d6d;
-  --ma50: #6cb8ff;
-  --btn-tx: #ffffff;
-  --shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
-  --shadow-shell: 0 30px 90px rgba(0, 0, 0, 0.70);
-  --sf: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --ss: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color-scheme: dark;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
+    :root {
+      --outer: #060709;
+      --shell: #0b0e10;
+      --bg: #080b0c;
+      --p: #111618;
+      --p2: #171f22;
+      --glass: linear-gradient(165deg, rgba(255, 255, 255, 0.046) 0%, rgba(255, 255, 255, 0.014) 100%);
+      --glass-hi: linear-gradient(165deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.022) 100%);
+      --well: rgba(4, 7, 8, 0.56);
+      --ln: rgba(255, 255, 255, 0.075);
+      --ln-hi: rgba(255, 255, 255, 0.145);
+      --rim: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      --tx: #eff5f4;
+      --tx-soft: #b8c9c7;
+      --mu: #738886;
+      --ac: #00a19c;
+      /* PETRONAS Emerald Teal */
+      --ac-hi: #00d2b8;
+      /* Luminous Emerald */
+      --ac-soft: rgba(0, 161, 156, 0.14);
+      --ac-glow: rgba(0, 210, 184, 0.30);
+      --outer: #05060a;
+      --shell: rgba(10, 12, 18, 0.92);
+      --shell-solid: #0a0c12;
+      --bg: #070810;
+      --p: rgba(14, 16, 24, 0.78);
+      --p-solid: #0e1018;
+      --p2: #141620;
+      --glass: rgba(255, 255, 255, 0.035);
+      --glass-hi: rgba(255, 255, 255, 0.065);
+      --glass-card: linear-gradient(165deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+      --well: rgba(6, 8, 14, 0.62);
+      --ln: rgba(255, 255, 255, 0.07);
+      --ln-hi: rgba(255, 255, 255, 0.14);
+      --rim: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --rim-hi: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --tx: #eaf1f0;
+      --tx-soft: #b4c5c3;
+      --mu: #667b79;
+      --ac: #00a19c;
+      --ac-hi: #00d2b8;
+      --ac-soft: rgba(0, 161, 156, 0.12);
+      --ac-glow: rgba(0, 210, 184, 0.28);
+      --up: #00d4a1;
+      --dn: #f26d6d;
+      --ma50: #6cb8ff;
+      --btn-tx: #ffffff;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
+      --shadow-shell: 0 30px 90px rgba(0, 0, 0, 0.70);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --shadow-shell: 0 40px 100px rgba(0, 0, 0, 0.75);
+      --blur: blur(16px);
+      --sf: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+      --ss: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color-scheme: dark;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
-:root[data-theme=light] {
-  --outer: #e5eeee;
-  --shell: #f4f9f9;
-  --bg: #ecf4f4;
-  --p: #ffffff;
-  --p2: #e4f0ef;
-  --glass: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 251, 251, 0.88) 100%);
-  --glass-hi: linear-gradient(165deg, #ffffff 0%, #ebf5f4 100%);
-  --well: rgba(226, 239, 238, 0.55);
-  --ln: rgba(12, 48, 46, 0.10);
-  --ln-hi: rgba(0, 140, 135, 0.30);
-  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --tx: #0a1c1b;
-  --tx-soft: #2c4a47;
-  --mu: #577774;
-  --ac: #008b86;
-  --ac-hi: #00a19c;
-  --ac-soft: rgba(0, 140, 135, 0.11);
-  --ac-glow: rgba(0, 140, 135, 0.22);
-  --up: #00916d;
-  --dn: #c93b3b;
-  --ma50: #2979c9;
-  --btn-tx: #ffffff;
-  --shadow: 0 12px 32px rgba(9, 44, 42, 0.08);
-  --shadow-shell: 0 24px 64px rgba(9, 44, 42, 0.11);
-  color-scheme: light;
-}
+    :root[data-theme=light] {
+      --outer: #e5eeee;
+      --shell: #f4f9f9;
+      --shell: rgba(244, 249, 249, 0.92);
+      --shell-solid: #f4f9f9;
+      --bg: #ecf4f4;
+      --p: #ffffff;
+      --p: rgba(255, 255, 255, 0.82);
+      --p-solid: #ffffff;
+      --p2: #e4f0ef;
+      --glass: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 251, 251, 0.88) 100%);
+      --glass-hi: linear-gradient(165deg, #ffffff 0%, #ebf5f4 100%);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-hi: rgba(255, 255, 255, 0.88);
+      --glass-card: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 251, 251, 0.85) 100%);
+      --well: rgba(226, 239, 238, 0.55);
+      --ln: rgba(12, 48, 46, 0.10);
+      --ln-hi: rgba(0, 140, 135, 0.30);
+      --rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --rim-hi: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --tx: #0a1c1b;
+      --tx-soft: #2c4a47;
+      --mu: #577774;
+      --ac: #008b86;
+      --ac-hi: #00a19c;
+      --ac-soft: rgba(0, 140, 135, 0.11);
+      --ac-glow: rgba(0, 140, 135, 0.22);
+      --up: #00916d;
+      --dn: #c93b3b;
+      --ma50: #2979c9;
+      --btn-tx: #ffffff;
+      --shadow: 0 12px 32px rgba(9, 44, 42, 0.08);
+      --shadow-shell: 0 24px 64px rgba(9, 44, 42, 0.11);
+      --blur: blur(12px);
+      color-scheme: light;
+    }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
+    * {
+      box-sizing: border-box;
+    }
 
-html {
-  height: auto;
-  min-height: 100%;
-  overflow-x: clip;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-}
+    [hidden] {
+      display: none !important;
+    }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  padding: clamp(10px, 1.8vw, 22px);
-  overflow-x: clip;
-  background-color: var(--outer);
-  background-image:
-    radial-gradient(920px 440px at 14% -4%, rgba(0, 161, 156, 0.18), transparent 62%),
-    radial-gradient(700px 380px at 88% 4%, rgba(0, 210, 184, 0.09), transparent 58%);
-  color: var(--tx);
-  font: 13px/1.5 var(--ss);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-}
+    html {
+      height: auto;
+      min-height: 100%;
+      overflow-x: clip;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
 
-.app-shell {
-  position: relative;
-  max-width: 1520px;
-  margin: 0 auto;
-  min-height: calc(100dvh - clamp(20px, 3.6vw, 44px));
-  display: flex;
-  flex-direction: column;
-  background: var(--shell);
-  border: 1px solid var(--ln);
-  border-radius: 24px;
-  box-shadow: var(--rim), var(--shadow-shell);
-  overflow: hidden;
-}
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: clamp(10px, 1.8vw, 22px);
+      overflow-x: clip;
+      background-color: var(--outer);
+      background-image:
+        radial-gradient(920px 440px at 14% -4%, rgba(0, 161, 156, 0.18), transparent 62%),
+        radial-gradient(700px 380px at 88% 4%, rgba(0, 210, 184, 0.09), transparent 58%);
+      /* Primary teal nebula — top left */
+      radial-gradient(1100px 600px at 8% -8%, rgba(0, 161, 156, 0.22), transparent 60%),
+      /* Secondary teal bloom — top right */
+      radial-gradient(800px 400px at 92% 2%, rgba(0, 210, 184, 0.10), transparent 55%),
+      /* Warm accent bloom — bottom left */
+      radial-gradient(600px 500px at 5% 95%, rgba(0, 120, 115, 0.12), transparent 60%),
+      /* Subtle ring arc (via conic-gradient trick) */
+      radial-gradient(850px 850px at 20% -15%, rgba(0, 210, 184, 0.06) 48%, transparent 50%);
+      color: var(--tx);
+      font: 13px/1.5 var(--ss);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Custom slim scrollbars */
-::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--ln-hi); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: var(--ac); }
+    /* Decorative floating orbs */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
 
-button:focus-visible, input:focus-visible, select:focus-visible, td:focus-visible {
-  outline: 2px solid var(--ac-hi);
-  outline-offset: 2px;
-}
-button, input, select { font: inherit; }
+    body::before {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(0, 210, 184, 0.14), transparent 70%);
+      filter: blur(60px);
+    }
 
-/* ==========================================================================
+    body::after {
+      width: 220px;
+      height: 220px;
+      bottom: 10%;
+      right: 5%;
+      background: radial-gradient(circle, rgba(0, 161, 156, 0.10), transparent 70%);
+      filter: blur(50px);
+    }
+
+    :root[data-theme=light] body::before,
+    :root[data-theme=light] body::after {
+      opacity: 0.25;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1520px;
+      margin: 0 auto;
+      min-height: calc(100dvh - clamp(20px, 3.6vw, 44px));
+      display: flex;
+      flex-direction: column;
+      background: var(--shell);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--ln);
+      border-radius: 24px;
+      box-shadow: var(--rim), var(--shadow-shell);
+      overflow: hidden;
+    }
+
+    /* Custom slim scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--ln-hi);
+      border-radius: 99px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ac);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    td:focus-visible {
+      outline: 2px solid var(--ac-hi);
+      outline-offset: 2px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    /* ==========================================================================
    FLOATING PILL TOP BAR & NAVIGATION
    ========================================================================== */
-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  padding: 16px clamp(18px, 2.4vw, 28px);
-  border-bottom: 1px solid var(--ln);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 100%);
-  flex-wrap: wrap;
-}
+    header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      padding: 16px clamp(18px, 2.4vw, 28px);
+      border-bottom: 1px solid var(--ln);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+      flex-wrap: wrap;
+    }
 
-.head-l {
-  display: flex;
-  align-items: center;
-  gap: 16px 22px;
-  min-width: 0;
-  flex-wrap: wrap;
-}
+    .head-l {
+      display: flex;
+      align-items: center;
+      gap: 16px 22px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 15px var(--ss);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--tx);
-  flex: 0 0 auto;
-}
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  padding: 4px;
-  border-radius: 10px;
-  background: var(--ac-soft);
-  border: 1px solid color-mix(in srgb, var(--ac-hi) 40%, var(--ln));
-  box-shadow: 0 0 18px var(--ac-soft);
-  flex: 0 0 auto;
-}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 15px var(--ss);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--tx);
+      flex: 0 0 auto;
+    }
 
-/* Pill Navigation Switcher inside header */
-#app-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--well);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-}
-#app-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 6px 16px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--mu);
-  font: 600 12.5px var(--ss);
-  cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-#app-tabs button svg { width: 14px; height: 14px; opacity: 0.78; }
-#app-tabs button:hover { color: var(--tx); }
-#app-tabs button[aria-selected=true] {
-  color: var(--tx);
-  background: var(--glass-hi);
-  border-color: var(--ln-hi);
-  box-shadow: var(--rim), 0 4px 14px rgba(0, 0, 0, 0.28);
-}
-#app-tabs button[aria-selected=true] svg { color: var(--ac-hi); opacity: 1; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--ac-soft);
+      border: 1px solid color-mix(in srgb, var(--ac-hi) 40%, var(--ln));
+      box-shadow: 0 0 18px var(--ac-soft);
+      box-shadow: 0 0 22px var(--ac-glow);
+      flex: 0 0 auto;
+    }
 
-.tick {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 5px 14px 5px 8px;
-  border-radius: 999px;
-  background: var(--well);
-  border: 1px solid var(--ln);
-}
-.tick #inst {
-  order: -1;
-  font: 600 11px var(--sf);
-  letter-spacing: 0.05em;
-  color: var(--ac-hi);
-  background: var(--ac-soft);
-  border: 1px solid color-mix(in srgb, var(--ac-hi) 35%, transparent);
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.tick b {
-  font: 600 18px var(--sf);
-  color: var(--tx);
-  letter-spacing: -0.02em;
-}
-.tick #chg {
-  font: 600 12px var(--sf);
-}
+    /* Pill Navigation Switcher inside header */
+    #app-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--well);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      backdrop-filter: blur(8px);
+    }
 
-.head-r {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-  flex-wrap: wrap;
-}
+    #app-tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 6px 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--mu);
+      font: 600 12.5px var(--ss);
+      cursor: pointer;
+      transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
 
-.src-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--well);
-  border: 1px solid var(--ln);
-  color: var(--mu);
-  font-size: 11.5px;
-}
-#clk {
-  font-family: var(--sf);
-  font-size: 11px;
-  color: var(--tx-soft);
-}
+    #app-tabs button svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.78;
+    }
 
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--glass);
-  color: var(--tx-soft);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color .18s ease, color .18s ease, background .18s ease;
-}
-.theme-btn:hover {
-  border-color: var(--ac-hi);
-  color: var(--ac-hi);
-  background: var(--ac-soft);
-}
+    #app-tabs button svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.72;
+    }
 
-/* ==========================================================================
+    #app-tabs button:hover {
+      color: var(--tx);
+    }
+
+    #app-tabs button[aria-selected=true] {
+      color: var(--tx);
+      background: var(--glass-hi);
+      border-color: var(--ln-hi);
+      box-shadow: var(--rim), 0 4px 14px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--rim-hi), 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    #app-tabs button[aria-selected=true] svg {
+      color: var(--ac-hi);
+      opacity: 1;
+    }
+
+    .tick {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 5px 14px 5px 8px;
+      border-radius: 999px;
+      background: var(--well);
+      border: 1px solid var(--ln);
+    }
+
+    .tick #inst {
+      order: -1;
+      font: 600 11px var(--sf);
+      letter-spacing: 0.05em;
+      color: var(--ac-hi);
+      background: var(--ac-soft);
+      border: 1px solid color-mix(in srgb, var(--ac-hi) 35%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tick b {
+      font: 600 18px var(--sf);
+      color: var(--tx);
+      letter-spacing: -0.02em;
+    }
+
+    .tick #chg {
+      font: 600 12px var(--sf);
+    }
+
+    .head-r {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .src-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--well);
+      border: 1px solid var(--ln);
+      color: var(--mu);
+      font-size: 11.5px;
+    }
+
+    #clk {
+      font-family: var(--sf);
+      font-size: 11px;
+      color: var(--tx-soft);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass);
+      color: var(--tx-soft);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+      transition: border-color .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--ac-hi);
+      color: var(--ac-hi);
+      background: var(--ac-soft);
+      box-shadow: 0 0 16px var(--ac-soft);
+    }
+
+    /* ==========================================================================
    INSTRUMENT STRIP & ENERGY WATCHLIST BENTO TILES
    ========================================================================== */
-.strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
-  padding: 12px clamp(18px, 2.4vw, 28px) 6px;
-  flex-wrap: wrap;
-}
-.strip > div {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-.strip .sel2 { order: -1; }
-.strip label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--mu);
-}
-.strip #perf {
-  margin-left: auto;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+    .strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px clamp(18px, 2.4vw, 28px) 6px;
+      flex-wrap: wrap;
+    }
 
-.pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  padding: 5px 12px;
-  background: var(--glass);
-  box-shadow: var(--rim);
-  color: var(--mu);
-  font-size: 11px;
-  white-space: nowrap;
-}
-.pill b { color: var(--tx); font-family: var(--sf); font-weight: 600; }
-.pill small { font-size: 10.5px; font-family: var(--sf); }
-.up, .pill b.up { color: var(--up); }
-.dn, .pill b.dn { color: var(--dn); }
-.mu { color: var(--mu); }
+    .strip>div {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
 
-.wlbar {
-  display: flex;
-  gap: 10px;
-  padding: 8px clamp(18px, 2.4vw, 28px) 14px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.wl {
-  position: relative;
-  flex: 1 0 132px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 11px 15px;
-  background: var(--glass);
-  border: 1px solid var(--ln);
-  border-radius: 15px;
-  box-shadow: var(--rim);
-  color: var(--tx);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .15s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-.wl:not(.sp):hover {
-  transform: translateY(-1px);
-  border-color: var(--ln-hi);
-  background: var(--glass-hi);
-}
-.wl span {
-  color: var(--mu);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
-}
-.wl b {
-  font: 600 16px var(--sf);
-  letter-spacing: -0.015em;
-}
-.wl em {
-  font-style: normal;
-  font-family: var(--sf);
-  font-size: 11px;
-  font-weight: 500;
-}
-.wl.on {
-  background: linear-gradient(160deg, rgba(0, 161, 156, 0.18) 0%, rgba(0, 161, 156, 0.04) 100%), var(--p);
-  border-color: color-mix(in srgb, var(--ac-hi) 60%, var(--ln));
-  box-shadow: var(--rim), 0 8px 24px rgba(0, 161, 156, 0.16);
-}
-.wl.on span { color: var(--ac-hi); }
-.wl.sp {
-  cursor: default;
-  flex-basis: 142px;
-  background: var(--well);
-}
+    .strip .sel2 {
+      order: -1;
+    }
 
-/* ==========================================================================
+    .strip label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mu);
+    }
+
+    .strip #perf {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: var(--glass);
+      box-shadow: var(--rim);
+      color: var(--mu);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .pill b {
+      color: var(--tx);
+      font-family: var(--sf);
+      font-weight: 600;
+    }
+
+    .pill small {
+      font-size: 10.5px;
+      font-family: var(--sf);
+    }
+
+    .up,
+    .pill b.up {
+      color: var(--up);
+    }
+
+    .dn,
+    .pill b.dn {
+      color: var(--dn);
+    }
+
+    .mu {
+      color: var(--mu);
+    }
+
+    .wlbar {
+      display: flex;
+      gap: 10px;
+      padding: 8px clamp(18px, 2.4vw, 28px) 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .wl {
+      position: relative;
+      flex: 1 0 132px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 15px;
+      background: var(--glass);
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      box-shadow: var(--rim);
+      color: var(--tx);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .wl:not(.sp):hover {
+      transform: translateY(-1px);
+      transform: translateY(-2px);
+      border-color: var(--ln-hi);
+      background: var(--glass-hi);
+      box-shadow: var(--rim-hi), 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .wl span {
+      color: var(--mu);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+
+    .wl b {
+      font: 600 16px var(--sf);
+      letter-spacing: -0.015em;
+    }
+
+    .wl em {
+      font-style: normal;
+      font-family: var(--sf);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .wl.on {
+      background: linear-gradient(160deg, rgba(0, 161, 156, 0.18) 0%, rgba(0, 161, 156, 0.04) 100%), var(--p);
+      background: linear-gradient(160deg, rgba(0, 161, 156, 0.18) 0%, rgba(0, 161, 156, 0.04) 100%), var(--p-solid);
+      border-color: color-mix(in srgb, var(--ac-hi) 60%, var(--ln));
+      box-shadow: var(--rim), 0 8px 24px rgba(0, 161, 156, 0.16);
+      box-shadow: var(--rim-hi), 0 0 20px rgba(0, 161, 156, 0.18), 0 8px 24px rgba(0, 161, 156, 0.14);
+    }
+
+    .wl.on span {
+      color: var(--ac-hi);
+    }
+
+    .wl.sp {
+      cursor: default;
+      flex-basis: 142px;
+      background: var(--well);
+    }
+
+    /* ==========================================================================
    CAPSULE INPUTS, BUTTONS & SEGMENTED CONTROLS
    ========================================================================== */
-select, .f, input[type="date"] {
-  background: var(--well);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-  border-radius: 999px;
-  color: var(--tx);
-  padding: 7px 14px;
-  min-height: 36px;
-  font: 13px var(--ss);
-  max-width: 100%;
-  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
-}
-select:hover, .f:hover, input[type="date"]:hover {
-  border-color: var(--ln-hi);
-}
-select:focus, .f:focus, input[type="date"]:focus {
-  border-color: var(--ac-hi);
-  box-shadow: 0 0 0 3px var(--ac-soft);
-  outline: none;
-}
+    select,
+    .f,
+    input[type="date"] {
+      background: var(--well);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      border-radius: 999px;
+      color: var(--tx);
+      padding: 7px 14px;
+      min-height: 36px;
+      font: 13px var(--ss);
+      max-width: 100%;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: linear-gradient(135deg, #008f8a 0%, var(--ac) 48%, var(--ac-hi) 100%);
-  color: var(--btn-tx);
-  border: 0;
-  border-radius: 999px;
-  font: 600 12.5px var(--ss);
-  min-height: 36px;
-  padding: 7px 18px;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px var(--ac-glow);
-  transition: filter .15s ease, transform .12s ease, box-shadow .15s ease;
-}
-.btn:hover {
-  filter: brightness(1.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px var(--ac-glow);
-}
-.btn:active { transform: translateY(1px); }
+    select:hover,
+    .f:hover,
+    input[type="date"]:hover {
+      border-color: var(--ln-hi);
+    }
 
-.btn.ghost {
-  background: var(--glass);
-  color: var(--tx-soft);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.btn.ghost:hover {
-  border-color: var(--ac-hi);
-  color: var(--ac-hi);
-  background: var(--ac-soft);
-}
+    select:focus,
+    .f:focus,
+    input[type="date"]:focus {
+      border-color: var(--ac-hi);
+      box-shadow: 0 0 0 3px var(--ac-soft);
+      box-shadow: 0 0 0 3px var(--ac-soft), 0 0 16px var(--ac-soft);
+      outline: none;
+    }
 
-.x {
-  background: none;
-  border: 1px solid transparent;
-  color: var(--dn);
-  cursor: pointer;
-  font: 600 11.5px var(--ss);
-  padding: 4px 10px;
-  border-radius: 999px;
-  transition: background .15s ease, border-color .15s ease;
-}
-.x:hover {
-  background: color-mix(in srgb, var(--dn) 14%, transparent);
-  border-color: color-mix(in srgb, var(--dn) 30%, transparent);
-}
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #008f8a 0%, var(--ac) 48%, var(--ac-hi) 100%);
+      color: var(--btn-tx);
+      border: 0;
+      border-radius: 999px;
+      font: 600 12.5px var(--ss);
+      min-height: 36px;
+      padding: 7px 18px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px var(--ac-glow);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 22px var(--ac-glow);
+      transition: filter .15s ease, transform .12s ease, box-shadow .15s ease;
+    }
 
-.seg {
-  display: inline-flex;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  background: var(--well);
-  box-shadow: var(--rim);
-  max-width: 100%;
-  flex-wrap: wrap;
-}
-.seg button {
-  flex: 1;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--mu);
-  min-height: 30px;
-  padding: 4px 12px;
-  cursor: pointer;
-  font: 600 11.5px var(--sf);
-  white-space: nowrap;
-  transition: background .16s ease, color .16s ease, border-color .16s ease;
-}
-.seg.sm button { flex: none; padding: 4px 10px; font-size: 11px; }
-.seg button:hover { color: var(--tx); }
-.seg button[aria-pressed=true] {
-  background: var(--glass-hi);
-  border-color: var(--ln-hi);
-  color: var(--ac-hi);
-  box-shadow: var(--rim), 0 2px 10px rgba(0, 0, 0, 0.25);
-}
+    .btn:hover {
+      filter: brightness(1.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px var(--ac-glow);
+      filter: brightness(1.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 30px var(--ac-glow);
+    }
 
-input[type="checkbox"] {
-  accent-color: var(--ac-hi);
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
-}
+    .btn:active {
+      transform: translateY(1px);
+    }
 
-/* ==========================================================================
+    .btn.ghost {
+      background: var(--glass);
+      color: var(--tx-soft);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--ac-hi);
+      color: var(--ac-hi);
+      background: var(--ac-soft);
+      box-shadow: 0 0 14px var(--ac-soft);
+    }
+
+    .x {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--dn);
+      cursor: pointer;
+      font: 600 11.5px var(--ss);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .x:hover {
+      background: color-mix(in srgb, var(--dn) 14%, transparent);
+      border-color: color-mix(in srgb, var(--dn) 30%, transparent);
+    }
+
+    .seg {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      background: var(--well);
+      box-shadow: var(--rim);
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .seg button {
+      flex: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--mu);
+      min-height: 30px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font: 600 11.5px var(--sf);
+      white-space: nowrap;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+      transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .seg.sm button {
+      flex: none;
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .seg button:hover {
+      color: var(--tx);
+    }
+
+    .seg button[aria-pressed=true] {
+      background: var(--glass-hi);
+      border-color: var(--ln-hi);
+      color: var(--ac-hi);
+      box-shadow: var(--rim), 0 2px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--rim), 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--ac-hi);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
    MONITOR BENTO WORKSPACE
    ========================================================================== */
-main#monitor-view {
-  display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
-  grid-template-rows: auto auto;
-  align-content: start;
-  align-items: stretch;
-  gap: 16px;
-  padding: 6px clamp(18px, 2.4vw, 28px) 28px;
-  width: 100%;
-  min-width: 0;
-}
+    main#monitor-view {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      grid-template-rows: auto auto;
+      align-content: start;
+      align-items: stretch;
+      gap: 16px;
+      padding: 6px clamp(18px, 2.4vw, 28px) 28px;
+      width: 100%;
+      min-width: 0;
+    }
 
-.card {
-  position: relative;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px 22px;
-  background: var(--glass), var(--p);
-  border: 1px solid var(--ln);
-  border-radius: 20px;
-  box-shadow: var(--rim), var(--shadow);
-  transition: border-color .2s ease;
-}
-.card:hover { border-color: var(--ln-hi); }
+    .card {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 22px;
+      background: var(--glass), var(--p);
+      background: var(--glass-card), var(--p-solid);
+      border: 1px solid var(--ln);
+      border-radius: 20px;
+      box-shadow: var(--rim), var(--shadow);
+      transition: border-color .2s ease;
+      box-shadow: var(--rim-hi), var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color .2s ease, box-shadow .3s ease;
+    }
 
-#monitor-view #chart-card {
-  grid-column: 1;
-  grid-row: 1;
-  min-height: 495px;
-}
-#monitor-view #snap {
-  grid-column: 2;
-  grid-row: 1;
-  min-height: 495px;
-  background:
-    radial-gradient(280px 180px at 50% 18%, rgba(0, 161, 156, 0.16), transparent 72%),
-    var(--glass),
-    var(--p);
-}
-#monitor-view #rules {
-  grid-column: 1;
-  grid-row: 2;
-}
-#monitor-view #alerts {
-  grid-column: 2;
-  grid-row: 2;
-}
+    .card:hover {
+      border-color: var(--ln-hi);
+    }
 
-.hd {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.panel-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-.panel-kicker, .visual-label {
-  display: block;
-  font: 700 9.5px var(--sf);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ac-hi);
-  margin-bottom: 3px;
-}
-.panel-subtitle, .panel-index { display: none; }
+    .card:hover {
+      border-color: var(--ln-hi);
+      box-shadow: var(--rim-hi), 0 24px 56px rgba(0, 0, 0, 0.55);
+    }
 
-h2 {
-  font: 600 18px var(--ss);
-  margin: 0;
-  letter-spacing: -0.02em;
-  color: var(--tx);
-}
+    #monitor-view #chart-card {
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 495px;
+    }
 
-h3 {
-  font: 600 11px var(--ss);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--mu);
-  margin: 4px 0 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    #monitor-view #snap {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 495px;
+      background:
+        radial-gradient(280px 180px at 50% 18%, rgba(0, 161, 156, 0.16), transparent 72%),
+        var(--glass),
+        var(--p);
+      radial-gradient(280px 180px at 50% 15%, rgba(0, 210, 184, 0.14), transparent 72%),
+      var(--glass-card),
+      var(--p-solid);
+    }
 
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-.sel2 {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.lg {
-  display: inline-flex;
-  gap: 12px;
-  font-size: 11.5px;
-  color: var(--mu);
-  flex-wrap: wrap;
-  align-items: center;
-}
-#rd {
-  font-family: var(--sf);
-  font-size: 11.5px;
-  color: var(--tx-soft);
-}
-.note {
-  color: var(--mu);
-  font-size: 11.5px;
-  margin: 0;
-  line-height: 1.48;
-}
-.warn { color: var(--dn); font-size: 12px; margin: 0; }
+    #monitor-view #rules {
+      grid-column: 1;
+      grid-row: 2;
+    }
 
-/* Chart Well */
-.box {
-  position: relative;
-  width: 100%;
-  height: clamp(320px, 37vw, 460px);
-  min-height: 310px;
-  flex: 1 1 auto;
-  overflow: hidden;
-  background:
-    radial-gradient(600px 240px at 75% 15%, rgba(0, 161, 156, 0.08), transparent 70%),
-    var(--well);
-  border: 1px solid var(--ln);
-  border-radius: 16px;
-}
-.box svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-svg text { fill: var(--mu); font: 10px var(--sf); }
+    #monitor-view #alerts {
+      grid-column: 2;
+      grid-row: 2;
+    }
 
-/* Live Snapshot Hero */
-.live-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--up);
-  font: 600 10.5px var(--sf);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  background: color-mix(in srgb, var(--up) 10%, var(--well));
-  border: 1px solid color-mix(in srgb, var(--up) 35%, var(--ln));
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.live-indicator i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--up);
-  box-shadow: 0 0 0 0 rgba(0, 212, 161, 0.7);
-  animation: pulseDot 2.2s infinite;
-}
-@keyframes pulseDot {
-  0% { box-shadow: 0 0 0 0 rgba(0, 212, 161, 0.55); }
-  70% { box-shadow: 0 0 0 7px rgba(0, 212, 161, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(0, 212, 161, 0); }
-}
+    .hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-.big {
-  font: 600 clamp(36px, 3.2vw, 48px) var(--sf);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--tx);
-}
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
 
-.lvt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.lvt td { padding: 8px 6px; border-bottom: 1px solid var(--ln); }
-.lvt tr:last-child td { border-bottom: 0; }
-.lvt tr:hover td { background: var(--ac-soft); }
-.lvt td:first-child { color: var(--tx-soft); border-radius: 6px 0 0 6px; }
-.lvt td:nth-child(2) { text-align: right; font-family: var(--sf); font-weight: 600; color: var(--tx); }
-.lvt td:nth-child(3) { text-align: right; padding-left: 10px; font-size: 11px; font-family: var(--sf); border-radius: 0 6px 6px 0; }
+    .panel-kicker,
+    .visual-label {
+      display: block;
+      font: 700 9.5px var(--sf);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ac-hi);
+      margin-bottom: 3px;
+      text-shadow: 0 0 18px var(--ac-soft);
+    }
 
-/* Rules Builder & List */
-.rules-split {
-  display: grid;
-  grid-template-columns: minmax(275px, 0.95fr) minmax(0, 1.15fr);
-  gap: 20px;
-  align-items: start;
-}
-.bld {
-  background: var(--well);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.rules-list {
-  border-left: 1px solid var(--ln);
-  padding-left: 20px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+    .panel-subtitle,
+    .panel-index {
+      display: none;
+    }
 
-ol { list-style: none; margin: 0; padding: 0; }
-ol li {
-  background: var(--glass);
-  border: 1px solid var(--ln);
-  border-radius: 12px;
-  padding: 8px 12px;
-  margin-bottom: 6px;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-  font-size: 12.5px;
-}
-.op {
-  color: var(--ac-hi);
-  font: 700 10.5px var(--sf);
-  margin-right: 8px;
-  letter-spacing: 0.06em;
-  background: var(--ac-soft);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-#msg { min-height: 17px; margin: 0; color: var(--ac-hi); font-size: 12px; }
+    h2 {
+      font: 600 18px var(--ss);
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--tx);
+    }
 
-.grow {
-  flex: 1;
-  min-height: 90px;
-  max-height: 340px;
-  overflow: auto;
-  padding-right: 4px;
-}
+    h3 {
+      font: 600 11px var(--ss);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mu);
+      margin: 4px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-#list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 10px;
-}
-.ri {
-  min-width: 0;
-  padding: 13px 15px;
-  border: 1px solid var(--ln);
-  border-radius: 15px;
-  background: var(--well);
-  box-shadow: var(--rim);
-  overflow-wrap: anywhere;
-  transition: border-color .16s ease, background .16s ease;
-}
-.ri:hover { border-color: var(--ln-hi); }
-.ri b { font: 600 14px var(--ss); color: var(--tx); }
-.tag {
-  display: inline-block;
-  font: 600 10.5px var(--sf);
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  padding: 2px 9px;
-  margin-left: 6px;
-  color: var(--mu);
-  background: var(--glass);
-}
-.tag.on {
-  color: var(--up);
-  background: color-mix(in srgb, var(--up) 12%, var(--well));
-  border-color: color-mix(in srgb, var(--up) 45%, var(--ln));
-}
-.acts {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
 
-/* Alert Center & Countdown Bar */
-.bar {
-  height: 5px;
-  background: var(--well);
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  margin-top: 8px;
-  overflow: hidden;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--ac) 0%, var(--ac-hi) 100%);
-  border-radius: 999px;
-  transition: width 1s linear;
-}
-#evl { display: flex; flex-direction: column; gap: 8px; }
+    .sel2 {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
-/* ==========================================================================
+    .lg {
+      display: inline-flex;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--mu);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #rd {
+      font-family: var(--sf);
+      font-size: 11.5px;
+      color: var(--tx-soft);
+    }
+
+    .note {
+      color: var(--mu);
+      font-size: 11.5px;
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    .warn {
+      color: var(--dn);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* Chart Well */
+    .box {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 37vw, 460px);
+      min-height: 310px;
+      flex: 1 1 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(600px 240px at 75% 15%, rgba(0, 161, 156, 0.08), transparent 70%),
+        radial-gradient(600px 240px at 75% 15%, rgba(0, 161, 156, 0.07), transparent 70%),
+        var(--well);
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .box svg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    svg text {
+      fill: var(--mu);
+      font: 10px var(--sf);
+    }
+
+    /* Live Snapshot Hero */
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--up);
+      font: 600 10.5px var(--sf);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      background: color-mix(in srgb, var(--up) 10%, var(--well));
+      border: 1px solid color-mix(in srgb, var(--up) 35%, var(--ln));
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .live-indicator i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--up);
+      box-shadow: 0 0 0 0 rgba(0, 212, 161, 0.7);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 161, 0.55);
+      }
+
+      70% {
+        box-shadow: 0 0 0 7px rgba(0, 212, 161, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 212, 161, 0);
+      }
+    }
+
+    .big {
+      font: 600 clamp(36px, 3.2vw, 48px) var(--sf);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--tx);
+    }
+
+    .lvt {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .lvt td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--ln);
+    }
+
+    .lvt tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .lvt tr:hover td {
+      background: var(--ac-soft);
+    }
+
+    .lvt td:first-child {
+      color: var(--tx-soft);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .lvt td:nth-child(2) {
+      text-align: right;
+      font-family: var(--sf);
+      font-weight: 600;
+      color: var(--tx);
+    }
+
+    .lvt td:nth-child(3) {
+      text-align: right;
+      padding-left: 10px;
+      font-size: 11px;
+      font-family: var(--sf);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Rules Builder & List */
+    .rules-split {
+      display: grid;
+      grid-template-columns: minmax(275px, 0.95fr) minmax(0, 1.15fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .bld {
+      background: var(--well);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      box-shadow: var(--rim), inset 0 1px 24px rgba(0, 0, 0, 0.18);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rules-list {
+      border-left: 1px solid var(--ln);
+      padding-left: 20px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ol li {
+      background: var(--glass);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .op {
+      color: var(--ac-hi);
+      font: 700 10.5px var(--sf);
+      margin-right: 8px;
+      letter-spacing: 0.06em;
+      background: var(--ac-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    #msg {
+      min-height: 17px;
+      margin: 0;
+      color: var(--ac-hi);
+      font-size: 12px;
+    }
+
+    .grow {
+      flex: 1;
+      min-height: 90px;
+      max-height: 340px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    #list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 10px;
+    }
+
+    .ri {
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid var(--ln);
+      border-radius: 15px;
+      background: var(--well);
+      box-shadow: var(--rim);
+      overflow-wrap: anywhere;
+      transition: border-color .16s ease, background .16s ease;
+      transition: border-color .16s ease, background .16s ease, transform .18s ease, box-shadow .3s ease;
+    }
+
+    .ri:hover {
+      border-color: var(--ln-hi);
+    }
+
+    .ri:hover {
+      border-color: var(--ln-hi);
+      transform: translateY(-1px);
+      box-shadow: var(--rim-hi), 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .ri b {
+      font: 600 14px var(--ss);
+      color: var(--tx);
+    }
+
+    .tag {
+      display: inline-block;
+      font: 600 10.5px var(--sf);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-left: 6px;
+      color: var(--mu);
+      background: var(--glass);
+    }
+
+    .tag.on {
+      color: var(--up);
+      background: color-mix(in srgb, var(--up) 12%, var(--well));
+      border-color: color-mix(in srgb, var(--up) 45%, var(--ln));
+    }
+
+    .acts {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Alert Center & Countdown Bar */
+    .bar {
+      height: 5px;
+      background: var(--well);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--ac) 0%, var(--ac-hi) 100%);
+      border-radius: 999px;
+      transition: width 1s linear;
+    }
+
+    #evl {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
    ANALYSIS BENTO WORKSPACE
    ========================================================================== */
-#analysis-view {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: min-content;
-  align-content: start;
-  gap: 16px;
-  width: 100%;
-  min-width: 0;
-  padding: 16px clamp(18px, 2.4vw, 28px) 36px;
-}
+    #analysis-view {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: min-content;
+      align-content: start;
+      gap: 16px;
+      width: 100%;
+      min-width: 0;
+      padding: 16px clamp(18px, 2.4vw, 28px) 36px;
+    }
 
-.analysis-intro {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 4px 2px;
-}
-.eyebrow {
-  display: block;
-  color: var(--ac-hi);
-  font: 700 10.5px var(--sf);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.analysis-intro h1 {
-  font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--ss);
-  letter-spacing: -0.025em;
-  margin: 6px 0 4px;
-}
-.analysis-intro p { font-size: 13px; color: var(--mu); margin: 0; max-width: 680px; }
-.analysis-period-note {
-  font-size: 11.5px;
-  color: var(--tx-soft);
-  border: 1px solid var(--ln);
-  border-radius: 999px;
-  padding: 7px 14px;
-  background: var(--glass);
-  box-shadow: var(--rim);
-  white-space: nowrap;
-}
+    .analysis-intro {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 4px 2px;
+    }
 
-.analysis-tools {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px 16px;
-  flex-wrap: wrap;
-  padding: 16px 20px;
-  background: var(--glass), var(--p);
-  border: 1px solid var(--ln);
-  border-radius: 18px;
-  box-shadow: var(--rim), var(--shadow);
-}
-.analysis-tools label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: var(--mu);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-#analysis-status {
-  margin-left: auto;
-  align-self: center;
-  font-family: var(--sf);
-  font-size: 11.5px;
-  color: var(--ac-hi);
-  background: var(--ac-soft);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
+    .eyebrow {
+      display: block;
+      color: var(--ac-hi);
+      font: 700 10.5px var(--sf);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
 
-.analysis-panel {
-  grid-column: span 6;
-  min-width: 0;
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: var(--glass), var(--p);
-  border: 1px solid var(--ln);
-  border-radius: 20px;
-  box-shadow: var(--rim), var(--shadow);
-}
-#seasonality-panel, #montecarlo-panel, #history-panel { grid-column: 1 / -1; }
-#momentum-panel, #volatility-panel { grid-column: span 6; }
+    .analysis-intro h1 {
+      font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--ss);
+      letter-spacing: -0.025em;
+      margin: 6px 0 4px;
+    }
 
-.analysis-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-}
-.metric {
-  min-width: 0;
-  padding: 13px 15px;
-  background: var(--well);
-  border: 1px solid var(--ln);
-  box-shadow: var(--rim);
-  border-radius: 15px;
-  transition: border-color .16s ease, transform .15s ease;
-}
-.metric:hover { border-color: var(--ac-hi); transform: translateY(-1px); }
-.metric span { display: block; color: var(--mu); font-size: 11px; font-weight: 500; }
-.metric b {
-  display: block;
-  font: 600 clamp(17px, 1.5vw, 21px) var(--sf);
-  margin-top: 5px;
-  color: var(--tx);
-  overflow-wrap: anywhere;
-}
+    .analysis-intro p {
+      font-size: 13px;
+      color: var(--mu);
+      margin: 0;
+      max-width: 680px;
+    }
 
-.seasonality-visuals, .mc-results {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-.seasonality-chart-wrap, .seasonality-heatmap-wrap, .mc-chart-wrap, .mc-percentile-wrap {
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--ln);
-  border-radius: 16px;
-  background: var(--well);
-  display: flex;
-  flex-direction: column;
-}
-.visual-label { margin-bottom: 10px; }
+    .analysis-period-note {
+      font-size: 11.5px;
+      color: var(--tx-soft);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      padding: 7px 14px;
+      background: var(--glass);
+      box-shadow: var(--rim);
+      white-space: nowrap;
+    }
 
-.analysis-chart {
-  position: relative;
-  width: 100%;
-  height: clamp(200px, 23vw, 280px);
-  min-width: 0;
-}
-.analysis-chart svg { display: block; width: 100%; height: 100%; }
+    .analysis-tools {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: var(--glass), var(--p);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      box-shadow: var(--rim), var(--shadow);
+    }
 
-.seasonality-heatmap {
-  display: grid;
-  grid-template-columns: 42px repeat(12, minmax(24px, 1fr));
-  gap: 4px;
-  align-content: start;
-  overflow-x: auto;
-  padding: 4px 0;
-  flex: 1;
-}
-.hm-head, .hm-year { font: 600 10px var(--sf); color: var(--mu); text-align: center; align-self: center; }
-.hm-cell {
-  height: 28px;
-  min-width: 0;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 500 9.5px var(--sf);
-  color: var(--tx);
-  background: var(--p2);
-  overflow: hidden;
-}
-.hm-cell.na { opacity: 0.3; }
+    .analysis-tools label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--mu);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
 
-#mc-percentiles, #seasonality-table, #history-table, #momentum-table, #volatility-table {
-  max-width: 100%;
-  overflow-x: auto;
-}
-.analysis-table, #mc-percentiles table, #momentum-table table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-#mc-percentiles table { min-width: 640px; font-size: 11.5px; }
-.analysis-table th, .analysis-table td,
-#mc-percentiles th, #mc-percentiles td,
-#momentum-table th, #momentum-table td {
-  padding: 9px 7px;
-  border-bottom: 1px solid var(--ln);
-  text-align: right;
-}
-.analysis-table th:first-child, .analysis-table td:first-child,
-#mc-percentiles th:first-child, #mc-percentiles td:first-child,
-#momentum-table th:first-child, #momentum-table td:first-child { text-align: left; }
-.analysis-table th, #mc-percentiles th, #momentum-table th {
-  color: var(--mu);
-  font-weight: 600;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.analysis-table tbody tr:hover, #mc-percentiles tbody tr:hover, #momentum-table tbody tr:hover {
-  background: var(--ac-soft);
-}
-#mc-percentiles td, .analysis-table td:not(:first-child), #momentum-table td:not(:first-child) {
-  font-family: var(--sf);
-}
+    #analysis-status {
+      margin-left: auto;
+      align-self: center;
+      font-family: var(--sf);
+      font-size: 11.5px;
+      color: var(--ac-hi);
+      background: var(--ac-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
 
-/* ==========================================================================
+    .analysis-panel {
+      grid-column: span 6;
+      min-width: 0;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--glass), var(--p);
+      border: 1px solid var(--ln);
+      border-radius: 20px;
+      box-shadow: var(--rim), var(--shadow);
+    }
+
+    #seasonality-panel,
+    #montecarlo-panel,
+    #history-panel {
+      grid-column: 1 / -1;
+    }
+
+    #momentum-panel,
+    #volatility-panel {
+      grid-column: span 6;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 13px 15px;
+      background: var(--well);
+      border: 1px solid var(--ln);
+      box-shadow: var(--rim);
+      border-radius: 15px;
+      transition: border-color .16s ease, transform .15s ease;
+    }
+
+    .metric:hover {
+      border-color: var(--ac-hi);
+      transform: translateY(-1px);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--mu);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .metric b {
+      display: block;
+      font: 600 clamp(17px, 1.5vw, 21px) var(--sf);
+      margin-top: 5px;
+      color: var(--tx);
+      overflow-wrap: anywhere;
+    }
+
+    .seasonality-visuals,
+    .mc-results {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .seasonality-chart-wrap,
+    .seasonality-heatmap-wrap,
+    .mc-chart-wrap,
+    .mc-percentile-wrap {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--ln);
+      border-radius: 16px;
+      background: var(--well);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visual-label {
+      margin-bottom: 10px;
+    }
+
+    .analysis-chart {
+      position: relative;
+      width: 100%;
+      height: clamp(200px, 23vw, 280px);
+      min-width: 0;
+    }
+
+    .analysis-chart svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .seasonality-heatmap {
+      display: grid;
+      grid-template-columns: 42px repeat(12, minmax(24px, 1fr));
+      gap: 4px;
+      align-content: start;
+      overflow-x: auto;
+      padding: 4px 0;
+      flex: 1;
+    }
+
+    .hm-head,
+    .hm-year {
+      font: 600 10px var(--sf);
+      color: var(--mu);
+      text-align: center;
+      align-self: center;
+    }
+
+    .hm-cell {
+      height: 28px;
+      min-width: 0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 500 9.5px var(--sf);
+      color: var(--tx);
+      background: var(--p2);
+      overflow: hidden;
+    }
+
+    .hm-cell.na {
+      opacity: 0.3;
+    }
+
+    #mc-percentiles,
+    #seasonality-table,
+    #history-table,
+    #momentum-table,
+    #volatility-table {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .analysis-table,
+    #mc-percentiles table,
+    #momentum-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #mc-percentiles table {
+      min-width: 640px;
+      font-size: 11.5px;
+    }
+
+    .analysis-table th,
+    .analysis-table td,
+    #mc-percentiles th,
+    #mc-percentiles td,
+    #momentum-table th,
+    #momentum-table td {
+      padding: 9px 7px;
+      border-bottom: 1px solid var(--ln);
+      text-align: right;
+    }
+
+    .analysis-table th:first-child,
+    .analysis-table td:first-child,
+    #mc-percentiles th:first-child,
+    #mc-percentiles td:first-child,
+    #momentum-table th:first-child,
+    #momentum-table td:first-child {
+      text-align: left;
+    }
+
+    .analysis-table th,
+    #mc-percentiles th,
+    #momentum-table th {
+      color: var(--mu);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .analysis-table tbody tr:hover,
+    #mc-percentiles tbody tr:hover,
+    #momentum-table tbody tr:hover {
+      background: var(--ac-soft);
+    }
+
+    #mc-percentiles td,
+    .analysis-table td:not(:first-child),
+    #momentum-table td:not(:first-child) {
+      font-family: var(--sf);
+    }
+
+    /* ==========================================================================
    TOAST NOTIFICATION
    ========================================================================== */
-.toast {
-  position: fixed;
-  right: 24px;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  background: var(--glass-hi), var(--p2);
-  backdrop-filter: blur(14px);
-  color: var(--tx);
-  border: 1px solid var(--ac-hi);
-  box-shadow: var(--rim), 0 16px 40px rgba(0, 0, 0, 0.55);
-  font-weight: 600;
-  padding: 12px 18px;
-  border-radius: 14px;
-  max-width: 370px;
-  z-index: 50;
-}
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      background: var(--glass-hi), var(--p2);
+      backdrop-filter: blur(14px);
+      color: var(--tx);
+      border: 1px solid var(--ac-hi);
+      box-shadow: var(--rim), 0 16px 40px rgba(0, 0, 0, 0.55);
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 14px;
+      max-width: 370px;
+      z-index: 50;
+    }
 
-/* ==========================================================================
+    /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1100px) {
-  main#monitor-view { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  #monitor-view #chart-card { grid-column: 1 / -1; grid-row: 1; }
-  #monitor-view #snap { grid-column: 1 / span 6; grid-row: 2; min-height: auto; }
-  #monitor-view #alerts { grid-column: 7 / span 6; grid-row: 2; }
-  #monitor-view #rules { grid-column: 1 / -1; grid-row: 3; }
-  .seasonality-visuals, .mc-results { grid-template-columns: 1fr; }
-}
+    @media (max-width: 1100px) {
+      main#monitor-view {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
 
-@media (max-width: 760px) {
-  body { padding: 0; }
-  .app-shell { border-radius: 0; border: 0; min-height: 100dvh; }
-  header { padding: 12px 14px; }
-  .head-r { width: 100%; justify-content: space-between; margin-left: 0; }
-  .strip { padding: 10px 14px 4px; }
-  .strip #perf { margin-left: 0; }
-  .wlbar { padding: 8px 14px 12px; }
-  main#monitor-view {
-    grid-template-columns: 1fr;
-    padding: 8px 14px 24px;
-    gap: 12px;
-  }
-  #monitor-view #chart-card,
-  #monitor-view #snap,
-  #monitor-view #alerts,
-  #monitor-view #rules {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    min-height: auto;
-  }
-  .box { height: 290px; min-height: 250px; }
-  .rules-split { grid-template-columns: 1fr; }
-  .rules-list { border-left: 0; padding-left: 0; border-top: 1px solid var(--ln); padding-top: 14px; }
-  #analysis-view {
-    grid-template-columns: 1fr;
-    padding: 14px 14px 28px;
-    gap: 12px;
-  }
-  .analysis-intro { flex-direction: column; align-items: flex-start; }
-  #analysis-status { margin-left: 0; width: 100%; }
-  #momentum-panel, #volatility-panel { grid-column: 1 / -1; }
-}
-</style>
+      #monitor-view #chart-card {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      #monitor-view #snap {
+        grid-column: 1 / span 6;
+        grid-row: 2;
+        min-height: auto;
+      }
+
+      #monitor-view #alerts {
+        grid-column: 7 / span 6;
+        grid-row: 2;
+      }
+
+      #monitor-view #rules {
+        grid-column: 1 / -1;
+        grid-row: 3;
+      }
+
+      .seasonality-visuals,
+      .mc-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 0;
+      }
+
+      .app-shell {
+        border-radius: 0;
+        border: 0;
+        min-height: 100dvh;
+      }
+
+      header {
+        padding: 12px 14px;
+      }
+
+      .head-r {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+      }
+
+      .strip {
+        padding: 10px 14px 4px;
+      }
+
+      .strip #perf {
+        margin-left: 0;
+      }
+
+      .wlbar {
+        padding: 8px 14px 12px;
+      }
+
+      main#monitor-view {
+        grid-template-columns: 1fr;
+        padding: 8px 14px 24px;
+        gap: 12px;
+      }
+
+      #monitor-view #chart-card,
+      #monitor-view #snap,
+      #monitor-view #alerts,
+      #monitor-view #rules {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        min-height: auto;
+      }
+
+      .box {
+        height: 290px;
+        min-height: 250px;
+      }
+
+      .rules-split {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-list {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid var(--ln);
+        padding-top: 14px;
+      }
+
+      #analysis-view {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 28px;
+        gap: 12px;
+      }
+
+      .analysis-intro {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #analysis-status {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      #momentum-panel,
+      #volatility-panel {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app-shell">
-<header>
-  <div class="head-l">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2L20 11.5C20 16.5 16.4 21 12 21C7.6 21 4 16.5 4 11.5L12 2Z" fill="url(#pg)" stroke="#00d2b8" stroke-width="1.2"/>
-        <circle cx="12" cy="13.5" r="3.4" fill="#070c0d" fill-opacity="0.72" stroke="#00d4a1" stroke-width="1.1"/>
-        <defs>
-          <linearGradient id="pg" x1="4" y1="2" x2="20" y2="21" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#00d4a1"/>
-            <stop offset="1" stop-color="#007f7b"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <span>MODULUS</span>
-    </div>
-
-    <nav id="app-tabs" role="tablist" aria-label="Dashboard pages">
-      <button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        Monitor
-      </button>
-      <button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
-        Analysis
-      </button>
-    </nav>
-
-    <div class="tick"><span id="inst"></span><b id="px">—</b><span id="chg"></span></div>
-  </div>
-  <div class="head-r">
-    <span class="note src-note"><span id="clk"></span> · Yahoo Finance, delayed</span>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
-  </div>
-</header>
-
-<div class="strip">
-  <div id="perf"></div>
-  <div class="sel2">
-    <label for="sym">Instrument</label>
-    <select id="sym"></select>
-    <span id="cs" hidden class="sel2">
-      <input class="f" id="csv" size="10" placeholder="e.g. BZZ26.NYM" aria-label="Yahoo Finance symbol">
-      <button class="btn ghost" id="csg">Load</button>
-    </span>
-  </div>
-</div>
-
-<div class="wlbar" id="wl" aria-label="Energy watchlist"></div>
-
-<main id="monitor-view">
-  <section class="card chart-pane" id="chart-card" aria-label="Price chart">
-    <div class="hd">
-      <div><span class="panel-kicker">PRICE ACTION</span><h2>Price chart</h2><p class="panel-subtitle">Explore the selected benchmark across intraday and historical ranges.</p></div>
-      <div class="seg sm" id="rg">
-        <button data-r="1D" aria-pressed="false">1D</button>
-        <button data-r="5D" aria-pressed="false">5D</button>
-        <button data-r="1M" aria-pressed="false">1M</button>
-        <button data-r="3M" aria-pressed="true">3M</button>
-        <button data-r="6M" aria-pressed="false">6M</button>
-        <button data-r="YTD" aria-pressed="false">YTD</button>
-        <button data-r="1Y" aria-pressed="false">1Y</button>
-      </div>
-    </div>
-    <div class="row">
-      <span class="lg" id="rd"></span>
-      <span class="lg" id="lgd" style="margin-left:auto">
-        <span style="color:var(--ac-hi)">━ 20-day</span>
-        <span style="color:var(--ma50)">━ 50-day</span>
-        <span style="color:var(--dn)">┅ rule level</span>
-      </span>
-    </div>
-    <div class="box" id="ch"></div>
-  </section>
-
-  <section class="card" id="snap" aria-label="Market snapshot">
-    <div class="panel-heading"><div><span class="panel-kicker">LIVE</span><h2>Market snapshot</h2></div><span class="live-indicator"><i></i> Live</span></div>
-    <div><div class="big" id="bp">—</div><p class="note" id="bs" style="margin-top:6px"></p></div>
-    <h3>Key levels</h3><div id="lv"></div>
-  </section>
-
-  <section class="card" id="rules" aria-label="Rules and alerts">
-    <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
-    <div class="rules-split">
-      <div class="bld">
-        <h3>New rule</h3>
-        <div class="seg" id="k">
-          <button data-k="lvl" aria-pressed="true">Price</button>
-          <button data-k="mom" aria-pressed="false">Momentum</button>
-          <button data-k="ta" aria-pressed="false">Technical</button>
+  <div class="app-shell">
+    <header>
+      <div class="head-l">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L20 11.5C20 16.5 16.4 21 12 21C7.6 21 4 16.5 4 11.5L12 2Z" fill="url(#pg)" stroke="#00d2b8"
+              stroke-width="1.2" />
+            <circle cx="12" cy="13.5" r="3.4" fill="#070c0d" fill-opacity="0.72" stroke="#00d4a1" stroke-width="1.1" />
+            <defs>
+              <linearGradient id="pg" x1="4" y1="2" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00d4a1" />
+                <stop offset="1" stop-color="#007f7b" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>MODULUS</span>
         </div>
-        <div class="row" id="ff"></div>
-        <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
-        <ol id="dr"></ol>
-        <div class="row">
-          <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
-          <button class="btn" id="save">Save rule</button>
-        </div>
-        <p id="msg" role="status"></p>
-      </div>
-      <div class="rules-list">
-        <h3>Your rules</h3>
-        <div class="grow" id="list"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="card" id="alerts" aria-label="Alert center">
-    <div class="panel-heading"><div><span class="panel-kicker">MONITORING</span><h2>Alert center</h2></div></div>
-    <p class="note" id="act"></p>
-    <div><p class="note" id="cd"></p><div class="bar"><i id="cdb"></i></div></div>
-    <div class="row">
-      <select id="poll" aria-label="Check interval">
-        <option value="30">Every 30 s</option>
-        <option value="60">Every 1 min</option>
-        <option value="120">Every 2 min</option>
-        <option value="300">Every 5 min</option>
-      </select>
-      <button class="btn ghost" id="ref">Refresh now</button>
-    </div>
-    <div class="row">
-      <button class="btn ghost" id="nt">Enable notifications</button>
-      <label class="lg"><input type="checkbox" id="snd"> Sound</label>
-    </div>
-    <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
-    <div class="grow" id="evl"></div>
-  </section>
-</main>
+        <nav id="app-tabs" role="tablist" aria-label="Dashboard pages">
+          <button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            Monitor
+          </button>
+          <button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="M7 14l4-4 4 3 5-6" />
+            </svg>
+            Analysis
+          </button>
+        </nav>
 
-<section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
-  <div class="analysis-intro">
-    <div>
-      <span class="eyebrow">MODULUS / RESEARCH</span>
-      <h1>Analysis workspace</h1>
-      <p>Explore historical behaviour, scenario ranges and market risk using the same selected benchmark.</p>
-    </div>
-    <span class="analysis-period-note">One shared lookback for all historical panels</span>
-  </div>
-  <div class="analysis-tools">
-    <label>Lookback period
-      <select id="analysis-period">
-        <option value="1mo">1 month</option>
-        <option value="3mo">3 months</option>
-        <option value="6mo">6 months</option>
-        <option value="1y" selected>1 year (default)</option>
-        <option value="2y">2 years</option>
-        <option value="5y">5 years</option>
-        <option value="custom">Custom dates</option>
-      </select>
-    </label>
-    <label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
-    <label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
-    <button class="btn" id="analysis-load">Apply period</button>
-    <span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
-  </div>
-
-  <section id="seasonality-panel" class="analysis-panel">
-    <div class="hd">
-      <div><span class="panel-kicker">CALENDAR PATTERNS</span><h2>Seasonality analysis</h2></div>
-      <span class="note">Average calendar-month return across selected history</span>
-    </div>
-    <div class="analysis-grid" id="seasonality-metrics"></div>
-    <div class="seasonality-visuals">
-      <div class="seasonality-chart-wrap">
-        <div class="visual-label">AVERAGE RETURN BY CALENDAR MONTH</div>
-        <div class="analysis-chart" id="seasonality-chart"></div>
+        <div class="tick"><span id="inst"></span><b id="px">—</b><span id="chg"></span></div>
       </div>
-      <div class="seasonality-heatmap-wrap">
-        <div class="visual-label">MONTHLY RETURN HEATMAP</div>
-        <div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div>
+      <div class="head-r">
+        <span class="note src-note"><span id="clk"></span> · Yahoo Finance, delayed</span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <div class="strip">
+      <div id="perf"></div>
+      <div class="sel2">
+        <label for="sym">Instrument</label>
+        <select id="sym"></select>
+        <span id="cs" hidden class="sel2">
+          <input class="f" id="csv" size="10" placeholder="e.g. BZZ26.NYM" aria-label="Yahoo Finance symbol">
+          <button class="btn ghost" id="csg">Load</button>
+        </span>
       </div>
     </div>
-    <div id="seasonality-table"></div>
-    <p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
-  </section>
 
-  <section id="montecarlo-panel" class="analysis-panel">
-    <div class="hd">
-      <div><span class="panel-kicker">SCENARIO MODELING</span><h2>Monte Carlo scenarios</h2></div>
-      <span class="note">Historical daily-return bootstrap</span>
-    </div>
-    <div class="row" style="margin:4px 0">
-      <label class="lg">Forecast end date <input class="f" id="mc-date" type="date"></label>
-      <span class="note" id="mc-days">≈ 90 trading days</span>
-      <label class="lg">Simulations
-        <select id="mc-count">
-          <option>250</option>
-          <option selected>1000</option>
-          <option>2500</option>
-          <option>5000</option>
-        </select>
-      </label>
-      <button class="btn" id="mc-run">Run simulation</button>
-    </div>
-    <div class="analysis-grid" id="mc-metrics"></div>
-    <div class="mc-results">
-      <div class="mc-chart-wrap">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px">
-          <div class="visual-label" style="margin:0">PROBABILITY CONE (P30 – P80 &amp; P50 MEDIAN)</div>
-          <div class="lg">
-            <span style="color:var(--up)">┅ P80</span>
-            <span style="color:var(--ac-hi)">━ P50</span>
-            <span style="color:var(--dn)">┅ P30</span>
+    <div class="wlbar" id="wl" aria-label="Energy watchlist"></div>
+
+    <main id="monitor-view">
+      <section class="card chart-pane" id="chart-card" aria-label="Price chart">
+        <div class="hd">
+          <div><span class="panel-kicker">PRICE ACTION</span>
+            <h2>Price chart</h2>
+            <p class="panel-subtitle">Explore the selected benchmark across intraday and historical ranges.</p>
+          </div>
+          <div class="seg sm" id="rg">
+            <button data-r="1D" aria-pressed="false">1D</button>
+            <button data-r="5D" aria-pressed="false">5D</button>
+            <button data-r="1M" aria-pressed="false">1M</button>
+            <button data-r="3M" aria-pressed="true">3M</button>
+            <button data-r="6M" aria-pressed="false">6M</button>
+            <button data-r="YTD" aria-pressed="false">YTD</button>
+            <button data-r="1Y" aria-pressed="false">1Y</button>
           </div>
         </div>
-        <div class="note" id="mc-readout" style="font-family:var(--sf);font-size:11px;margin-bottom:6px">Hover the cone to inspect simulated percentiles</div>
-        <div class="analysis-chart" id="mc-chart"></div>
+        <div class="row">
+          <span class="lg" id="rd"></span>
+          <span class="lg" id="lgd" style="margin-left:auto">
+            <span style="color:var(--ac-hi)">━ 20-day</span>
+            <span style="color:var(--ma50)">━ 50-day</span>
+            <span style="color:var(--dn)">┅ rule level</span>
+          </span>
+        </div>
+        <div class="box" id="ch"></div>
+      </section>
+
+      <section class="card" id="snap" aria-label="Market snapshot">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">LIVE</span>
+            <h2>Market snapshot</h2>
+          </div><span class="live-indicator"><i></i> Live</span>
+        </div>
+        <div>
+          <div class="big" id="bp">—</div>
+          <p class="note" id="bs" style="margin-top:6px"></p>
+        </div>
+        <h3>Key levels</h3>
+        <div id="lv"></div>
+      </section>
+
+      <section class="card" id="rules" aria-label="Rules and alerts">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">AUTOMATION</span>
+            <h2>Rules &amp; alerts</h2>
+            <p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p>
+          </div><span class="panel-index">01</span>
+        </div>
+        <div class="rules-split">
+          <div class="bld">
+            <h3>New rule</h3>
+            <div class="seg" id="k">
+              <button data-k="lvl" aria-pressed="true">Price</button>
+              <button data-k="mom" aria-pressed="false">Momentum</button>
+              <button data-k="ta" aria-pressed="false">Technical</button>
+            </div>
+            <div class="row" id="ff"></div>
+            <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
+            <ol id="dr"></ol>
+            <div class="row">
+              <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
+              <button class="btn" id="save">Save rule</button>
+            </div>
+            <p id="msg" role="status"></p>
+          </div>
+          <div class="rules-list">
+            <h3>Your rules</h3>
+            <div class="grow" id="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="alerts" aria-label="Alert center">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">MONITORING</span>
+            <h2>Alert center</h2>
+          </div>
+        </div>
+        <p class="note" id="act"></p>
+        <div>
+          <p class="note" id="cd"></p>
+          <div class="bar"><i id="cdb"></i></div>
+        </div>
+        <div class="row">
+          <select id="poll" aria-label="Check interval">
+            <option value="30">Every 30 s</option>
+            <option value="60">Every 1 min</option>
+            <option value="120">Every 2 min</option>
+            <option value="300">Every 5 min</option>
+          </select>
+          <button class="btn ghost" id="ref">Refresh now</button>
+        </div>
+        <div class="row">
+          <button class="btn ghost" id="nt">Enable notifications</button>
+          <label class="lg"><input type="checkbox" id="snd"> Sound</label>
+        </div>
+        <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
+        <div class="grow" id="evl"></div>
+      </section>
+    </main>
+
+    <section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+      <div class="analysis-intro">
+        <div>
+          <span class="eyebrow">MODULUS / RESEARCH</span>
+          <h1>Analysis workspace</h1>
+          <p>Explore historical behaviour, scenario ranges and market risk using the same selected benchmark.</p>
+        </div>
+        <span class="analysis-period-note">One shared lookback for all historical panels</span>
       </div>
-      <div class="mc-percentile-wrap">
-        <div class="visual-label">TERMINAL OUTCOME DISTRIBUTION</div>
-        <div id="mc-percentiles"></div>
+      <div class="analysis-tools">
+        <label>Lookback period
+          <select id="analysis-period">
+            <option value="1mo">1 month</option>
+            <option value="3mo">3 months</option>
+            <option value="6mo">6 months</option>
+            <option value="1y" selected>1 year (default)</option>
+            <option value="2y">2 years</option>
+            <option value="5y">5 years</option>
+            <option value="custom">Custom dates</option>
+          </select>
+        </label>
+        <label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
+        <label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
+        <button class="btn" id="analysis-load">Apply period</button>
+        <span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
       </div>
-    </div>
-    <p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
-  </section>
 
-  <section id="momentum-panel" class="analysis-panel">
-    <div class="hd"><div><span class="panel-kicker">TREND &amp; PERFORMANCE</span><h2>Momentum lookbacks</h2></div></div>
-    <div class="analysis-grid" id="momentum-metrics"></div>
-    <div id="momentum-table"></div>
-  </section>
+      <section id="seasonality-panel" class="analysis-panel">
+        <div class="hd">
+          <div><span class="panel-kicker">CALENDAR PATTERNS</span>
+            <h2>Seasonality analysis</h2>
+          </div>
+          <span class="note">Average calendar-month return across selected history</span>
+        </div>
+        <div class="analysis-grid" id="seasonality-metrics"></div>
+        <div class="seasonality-visuals">
+          <div class="seasonality-chart-wrap">
+            <div class="visual-label">AVERAGE RETURN BY CALENDAR MONTH</div>
+            <div class="analysis-chart" id="seasonality-chart"></div>
+          </div>
+          <div class="seasonality-heatmap-wrap">
+            <div class="visual-label">MONTHLY RETURN HEATMAP</div>
+            <div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div>
+          </div>
+        </div>
+        <div id="seasonality-table"></div>
+        <p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the
+          previous calendar month's close. A short lookback may contain only one observation per month; use multiple
+          years for a more meaningful seasonal sample.</p>
+      </section>
 
-  <section id="volatility-panel" class="analysis-panel">
-    <div class="hd"><div><span class="panel-kicker">RISK PROFILE</span><h2>Historical volatility</h2></div></div>
-    <div class="analysis-grid" id="volatility-metrics"></div>
-    <div class="analysis-chart" id="volatility-chart"></div>
-    <div id="volatility-table"></div>
-    <p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
-  </section>
+      <section id="montecarlo-panel" class="analysis-panel">
+        <div class="hd">
+          <div><span class="panel-kicker">SCENARIO MODELING</span>
+            <h2>Monte Carlo scenarios</h2>
+          </div>
+          <span class="note">Historical daily-return bootstrap</span>
+        </div>
+        <div class="row" style="margin:4px 0">
+          <label class="lg">Forecast end date <input class="f" id="mc-date" type="date"></label>
+          <span class="note" id="mc-days">≈ 90 trading days</span>
+          <label class="lg">Simulations
+            <select id="mc-count">
+              <option>250</option>
+              <option selected>1000</option>
+              <option>2500</option>
+              <option>5000</option>
+            </select>
+          </label>
+          <button class="btn" id="mc-run">Run simulation</button>
+        </div>
+        <div class="analysis-grid" id="mc-metrics"></div>
+        <div class="mc-results">
+          <div class="mc-chart-wrap">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px">
+              <div class="visual-label" style="margin:0">PROBABILITY CONE (P30 – P80 &amp; P50 MEDIAN)</div>
+              <div class="lg">
+                <span style="color:var(--up)">┅ P80</span>
+                <span style="color:var(--ac-hi)">━ P50</span>
+                <span style="color:var(--dn)">┅ P30</span>
+              </div>
+            </div>
+            <div class="note" id="mc-readout" style="font-family:var(--sf);font-size:11px;margin-bottom:6px">Hover the
+              cone to inspect simulated percentiles</div>
+            <div class="analysis-chart" id="mc-chart"></div>
+          </div>
+          <div class="mc-percentile-wrap">
+            <div class="visual-label">TERMINAL OUTCOME DISTRIBUTION</div>
+            <div id="mc-percentiles"></div>
+          </div>
+        </div>
+        <p class="note">Each path resamples one-day percentage returns from the selected historical period, with
+          replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple
+          model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
+      </section>
 
-  <section id="history-panel" class="analysis-panel">
-    <div class="hd"><div><span class="panel-kicker">PRICE DISTRIBUTION</span><h2>Historical price statistics</h2></div></div>
-    <div class="analysis-grid" id="history-metrics"></div>
-    <div id="history-table"></div>
-  </section>
-</section>
-</div>
+      <section id="momentum-panel" class="analysis-panel">
+        <div class="hd">
+          <div><span class="panel-kicker">TREND &amp; PERFORMANCE</span>
+            <h2>Momentum lookbacks</h2>
+          </div>
+        </div>
+        <div class="analysis-grid" id="momentum-metrics"></div>
+        <div id="momentum-table"></div>
+      </section>
 
-<div class="toast" id="toast" hidden role="status"></div>
+      <section id="volatility-panel" class="analysis-panel">
+        <div class="hd">
+          <div><span class="panel-kicker">RISK PROFILE</span>
+            <h2>Historical volatility</h2>
+          </div>
+        </div>
+        <div class="analysis-grid" id="volatility-metrics"></div>
+        <div class="analysis-chart" id="volatility-chart"></div>
+        <div id="volatility-table"></div>
+        <p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is
+          backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
+      </section>
 
-<script>
-(() => {
-  const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  const effective = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  const sync = () => {
-    const mode = effective();
-    btn.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
-    btn.setAttribute('aria-pressed', String(mode === 'light'));
-  };
-  btn.addEventListener('click', () => {
-    const next = effective() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('modulus-theme', next); } catch (e) {}
-    sync();
-  });
-  sync();
-})();
-</script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
-<script src="analytics.js"></script>
+      <section id="history-panel" class="analysis-panel">
+        <div class="hd">
+          <div><span class="panel-kicker">PRICE DISTRIBUTION</span>
+            <h2>Historical price statistics</h2>
+          </div>
+        </div>
+        <div class="analysis-grid" id="history-metrics"></div>
+        <div id="history-table"></div>
+      </section>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const effective = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const sync = () => {
+        const mode = effective();
+        btn.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+        btn.setAttribute('aria-pressed', String(mode === 'light'));
+      };
+      btn.addEventListener('click', () => {
+        const next = effective() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('modulus-theme', next); } catch (e) { }
+        sync();
+      });
+      sync();
+    })();
+  </script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script src="analytics.js"></script>
 </body>
+
 </html>
