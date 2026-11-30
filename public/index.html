@@ -258,6 +258,60 @@ main#monitor-view{flex:1;min-height:0;overflow:hidden;display:grid;grid-template
 #analysis-status{margin-left:0}#mc-days{font-size:9px}
 @media(max-height:760px) and (min-width:761px){header{padding:3px 12px}.strip{padding:2px 8px}main#monitor-view{padding:4px;gap:4px}.card,.analysis-panel{padding:5px}.metric{padding:2px 4px}.analysis-chart{height:55px;flex-basis:55px}.hm-cell{height:9px}}
 @media(max-width:760px){body{height:auto;min-height:100dvh;overflow:auto}main#monitor-view{overflow:visible;display:grid;grid-template-columns:1fr;grid-template-rows:auto}.card[aria-label="Rules and alerts"],.card[aria-label="Price chart"],.card[aria-label="Live monitor"],.analysis-panel{grid-column:1/-1;grid-row:auto;min-height:unset;overflow:visible}.card{min-height:240px}.analysis-panel{min-height:210px}.strip{align-items:flex-start}.strip .analysis-tools{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap}.analysis-chart{height:120px;flex-basis:120px}}
+
+/* Two spacious workspaces: Monitor and Analysis */
+#app-tabs{display:flex;gap:4px;padding:0 22px;background:var(--p);border-bottom:1px solid var(--ln);flex:0 0 auto}
+#app-tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mu);padding:12px 18px 10px;font:600 12px var(--ss);letter-spacing:.04em;cursor:pointer}
+#app-tabs button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}
+#monitor-view{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:14px;padding:16px 18px 24px}
+#monitor-view .card{grid-column:span 4;min-height:440px;overflow:auto}
+#monitor-view .card[aria-label="Price chart"]{grid-column:span 4}
+#monitor-view .box{min-height:300px}
+#analysis-view{flex:1;min-height:0;overflow:auto;padding:18px 22px 28px;background:var(--bg);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:14px}
+#analysis-view[hidden],#monitor-view[hidden]{display:none!important}
+#analysis-view .analysis-tools{grid-column:1/-1;margin:0 0 2px;padding:14px 16px;gap:12px 16px}
+#analysis-view .analysis-panel{grid-column:span 6;min-width:0;margin:0;padding:16px;overflow:hidden}
+#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:span 6}
+#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 4}
+#analysis-view .analysis-chart{height:240px}
+#analysis-view #mc-chart{height:210px}
+#analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#analysis-view .metric{padding:10px}
+#analysis-view .metric span{font-size:11px}
+#analysis-view .metric b{font-size:20px}
+#analysis-view #seasonality-heatmap{overflow-x:auto}
+#analysis-view .seasonality-heatmap{display:grid;grid-template-columns:34px repeat(12,minmax(24px,1fr));gap:3px}
+#analysis-view .hm-cell{height:22px;font-size:9px}
+#analysis-view .hm-head,#analysis-view .hm-year{font-size:10px}
+#analysis-view #mc-percentiles{overflow-x:auto}
+#analysis-view #mc-percentiles table{min-width:660px;width:100%;font-size:10px;border-collapse:collapse}
+#analysis-view #mc-percentiles th,#analysis-view #mc-percentiles td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--ln)}
+#analysis-view #mc-percentiles th:first-child,#analysis-view #mc-percentiles td:first-child{text-align:left}
+#analysis-view .analysis-table{font-size:11px}
+#analysis-view .analysis-table th,#analysis-view .analysis-table td{padding:7px}
+#analysis-view .note{line-height:1.45}
+:root{--ac:#00a19a;--up:#4fc7a1}
+:root[data-theme=light]{--ac:#008b83;--up:#178b68}
+@media(max-width:1050px){
+ #monitor-view .card{grid-column:span 6;min-height:390px}
+ #monitor-view .card[aria-label="Live monitor"]{grid-column:span 6}
+ #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:span 6}
+ #analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 6}
+}
+@media(max-width:700px){
+ body{height:auto;min-height:100dvh;overflow:auto}
+ #app-tabs{position:sticky;top:0;z-index:5;padding:0 10px}
+ #monitor-view{overflow:visible;grid-template-columns:1fr;padding:10px}
+ #monitor-view .card,#monitor-view .card[aria-label="Price chart"],#monitor-view .card[aria-label="Live monitor"]{grid-column:1/-1;min-height:unset}
+ #monitor-view .box{min-height:260px}
+ #analysis-view{overflow:visible;grid-template-columns:1fr;padding:12px;gap:10px}
+ #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:1/-1;padding:12px}
+ #analysis-view .analysis-chart{height:220px}
+ #analysis-view .analysis-tools{align-items:flex-start}
+ #analysis-view .analysis-tools label{min-width:125px}
+ header{padding-left:12px;padding-right:12px}
+ .strip{padding:8px 12px}
+}
 </style></head><body>
 <header>
   <div class="head-l">
@@ -276,16 +330,9 @@ main#monitor-view{flex:1;min-height:0;overflow:hidden;display:grid;grid-template
       <button class="btn ghost" id="csg">Load</button>
     </span>
   </div>
-<div class="analysis-tools">
-<label>Lookback period<select id="analysis-period">
-<option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
-</select></label>
-<label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
-<label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
-<button class="btn" id="analysis-load">Apply period</button>
-<span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
+
 </div>
-</div>
+<nav id="app-tabs" role="tablist" aria-label="Dashboard pages"><button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button><button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button></nav>
 <main id="monitor-view">
   <section class="card" aria-label="Rules and alerts">
     <h2>Rules &amp; alerts</h2>
@@ -358,7 +405,17 @@ main#monitor-view{flex:1;min-height:0;overflow:hidden;display:grid;grid-template
     <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
     <div class="grow" id="evl"></div>
   </section>
-<section id="analysis-view" class="analytics-dashboard">
+</main>
+<section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+<div class="analysis-tools">
+<label>Lookback period<select id="analysis-period">
+<option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
+</select></label>
+<label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
+<label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
+<button class="btn" id="analysis-load">Apply period</button>
+<span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
+</div>
 
 <section id="seasonality-panel" class="analysis-panel">
 <div class="hd"><h2>Seasonality analysis</h2><span class="note">Average calendar-month return across selected history</span></div>
@@ -381,10 +438,17 @@ main#monitor-view{flex:1;min-height:0;overflow:hidden;display:grid;grid-template
 <p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
 </section>
 <section id="momentum-panel" class="analysis-panel"><div class="hd"><h2>Momentum lookbacks</h2><span class="note">Price performance and trend strength</span></div><div class="analysis-grid" id="momentum-metrics"></div><div id="momentum-table"></div></section>
+<section id="volatility-panel" class="analysis-panel">
+<div class="hd"><h2>Historical volatility</h2><span class="note">Annualised realised volatility from daily log returns</span></div>
+<div class="analysis-grid" id="volatility-metrics"></div>
+<div class="analysis-chart" id="volatility-chart"></div>
+<div id="volatility-table"></div>
+<p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
+</section>
 <section id="history-panel" class="analysis-panel">
 <div class="hd"><h2>Historical price statistics</h2><span class="note">Based on daily closing prices in the selected period</span></div>
 <div class="analysis-grid" id="history-metrics"></div>
 <div id="history-table"></div>
 </section>
-</section></main><div class="toast" id="toast" hidden role="status"></div>
+</section><div class="toast" id="toast" hidden role="status"></div>
 <script src="engine.js"></script><script src="app.js"></script><script src="analytics.js"></script></body></html>
