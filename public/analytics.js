@@ -53,22 +53,55 @@
     $('#seasonality-metrics').innerHTML=metric('Monthly observations',total)+metric('Average month return',valid.length?pct(valid.reduce((s,x)=>s+x,0)/valid.length):'—')+metric('Positive months',total?(pos/total*100).toFixed(1)+'%':'—')+metric('Best seasonal month',best==null?'—':MONTHS[avg.indexOf(best)]+' · '+pct(best));
     chartSvg('#seasonality-chart',[{values:avg.map(v=>v==null?NaN:v)}],{percent:true,label:'Average return by calendar month',start:'Jan',end:'Dec'});
     const rows=months.map((v,i)=>{const m=avg[i],win=v.filter(x=>x>0).length;return '<tr><td>'+MONTHS[i]+'</td><td>'+ (m==null?'—':pct(m))+'</td><td>'+v.length+'</td><td>'+ (v.length?(win/v.length*100).toFixed(0)+'%':'—')+'</td></tr>';}).join('');
-    $('#seasonality-table').innerHTML='<table class="analysis-table"><thead><tr><th>Month</th><th>Average return</th><th>Samples</th><th>Positive frequency</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Returns compare consecutive calendar-month closes. First partial month is excluded when no prior month is in the selected sample. Seasonal averages are descriptive and can be unstable with few years of data.</p>';
+    const yearly=new Map();
+    for(let i=1;i<entries.length;i++){
+      const prev=entries[i-1][1],cur=entries[i][1],p=prev[prev.length-1].c,c=cur[cur.length-1].c;
+      const key=entries[i][0],year=key.slice(0,4),month=Number(key.slice(5,7))-1;
+      if(p>0){if(!yearly.has(year))yearly.set(year,Array(12).fill(null));yearly.get(year)[month]=(c/p-1)*100;}
+    }
+    const years=[...yearly.keys()].sort(),maxAbs=Math.max(1,...years.flatMap(y=>yearly.get(y).filter(Number.isFinite).map(v=>Math.abs(v))));
+    const heat=['<div class="hm-head"></div>',...MONTHS.map(m=>'<div class="hm-head">'+m+'</div>')];
+    years.forEach(y=>{heat.push('<div class="hm-year">'+y+'</div>');yearly.get(y).forEach((v,i)=>{
+      if(v==null){heat.push('<div class="hm-cell na" title="No data">·</div>');return;}
+      const alpha=.12+Math.min(1,Math.abs(v)/maxAbs)*.72;
+      const bg=v>=0?'color-mix(in srgb, #00a878 '+Math.round(alpha*100)+'%, var(--p2))':'color-mix(in srgb, #d45d56 '+Math.round(alpha*100)+'%, var(--p2))';
+      heat.push('<div class="hm-cell" style="background:'+bg+'" title="'+y+' '+MONTHS[i]+' '+pct(v)+'">'+(v>0?'+':'')+v.toFixed(1)+'</div>');
+    });});
+    $('#seasonality-heatmap').innerHTML=heat.join('');
+    $('#seasonality-table').innerHTML='<table class="analysis-table"><thead><tr><th>Month</th><th>Average return</th><th>Samples</th><th>Positive frequency</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Green = positive return; red = negative. Values show monthly close-to-close return. First month without a prior observation is blank.</p>';
   }
   function quantile(a,q){const s=[...a].sort((x,y)=>x-y),p=(s.length-1)*q,i=Math.floor(p),f=p-i;return s[i]+(s[Math.min(i+1,s.length-1)]-s[i])*f;}
+  function tradingDaysTo(dateValue){
+    const end=new Date(dateValue+'T12:00:00'),start=new Date();start.setHours(12,0,0,0);
+    if(!dateValue||end<=start)return 0;
+    let days=0;for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6)days++;}
+    return days;
+  }
   function montecarlo(){
     const a=selectedBars(),rets=[];for(let i=1;i<a.length;i++)if(a[i-1].c>0&&a[i].c>0)rets.push(a[i].c/a[i-1].c-1);
-    const horizon=Math.max(5,Math.min(504,Number($('#mc-horizon').value)||90)),count=Number($('#mc-count').value)||1000,spot=a.length?a[a.length-1].c:NaN;
+    const horizon=Math.min(756,tradingDaysTo($('#mc-date').value)),count=Number($('#mc-count').value)||1000,spot=a.length?a[a.length-1].c:NaN;
+    $('#mc-days').textContent='≈ '+horizon+' trading days (weekends excluded; holidays not adjusted)';
+    if(horizon<1){$('#mc-metrics').innerHTML=metric('Forecast date','Choose a future date');$('#mc-percentiles').innerHTML='';$('#mc-chart').innerHTML='';return;}
     if(rets.length<20||!Number.isFinite(spot)){ $('#mc-metrics').innerHTML=metric('Status','Need 21+ daily closes');$('#mc-chart').innerHTML='';return;}
     const finals=[],fan=Array.from({length:horizon+1},()=>[]);
     for(let s=0;s<count;s++){let p=spot;fan[0].push(p);for(let d=1;d<=horizon;d++){p*=1+rets[Math.floor(Math.random()*rets.length)];fan[d].push(p);}finals.push(p);}
     mcResult={fan,finals,spot,horizon,count};
-    const p5=quantile(finals,.05),p25=quantile(finals,.25),p50=quantile(finals,.5),p75=quantile(finals,.75),p95=quantile(finals,.95),prob=finals.filter(x=>x>spot).length/count*100;
-    $('#mc-metrics').innerHTML=metric('Starting price',money(spot))+metric('Median outcome',money(p50))+metric('5th percentile',money(p5))+metric('95th percentile',money(p95))+metric('25th percentile',money(p25))+metric('75th percentile',money(p75))+metric('Probability above start',prob.toFixed(1)+'%')+metric('Simulations',count.toLocaleString());
+    const levels=[5,10,20,30,40,50,60,70,80,90,95],vals=levels.map(q=>quantile(finals,q/100));
+    $('#mc-metrics').innerHTML=metric('Starting price',money(spot))+metric('Median P50',money(vals[5]))+metric('Forecast date',fmtDate(new Date($('#mc-date').value+'T12:00:00').getTime()))+metric('Simulations',count.toLocaleString());
+    $('#mc-percentiles').innerHTML='<table><thead><tr><th>Percentile</th>'+levels.map(q=>'<th>P'+q+'</th>').join('')+'</tr></thead><tbody><tr><td>Price</td>'+vals.map(v=>'<td>'+money(v)+'</td>').join('')+'</tr><tr><td>Return</td>'+vals.map(v=>'<td>'+pct((v/spot-1)*100)+'</td>').join('')+'</tr></tbody></table>';
     const steps=12,idx=Array.from({length:steps+1},(_,i)=>Math.round(horizon*i/steps));
-    const values=idx.map(i=>quantile(fan[i],.5));
-    chartSvg('#mc-chart',[{values}],{label:'Median Monte Carlo path',start:'Today',end:horizon+' trading days'});
-    $('#mc-chart').insertAdjacentHTML('beforeend','<p class="note">Median path shown; terminal percentiles are in the summary above.</p>');
+    chartSvg('#mc-chart',[{values:idx.map(i=>quantile(fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:horizon+' trading days'});
+  }
+  function momentum(){
+    const a=selectedBars(),cl=a.map(b=>b.c).filter(Number.isFinite);
+    if(cl.length<16){$('#momentum-metrics').innerHTML=metric('Status','Insufficient daily history');return;}
+    const perf=n=>cl.length>n?(cl[cl.length-1]/cl[cl.length-1-n]-1)*100:null;
+    const tail=cl.slice(-15),deltas=[];for(let i=1;i<tail.length;i++)deltas.push(tail[i]-tail[i-1]);
+    const gains=deltas.reduce((s,v)=>s+Math.max(0,v),0)/deltas.length,losses=deltas.reduce((s,v)=>s+Math.max(0,-v),0)/deltas.length,rsi=losses===0?100:100-100/(1+gains/losses);
+    const sma=n=>cl.length>=n?cl.slice(-n).reduce((s,v)=>s+v,0)/n:null;
+    $('#momentum-metrics').innerHTML=metric('RSI (14)',rsi.toFixed(1))+metric('vs 20-day avg',sma(20)==null?'—':pct((cl.at(-1)/sma(20)-1)*100))+metric('vs 50-day avg',sma(50)==null?'—':pct((cl.at(-1)/sma(50)-1)*100))+metric('vs 200-day avg',sma(200)==null?'—':pct((cl.at(-1)/sma(200)-1)*100));
+    const rows=[['1 month',21],['3 months',63],['6 months',126],['12 months',252]];
+    $('#momentum-table').innerHTML='<table><thead><tr><th>Lookback</th><th>Return</th></tr></thead><tbody>'+rows.map(([label,n])=>'<tr><td>'+label+'</td><td>'+pct(perf(n))+'</td></tr>').join('')+'</tbody></table><p class="note">RSI uses the last 14 daily close changes; moving-average gaps compare latest close with the simple average.</p>';
   }
   async function load(){
     if(loading)return;loading=true;$('#analysis-status').textContent='Loading daily history…';
@@ -80,14 +113,15 @@
         const d=datesFor(p);bars=bars.filter(b=>b.t>=d.from&&b.t<=d.to);
       } else bars=selectedBars();
       $('#analysis-status').textContent=bars.length+' daily bars · '+window.MODULUS_SYMBOL_NAME(symbol)+' · '+(p==='custom'?'custom dates':p);
-      history();seasonality();montecarlo();
+      history();seasonality();montecarlo();momentum();
     }catch(e){$('#analysis-status').textContent='Could not load analysis data: '+e.message;$('#history-metrics').innerHTML='';$('#seasonality-metrics').innerHTML='';$('#mc-metrics').innerHTML='';}
     finally{loading=false;}
   }
   $('#analysis-period').addEventListener('change',()=>{const custom=period()==='custom';$('#analysis-from-wrap').hidden=!custom;$('#analysis-to-wrap').hidden=!custom;if(!custom)load();});
   $('#analysis-load').addEventListener('click',load);
   $('#mc-run').addEventListener('click',montecarlo);
+  $('#mc-date').addEventListener('change',montecarlo);
   window.addEventListener('modulus:symbol',load);
-  const today=new Date().toISOString().slice(0,10);$('#analysis-to').value=today;const oneYear=new Date();oneYear.setFullYear(oneYear.getFullYear()-1);$('#analysis-from').value=oneYear.toISOString().slice(0,10);
+  const today=new Date().toISOString().slice(0,10);$('#analysis-to').value=today;const oneYear=new Date();oneYear.setFullYear(oneYear.getFullYear()-1);$('#analysis-from').value=oneYear.toISOString().slice(0,10);const forecast=new Date();forecast.setDate(forecast.getDate()+126);$('#mc-date').value=forecast.toISOString().slice(0,10);
   window.addEventListener('resize',()=>{seasonality();if(mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
 })();
