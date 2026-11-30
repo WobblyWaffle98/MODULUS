@@ -564,6 +564,32 @@ header{padding:12px clamp(14px,2.2vw,32px) 10px;flex:0 0 auto}
  #analysis-view .metric b{font-size:16px}
  .monitor-hero-main h1,.analysis-intro h1{font-size:24px}
 }
+
+/* Alert builder visibility and monitor hierarchy fix */
+@media(min-width:701px){
+  #monitor-view{grid-template-rows:auto minmax(430px,1fr);align-content:stretch}
+  #monitor-view .card[aria-label="Rules and alerts"]{
+    grid-column:1/-1;grid-row:1;min-height:300px;overflow:visible;
+    display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.5fr);
+    grid-template-rows:auto minmax(0,1fr);gap:14px
+  }
+  #monitor-view .card[aria-label="Rules and alerts"]>.panel-heading{grid-column:1/-1}
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld{
+    grid-column:1;grid-row:2;display:flex;min-width:0;overflow:visible
+  }
+  #monitor-view .card[aria-label="Rules and alerts"]>.grow{
+    grid-column:2;grid-row:2;min-width:0;max-height:300px;overflow:auto;
+    padding-left:16px;border-left:1px solid var(--ln)
+  }
+  #monitor-view .card[aria-label="Price chart"]{grid-column:1/span 8;grid-row:2;min-height:430px}
+  #monitor-view .card[aria-label="Live monitor"]{grid-column:9/span 4;grid-row:2;min-height:430px}
+}
+@media(max-width:700px){
+  #monitor-view .card[aria-label="Rules and alerts"]{display:flex;grid-column:1/-1;grid-row:auto;min-height:unset}
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld{display:flex;width:100%;overflow:visible}
+  #monitor-view .card[aria-label="Rules and alerts"]>.grow{max-height:260px;overflow:auto;padding:0;border:0}
+}
+
 </style></head><body>
 <header>
   <div class="head-l">
@@ -586,10 +612,6 @@ header{padding:12px clamp(14px,2.2vw,32px) 10px;flex:0 0 auto}
 </div>
 <nav id="app-tabs" role="tablist" aria-label="Dashboard pages"><button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button><button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button></nav>
 <main id="monitor-view">
-  <section class="monitor-intro">
-    <div class="monitor-hero-main"><span class="eyebrow">MODULUS / MARKET MONITOR</span><h1>Energy markets, at a glance.</h1><p>Price action, market context and alert activity for your selected crude benchmark.</p></div>
-    <div class="intro-status"><span class="status-dot"></span><span>MARKET DATA</span><small>Yahoo Finance · delayed quotes</small></div>
-  </section>
   <section class="card" aria-label="Rules and alerts">
     <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
     <div class="bld">
