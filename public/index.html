@@ -150,6 +150,25 @@ svg text{fill:var(--mu);font:10px var(--ss)}
   .card,.card.chart-pane{background:var(--p);border-bottom:1px solid var(--ln);overflow:visible}
   .box{min-height:240px}
 }
+
+#app-tabs{display:flex;gap:0;padding:0 22px;background:var(--p);border-bottom:1px solid var(--ln)}
+#app-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--mu);padding:10px 15px;font:500 12px var(--ss);cursor:pointer}
+#app-tabs button[aria-pressed=true]{color:var(--tx);border-bottom-color:var(--ac)}
+#analysis-view{flex:1;min-height:0;overflow:auto;padding:18px 22px;background:var(--bg)}
+.analysis-tools{display:flex;gap:8px 12px;align-items:end;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:var(--p);border:1px solid var(--ln);border-radius:4px}
+.analysis-tools label{display:flex;flex-direction:column;gap:4px;color:var(--mu);font-size:11px}
+.analysis-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--p);border:1px solid var(--ln);border-radius:4px;padding:12px;min-width:0}
+.metric span{display:block;color:var(--mu);font-size:11px}.metric b{display:block;font:500 23px var(--sf);margin-top:5px;overflow-wrap:anywhere}
+.analysis-panel{background:var(--p);border:1px solid var(--ln);border-radius:4px;padding:14px;margin-bottom:12px}
+.analysis-chart{height:290px;position:relative;min-width:0}.analysis-chart svg{width:100%;height:100%}
+.analysis-chart svg text{fill:var(--mu);font:10px var(--ss)}
+.analysis-table{width:100%;border-collapse:collapse;font-size:12px}
+.analysis-table th,.analysis-table td{padding:8px;border-bottom:1px solid var(--ln);text-align:right}
+.analysis-table th:first-child,.analysis-table td:first-child{text-align:left}
+.analysis-table th{color:var(--mu);font-weight:500}
+.analysis-status{color:var(--mu);font-size:12px;min-height:18px}
+@media(max-width:760px){#analysis-view{padding:12px}.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-chart{height:230px}}
 </style></head><body>
 <header>
   <div class="head-l">
@@ -169,7 +188,13 @@ svg text{fill:var(--mu);font:10px var(--ss)}
     </span>
   </div>
 </div>
-<main>
+<nav id="app-tabs" aria-label="Main sections">
+<button data-view="monitor-view" aria-pressed="true">Monitor</button>
+<button data-view="seasonality-panel" aria-pressed="false">Seasonality</button>
+<button data-view="montecarlo-panel" aria-pressed="false">Monte Carlo</button>
+<button data-view="history-panel" aria-pressed="false">Historical analysis</button>
+</nav>
+<main id="monitor-view">
   <section class="card" aria-label="Rules and alerts">
     <h2>Rules &amp; alerts</h2>
     <div class="bld">
@@ -242,5 +267,38 @@ svg text{fill:var(--mu);font:10px var(--ss)}
     <div class="grow" id="evl"></div>
   </section>
 </main>
-<div class="toast" id="toast" hidden role="status"></div>
-<script src="engine.js"></script><script src="app.js"></script></body></html>
+<section id="analysis-view" hidden>
+<div class="analysis-tools">
+<label>Lookback period<select id="analysis-period">
+<option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
+</select></label>
+<label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
+<label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
+<button class="btn" id="analysis-load">Apply period</button>
+<span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
+</div>
+<section id="seasonality-panel" class="analysis-panel">
+<div class="hd"><h2>Seasonality analysis</h2><span class="note">Average calendar-month return across selected history</span></div>
+<div class="analysis-grid" id="seasonality-metrics"></div>
+<div class="analysis-chart" id="seasonality-chart"></div>
+<div id="seasonality-table"></div>
+<p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
+</section>
+<section id="montecarlo-panel" class="analysis-panel" hidden>
+<div class="hd"><h2>Monte Carlo scenarios</h2><span class="note">Historical daily-return bootstrap</span></div>
+<div class="row" style="margin:12px 0">
+<label class="lg">Forecast trading days <input class="f" id="mc-horizon" type="number" min="5" max="504" value="90" style="width:85px"></label>
+<label class="lg">Simulations <select id="mc-count"><option>250</option><option selected>1000</option><option>2500</option><option>5000</option></select></label>
+<button class="btn" id="mc-run">Run simulation</button>
+</div>
+<div class="analysis-grid" id="mc-metrics"></div>
+<div class="analysis-chart" id="mc-chart"></div>
+<p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
+</section>
+<section id="history-panel" class="analysis-panel" hidden>
+<div class="hd"><h2>Historical price statistics</h2><span class="note">Based on daily closing prices in the selected period</span></div>
+<div class="analysis-grid" id="history-metrics"></div>
+<div id="history-table"></div>
+</section>
+</section><div class="toast" id="toast" hidden role="status"></div>
+<script src="engine.js"></script><script src="app.js"></script><script src="analytics.js"></script></body></html>

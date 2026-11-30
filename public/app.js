@@ -74,7 +74,7 @@ $('#evl').onclick=e=>{const b=e.target.closest('button');if(b){EVS.splice(+b.dat
 $('#clr').onclick=()=>{EVS=[];SV('hz-evs',EVS);renderEvs()};
 /* ---------- controls ---------- */
 $('#sym').innerHTML=Object.entries(NAMES).map(([s,n])=>`<option value="${s}">${s} · ${n}</option>`).join('')+'<option value="_">Other symbol…</option>';
-function setSym(s){SYM=s;SV('hz-sym',s);draft=[];drawD();$('#sym').value=NAMES[s]?s:'_';$('#cs').hidden=!!NAMES[s];if(!NAMES[s])$('#csv').value=s;CERR=null;form();renderAll();tick()}
+function setSym(s){SYM=s;window.dispatchEvent(new Event('modulus:symbol'));SV('hz-sym',s);draft=[];drawD();$('#sym').value=NAMES[s]?s:'_';$('#cs').hidden=!!NAMES[s];if(!NAMES[s])$('#csv').value=s;CERR=null;form();renderAll();tick()}
 $('#sym').onchange=e=>{if(e.target.value=='_'){$('#cs').hidden=false;$('#csv').focus()}else setSym(e.target.value)};
 $('#csg').onclick=()=>{const s=$('#csv').value.trim().toUpperCase();if(/^[A-Z0-9=.^-]{1,15}$/.test(s))setSym(s);else toast('Use a Yahoo Finance symbol such as BZ=F or BZZ26.NYM')};
 $('#poll').value=SET.poll;$('#poll').onchange=e=>{SET.poll=+e.target.value;SV('hz-set',SET);renderMon();tick()};
@@ -110,3 +110,8 @@ addEventListener('resize',chart);$('#rd').textContent=RD0;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='MODULUS'});
 setSym(SYM);drawD();ntLabel();
+
+// Read-only bridge for the analysis tabs. The live monitor keeps its one-year daily cache.
+window.MODULUS_HISTORY = async (symbol, range) => (await yf(symbol, '1d', range)).bars;
+window.MODULUS_SYMBOL = () => SYM;
+window.MODULUS_SYMBOL_NAME = symbol => NAMES[symbol] || symbol;
