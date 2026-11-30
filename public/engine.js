@@ -1,6 +1,6 @@
 /* Rule engine for flat-price alerts. Pure functions, no DOM, so it can be tested in Node. */
 (function (g) {
-  const f2 = (x) => x.toFixed(2), sg = (x) => (x >= 0 ? '+' : '') + x.toFixed(2);
+  const f2 = (x) => Number(x).toFixed(2), sg = (x) => (x >= 0 ? '+' : '') + Number(x).toFixed(2);
   const ld = (t, off) => new Date(t + (off || 0) * 1000).toISOString().slice(0, 10); // exchange-local date
   const hm = (t) => new Date(t).toISOString().slice(11, 16) + ' UTC';
   const sma = (a, n) => a.map((_, i) => (i < n - 1 ? null : a.slice(i - n + 1, i + 1).reduce((s, x) => s + x, 0) / n));
@@ -16,6 +16,7 @@
   const series = (name, closes) => {
     if (name === 'price') return closes;
     const m = /^(SMA|EMA)\s+(\d+)$/.exec(name);
+    if (!m) return closes.map(() => null);
     return m[1] === 'SMA' ? sma(closes, +m[2]) : ema(closes, +m[2]);
   };
   const WIN = { 15: '15 minutes', 60: '1 hour', 240: '4 hours', 1440: '1 day', 7200: '5 days' };
@@ -28,10 +29,12 @@
   }
 
   // d = { intra: [{t,o,h,l,c}] (5m bars), daily: [...], off: exchange gmt offset in seconds }
-  const closedDaily = (d, now) => d.daily.filter((b) => ld(b.t, d.off) < ld(now || Date.now(), d.off));
+  const closedDaily = (d, now) => (d.daily || []).filter((b) => ld(b.t, d.off) < ld(now || Date.now(), d.off));
 
   function evalCond(c, d, since, now) {
-    const bars = d.intra, last = bars[bars.length - 1], px = last.c;
+    const bars = d.intra || [];
+    if (!bars.length) return { met: false, info: 'no intraday data' };
+    const last = bars[bars.length - 1], px = last.c;
     if (c.k === 'lvl') {
       const v = c.v;
       if (c.op === 'ia') return { met: px > v, info: `now ${f2(px)} (${sg(px - v)} vs level)` };
@@ -56,7 +59,7 @@
       const t0 = last.t - c.win * 60000;
       let ref = null;
       for (let i = bars.length - 1; i >= 0; i--) if (bars[i].t <= t0) { ref = bars[i]; break; }
-      if (!ref) return { met: false, info: 'not enough price history for this window' };
+      if (!ref || !ref.c) return { met: false, info: 'not enough price history for this window' };
       const dl = px - ref.c, pct = (dl / ref.c) * 100, m = c.unit === '%' ? pct : dl;
       const met = c.dir === 'moves' ? Math.abs(m) >= c.amt : c.dir === 'rises' ? m >= c.amt : m <= -c.amt;
       return { met, info: `${sg(dl)} (${sg(pct)}%) since ${hm(ref.t)}` };
@@ -81,15 +84,14 @@
     return { met: r.m === 'any' ? res.some((x) => x.met) : res.every((x) => x.met), res };
   }
 
-  // Edge-triggered: fires only when the rule goes from not met to met. First evaluation after activation is a silent baseline.
+  // Level-triggered: fires on every evaluation while the rule is met.
   function step(r, d, now) {
     const e = evalRule(r, d, r.last == null ? null : r.last, now);
-    let fire = null;
-    if (r.st == null) r.st = e.met;
-    else { if (e.met && !r.st) fire = e; r.st = e.met; }
-    const n = d.intra.length; r.last = n > 1 ? d.intra[n - 2].t : d.intra[0].t - 1; // re-scan the still-forming bar on the next check
+    r.st = e.met;
+    const n = d.intra.length;
+    r.last = n > 1 ? d.intra[n - 2].t : d.intra[0].t - 1; // re-scan the still-forming bar on the next check
     r.ev = { met: e.met, res: e.res.map((x) => ({ txt: x.txt, met: x.met, info: x.info })), t: now || Date.now() };
-    return fire;
+    return e.met ? e : null;
   }
 
   const api = { sma, ema, txt, evalCond, evalRule, step, ld, closedDaily, WIN, OPS };
