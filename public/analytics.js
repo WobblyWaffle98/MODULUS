@@ -6,7 +6,7 @@
   const pct = x => Number.isFinite(x) ? (x >= 0 ? '+' : '') + x.toFixed(2) + '%' : '—';
   const fmtDate = t => new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  let bars=[], symbol='', view='monitor-view', mcResult=null, loading=false;
+  let bars=[], symbol='', mcResult=null, loading=false;
   const period = () => $('#analysis-period').value;
   function rangeFor(p){ return ({'1mo':'1mo','3mo':'3mo','6mo':'6mo','1y':'1y','2y':'2y','5y':'5y'})[p] || '5y'; }
   function datesFor(p){
@@ -84,17 +84,10 @@
     }catch(e){$('#analysis-status').textContent='Could not load analysis data: '+e.message;$('#history-metrics').innerHTML='';$('#seasonality-metrics').innerHTML='';$('#mc-metrics').innerHTML='';}
     finally{loading=false;}
   }
-  function switchView(id){
-    view=id;const analytics=id!=='monitor-view';
-    $('#monitor-view').hidden=analytics;$('#analysis-view').hidden=!analytics;
-    document.querySelectorAll('#app-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===id)));
-    if(analytics){document.querySelectorAll('#analysis-view>.analysis-panel').forEach(p=>p.hidden=p.id!==id);load();}
-  }
-  $('#app-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)switchView(b.dataset.view);});
-  $('#analysis-period').addEventListener('change',()=>{const custom=period()==='custom';$('#analysis-from-wrap').hidden=!custom;$('#analysis-to-wrap').hidden=!custom;});
+  $('#analysis-period').addEventListener('change',()=>{const custom=period()==='custom';$('#analysis-from-wrap').hidden=!custom;$('#analysis-to-wrap').hidden=!custom;if(!custom)load();});
   $('#analysis-load').addEventListener('click',load);
   $('#mc-run').addEventListener('click',montecarlo);
-  window.addEventListener('modulus:symbol',()=>{if(view!=='monitor-view')load();});
+  window.addEventListener('modulus:symbol',load);
   const today=new Date().toISOString().slice(0,10);$('#analysis-to').value=today;const oneYear=new Date();oneYear.setFullYear(oneYear.getFullYear()-1);$('#analysis-from').value=oneYear.toISOString().slice(0,10);
-  window.addEventListener('resize',()=>{if(view==='seasonality-panel')seasonality();if(view==='montecarlo-panel'&&mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
+  window.addEventListener('resize',()=>{seasonality();if(mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
 })();
