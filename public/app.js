@@ -55,10 +55,10 @@ function cond(){const v=id=>$('#'+id).value;
  if(K=='mom'){const x=+v('ma');if(!(x>0)){msg('Enter an amount above zero.');return}return{k:'mom',dir:v('md'),amt:x,unit:v('mu'),win:+v('mw')}}
  if(v('ta')==v('tb')){msg('Pick two different lines to compare.');return}return{k:'ta',a:v('ta'),op:v('to'),b:v('tb')}}
 function drawD(){$('#dr').innerHTML=draft.map((c,i)=>`<li><span>${i?`<span class="op">${MD=='all'?'AND':'OR'}</span>`:''}${esc(HZ.txt(c))}</span><button class="x" data-i="${i}" aria-label="Remove condition">✕</button></li>`).join('')+(draft.length>1?`<li><select id="mdm" aria-label="Combine conditions"><option value="all"${MD=='all'?' selected':''}>All conditions must be met</option><option value="any"${MD=='any'?' selected':''}>Any condition is enough</option></select></li>`:'')}
-function drawL(){$('#list').innerHTML=RULES.length?RULES.map((r,i)=>{const ev=r.on&&r.ev,st=!r.on?'Inactive':r.st?'Condition met: waiting for it to reset':'Armed';
+function drawL(){$('#list').innerHTML=RULES.length?RULES.map((r,i)=>{const ev=r.on&&r.ev,mc=ev?ev.res.filter(x=>x.met).length:0,st=!r.on?'Inactive':r.st?'Rule is met now. It alerts again only after it stops being met and then triggers anew.':'Armed and waiting.';
  return`<div class="ri"><b>${esc(r.n)}</b><span class="tag">${esc(r.sym)}</span><span class="tag ${r.on?'on':''}">${r.on?'Active':'Inactive'}</span>
  ${r.c.map((c,j)=>`<div class="mu">${ev&&ev.res[j]&&ev.res[j].met?'●':'○'} ${esc(HZ.txt(c))}${ev&&ev.res[j]?`<div class="note" style="margin-left:14px">${esc(ev.res[j].info)}</div>`:''}</div>`).join('')}
- <div class="note">${r.c.length>1?(r.m=='all'?'All must be met. ':'Any one is enough. '):''}${st}</div>
+ <div class="note">${r.c.length>1&&r.on?`${mc} of ${r.c.length} conditions met. ${r.m=='all'?'All are needed.':'Any one is enough.'} `:''}${st}</div>
  <div class="acts"><button class="btn ghost" data-a="t" data-i="${i}">${r.on?'Deactivate':'Activate'}</button><button class="btn ghost" data-a="f" data-i="${i}">Test alert</button><button class="x" data-a="d" data-i="${i}">Delete</button></div></div>`}).join(''):'<p class="mu">No rules yet. Build one above.</p>'}
 $('#k').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;$$('#k button').forEach(x=>x.setAttribute('aria-pressed',x==b));form();msg('')}};
 $('#addc').onclick=()=>{const c=cond();if(c){draft.push(c);drawD();msg('Condition added. Add another or save the rule.')}};

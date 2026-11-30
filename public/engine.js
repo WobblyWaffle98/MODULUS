@@ -68,7 +68,7 @@
     let met = false;
     if (since != null) {
       for (let i = 1; i < n; i++) {
-        if (cl[i].t <= since || A[i - 1] == null || B[i - 1] == null) continue;
+        if (ld(cl[i].t, d.off) < ld(since, d.off) || A[i - 1] == null || B[i - 1] == null) continue;
         if (c.op === 'xa' && A[i - 1] <= B[i - 1] && A[i] > B[i]) met = true;
         if (c.op === 'xb' && A[i - 1] >= B[i - 1] && A[i] < B[i]) met = true;
       }
@@ -87,7 +87,7 @@
     let fire = null;
     if (r.st == null) r.st = e.met;
     else { if (e.met && !r.st) fire = e; r.st = e.met; }
-    r.last = d.intra[d.intra.length - 1].t;
+    const n = d.intra.length; r.last = n > 1 ? d.intra[n - 2].t : d.intra[0].t - 1; // re-scan the still-forming bar on the next check
     r.ev = { met: e.met, res: e.res.map((x) => ({ txt: x.txt, met: x.met, info: x.info })), t: now || Date.now() };
     return fire;
   }
