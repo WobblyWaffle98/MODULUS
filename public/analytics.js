@@ -33,6 +33,19 @@
     svg+='<text x="'+L+'" y="'+(H-8)+'">'+esc(opts.start||'Start')+'</text><text x="'+(W-R-75)+'" y="'+(H-8)+'">'+esc(opts.end||'Latest')+'</text></svg>';
     el.innerHTML=svg;
   }
+
+  function setPage(page){
+    const monitor=page==='monitor';
+    $('#monitor-view').hidden=!monitor;
+    $('#analysis-view').hidden=monitor;
+    $('#tab-monitor').setAttribute('aria-selected',String(monitor));
+    $('#tab-monitor').setAttribute('aria-pressed',String(monitor));
+    $('#tab-analysis').setAttribute('aria-selected',String(!monitor));
+    $('#tab-analysis').setAttribute('aria-pressed',String(!monitor));
+    if(!monitor){requestAnimationFrame(()=>{seasonality();if(mcResult)drawMonteCarlo();historicalVolatility();});}
+  }
+  $('#tab-monitor').addEventListener('click',()=>setPage('monitor'));
+  $('#tab-analysis').addEventListener('click',()=>setPage('analysis'));
   function history(){
     const a=selectedBars(),cl=a.map(b=>b.c).filter(Number.isFinite),host=$('#history-metrics'),table=$('#history-table');
     if(!cl.length){host.innerHTML=metric('Observations','0');table.innerHTML='';return;}
@@ -92,6 +105,29 @@
     const steps=12,idx=Array.from({length:steps+1},(_,i)=>Math.round(horizon*i/steps));
     chartSvg('#mc-chart',[{values:idx.map(i=>quantile(fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:horizon+' trading days'});
   }
+
+  function rollingVolatility(closes,windowSize){
+    const out=Array(closes.length).fill(NaN),scale=Math.sqrt(252)*100;
+    for(let i=windowSize;i<closes.length;i++){
+      const r=[];for(let j=i-windowSize+1;j<=i;j++)if(closes[j-1]>0&&closes[j]>0)r.push(Math.log(closes[j]/closes[j-1]));
+      if(r.length!==windowSize)continue;
+      const mean=r.reduce((s,x)=>s+x,0)/r.length;
+      const variance=r.reduce((s,x)=>s+(x-mean)**2,0)/(r.length-1);
+      out[i]=Math.sqrt(variance)*scale;
+    }
+    return out;
+  }
+  function historicalVolatility(){
+    const a=selectedBars(),cl=a.map(b=>b.c).filter(v=>Number.isFinite(v)&&v>0),host=$('#volatility-metrics'),table=$('#volatility-table');
+    if(cl.length<22){host.innerHTML=metric('Status','Need at least 22 daily closes');table.innerHTML='';$('#volatility-chart').innerHTML='';return;}
+    const windows=[20,60,90,252],series=windows.map(n=>rollingVolatility(cl,n));
+    const last=series.map(v=>v.filter(Number.isFinite).at(-1));
+    host.innerHTML=windows.map((n,i)=>metric(n+'-day realised vol',last[i]==null?'—':last[i].toFixed(1)+'%')).join('');
+    const v20=series[0].filter(Number.isFinite),avg=v20.reduce((s,x)=>s+x,0)/Math.max(1,v20.length),min=Math.min(...v20),max=Math.max(...v20);
+    host.innerHTML+=metric('20-day average',avg.toFixed(1)+'%')+metric('20-day range',min.toFixed(1)+'–'+max.toFixed(1)+'%');
+    chartSvg('#volatility-chart',[{values:series[0],color:'var(--ac)'},{values:series[1],color:'#6ea8d6'}],{label:'Rolling annualised historical volatility',start:'Selected period',end:'Latest',percent:true});
+    table.innerHTML='<table class="analysis-table"><thead><tr><th>Window</th><th>Latest annualised volatility</th><th>Interpretation</th></tr></thead><tbody>'+windows.map((n,i)=>'<tr><td>'+n+' trading days</td><td>'+(last[i]==null?'Insufficient data':last[i].toFixed(2)+'%')+'</td><td>'+(n<=20?'Short-term':n<=60?'Intermediate':n<=90?'Quarterly':'Long-term')+'</td></tr>').join('')+'</tbody></table>';
+  }
   function momentum(){
     const a=selectedBars(),cl=a.map(b=>b.c).filter(Number.isFinite);
     if(cl.length<16){$('#momentum-metrics').innerHTML=metric('Status','Insufficient daily history');return;}
@@ -113,7 +149,7 @@
         const d=datesFor(p);bars=bars.filter(b=>b.t>=d.from&&b.t<=d.to);
       } else bars=selectedBars();
       $('#analysis-status').textContent=bars.length+' daily bars · '+window.MODULUS_SYMBOL_NAME(symbol)+' · '+(p==='custom'?'custom dates':p);
-      history();seasonality();montecarlo();momentum();
+      history();seasonality();montecarlo();momentum();historicalVolatility();
     }catch(e){$('#analysis-status').textContent='Could not load analysis data: '+e.message;$('#history-metrics').innerHTML='';$('#seasonality-metrics').innerHTML='';$('#mc-metrics').innerHTML='';}
     finally{loading=false;}
   }
@@ -123,5 +159,5 @@
   $('#mc-date').addEventListener('change',montecarlo);
   window.addEventListener('modulus:symbol',load);
   const today=new Date().toISOString().slice(0,10);$('#analysis-to').value=today;const oneYear=new Date();oneYear.setFullYear(oneYear.getFullYear()-1);$('#analysis-from').value=oneYear.toISOString().slice(0,10);const forecast=new Date();forecast.setDate(forecast.getDate()+126);$('#mc-date').value=forecast.toISOString().slice(0,10);
-  window.addEventListener('resize',()=>{seasonality();if(mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
+  window.addEventListener('resize',()=>{seasonality();historicalVolatility();if(mcResult){const idx=Array.from({length:13},(_,i)=>Math.round(mcResult.horizon*i/12));chartSvg('#mc-chart',[{values:idx.map(i=>quantile(mcResult.fan[i],.5))}],{label:'Median Monte Carlo path',start:'Today',end:mcResult.horizon+' trading days'});}});
 })();
