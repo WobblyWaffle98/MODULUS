@@ -36,11 +36,11 @@
   function history(){
     const a=selectedBars(),cl=a.map(b=>b.c).filter(Number.isFinite),host=$('#history-metrics'),table=$('#history-table');
     if(!cl.length){host.innerHTML=metric('Observations','0');table.innerHTML='';return;}
-    const min=Math.min(...cl),max=Math.max(...cl),mean=cl.reduce((s,x)=>s+x,0)/cl.length,sorted=[...cl].sort((x,y)=>x-y),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+    const min=Math.min(...cl),max=Math.max(...cl),intradayLow=Math.min(...a.map(b=>b.l)),intradayHigh=Math.max(...a.map(b=>b.h)),mean=cl.reduce((s,x)=>s+x,0)/cl.length,sorted=[...cl].sort((x,y)=>x-y),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
     const variance=cl.reduce((s,x)=>s+(x-mean)**2,0)/cl.length,sd=Math.sqrt(variance),first=a[0],last=a[a.length-1],change=(last.c/first.c-1)*100;
     const low=a.find(b=>b.c===min),high=a.find(b=>b.c===max);
-    host.innerHTML=metric('Observations',cl.length)+metric('Minimum close',money(min))+metric('Maximum close',money(max))+metric('Mean close',money(mean))+metric('Median close',money(median))+metric('Std. deviation',money(sd))+metric('Period change',pct(change))+metric('Price range',money(max-min));
-    table.innerHTML='<table class="analysis-table"><thead><tr><th>Extreme</th><th>Close</th><th>Date</th></tr></thead><tbody><tr><td>Lowest</td><td>'+money(min)+'</td><td>'+fmtDate(low.t)+'</td></tr><tr><td>Highest</td><td>'+money(max)+'</td><td>'+fmtDate(high.t)+'</td></tr><tr><td>First close</td><td>'+money(first.c)+'</td><td>'+fmtDate(first.t)+'</td></tr><tr><td>Latest close</td><td>'+money(last.c)+'</td><td>'+fmtDate(last.t)+'</td></tr></tbody></table><p class="note">Statistics use daily closes, not intraday highs/lows. Standard deviation is the population standard deviation of observed closing prices.</p>';
+    host.innerHTML=metric('Observations',cl.length)+metric('Minimum close',money(min))+metric('Maximum close',money(max))+metric('Mean close',money(mean))+metric('Median close',money(median))+metric('Std. deviation',money(sd))+metric('Period change',pct(change))+metric('Intraday low–high',money(intradayLow)+' – '+money(intradayHigh));
+    table.innerHTML='<table class="analysis-table"><thead><tr><th>Extreme</th><th>Close</th><th>Date</th></tr></thead><tbody><tr><td>Lowest</td><td>'+money(min)+'</td><td>'+fmtDate(low.t)+'</td></tr><tr><td>Highest</td><td>'+money(max)+'</td><td>'+fmtDate(high.t)+'</td></tr><tr><td>First close</td><td>'+money(first.c)+'</td><td>'+fmtDate(first.t)+'</td></tr><tr><td>Latest close</td><td>'+money(last.c)+'</td><td>'+fmtDate(last.t)+'</td></tr></tbody></table><p class="note">Close-price statistics use daily closes; the intraday low–high metric uses daily lows and highs. Standard deviation is the population standard deviation of observed closing prices.</p>';
   }
   function seasonality(){
     const a=selectedBars(),monthly=new Map();
