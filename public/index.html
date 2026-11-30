@@ -56,6 +56,7 @@ td{padding:6px 4px;text-align:right;border-top:1px solid var(--ln)}
 .ri .tag{margin-right:4px}main{grid-template-columns:minmax(320px,1fr) 1.8fr minmax(300px,1fr)}
 h3{font:500 15px var(--sf);margin:0;display:flex;justify-content:space-between;align-items:baseline}
 .sel2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar{height:3px;background:var(--ln);border-radius:2px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width 1s linear}
 </style></head><body>
 <header><div class="brand">MODULUS</div>
 <div class="tick"><span id="inst"></span><b id="px">—</b><span id="chg"></span></div></header>
@@ -84,6 +85,7 @@ h3{font:500 15px var(--sf);margin:0;display:flex;justify-content:space-between;a
  <h2>Live monitor</h2>
  <div><div class="big" id="bp">—</div><p class="note" id="bs" style="margin-top:6px"></p></div>
  <p class="note" id="act"></p>
+ <div><p class="note" id="cd"></p><div class="bar"><i id="cdb"></i></div></div>
  <div class="row"><select id="poll" aria-label="Check interval"><option value="30">Every 30 s</option><option value="60">Every 1 min</option><option value="120">Every 2 min</option><option value="300">Every 5 min</option></select><button class="btn ghost" id="ref">Refresh now</button></div>
  <div class="row"><button class="btn ghost" id="nt">Enable notifications</button><label class="lg"><input type="checkbox" id="snd"> Sound</label></div>
  <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>

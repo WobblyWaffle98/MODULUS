@@ -13,9 +13,11 @@ async function yf(sym,iv,rg){let r;try{r=await fetch(`/.netlify/functions/yahoo?
  if(!bars.length)throw new Error('Yahoo returned no price bars for '+sym+'.');return{meta:res.meta||{},bars}}
 async function refresh(sym){const d=DATA[sym]||(DATA[sym]={});try{const[i,dl]=await Promise.all([yf(sym,'5m','5d'),d.dT&&Date.now()-d.dT<6e5?null:yf(sym,'1d','1y')]);d.intra=i.bars;d.meta=i.meta;if(dl){d.daily=dl.bars;d.dT=Date.now()}d.t=Date.now();d.err=null}catch(e){d.err=e.message}return d}
 const off=d=>(d.meta&&d.meta.gmtoffset)||0,last=d=>d&&d.intra&&d.intra[d.intra.length-1];
-async function tick(){clearTimeout(TM);const syms=new Set([SYM,...RULES.filter(r=>r.on).map(r=>r.sym)]);await Promise.all([...syms].map(refresh));
+let NEXT=0,CHK=false;
+async function tick(){clearTimeout(TM);CHK=true;renderCd();try{await tick2()}finally{CHK=false;NEXT=Date.now()+SET.poll*1000;TM=setTimeout(tick,SET.poll*1000);renderCd()}}
+async function tick2(){const syms=new Set([SYM,...RULES.filter(r=>r.on).map(r=>r.sym)]);await Promise.all([...syms].map(refresh));
  for(const r of RULES.filter(r=>r.on)){const d=DATA[r.sym];if(!d||!d.intra||!d.intra.length)continue;const dd={intra:d.intra,daily:d.daily||[],off:off(d)},e=HZ.step(r,dd,Date.now());if(e)fire(r,e,false,last(d).c)}
- SV('hz-rules',RULES);renderAll();TM=setTimeout(tick,SET.poll*1000)}
+ SV('hz-rules',RULES);renderAll()}
 /* ---------- alerts ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,6000)}
 function beep(){if(!SET.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(e){}}
@@ -38,6 +40,8 @@ function renderMon(){const d=DATA[SYM]||{},l=last(d),box=$('#bs');
  else if(l){const age=(Date.now()-l.t)/6e4;box.className='note';box.textContent=age>25?`Last price ${dtime(l.t)} (${Math.round(age)} min old). The market may be closed. Yahoo Finance quotes are delayed.`:`Last price ${dtime(l.t)} · refreshed ${dtime(d.t)} · Yahoo Finance, delayed`}
  else{box.className='note';box.textContent='Loading from Yahoo Finance…'}
  const n=RULES.filter(r=>r.on).length;$('#act').textContent=`${n} active rule${n==1?'':'s'}. Alerts are checked every ${SET.poll>=60?SET.poll/60+' min':SET.poll+' s'} while this page stays open.`}
+function renderCd(){const e=$('#cd'),b=$('#cdb');if(CHK){e.textContent='Checking rules now…';b.style.width='100%';return}if(!NEXT){e.textContent='';return}const s=Math.max(0,Math.ceil((NEXT-Date.now())/1000));e.textContent=`Next check in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;b.style.width=Math.min(100,100-s/SET.poll*100)+'%'}
+setInterval(renderCd,1000);
 function renderEvs(){$('#evl').innerHTML=EVS.length?EVS.map((x,i)=>`<div class="ri"><b>${esc(x.n)}</b>${x.test?'<span class="tag">Test</span>':''}<span class="tag">${esc(x.sym)} ${f2(x.px)}</span><button class="x" data-i="${i}" aria-label="Remove alert" style="float:right">✕</button><div class="note">${new Date(x.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</div>${x.d.map(t=>`<div class="mu">${esc(t)}</div>`).join('')}</div>`).join(''):'<p class="mu">No alerts yet. Activate a rule and keep this page open.</p>'}
 /* ---------- rules ---------- */
 const msg=t=>$('#msg').textContent=t,opt=(l,v)=>l.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('');
