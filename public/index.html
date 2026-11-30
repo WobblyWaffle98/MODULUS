@@ -590,6 +590,187 @@ header{padding:12px clamp(14px,2.2vw,32px) 10px;flex:0 0 auto}
   #monitor-view .card[aria-label="Rules and alerts"]>.grow{max-height:260px;overflow:auto;padding:0;border:0}
 }
 
+
+/* MODULUS responsive layout repair: document scrolling, unclipped chart, readable panels */
+:root{
+  --bg:#0b0f14;--p:#141b22;--p2:#1b2630;--ln:#273440;
+  --tx:#edf3f5;--mu:#91a0aa;--ac:#00a99d;--up:#42c99a;--dn:#ef786e;
+  color-scheme:dark;
+}
+html{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto}
+body{
+  display:block;width:100%;height:auto;min-height:100vh;min-height:100dvh;
+  margin:0;overflow-x:clip;overflow-y:auto;background:var(--bg);
+  font-variant-numeric:tabular-nums;
+}
+header{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:12px 20px;min-width:0;padding:14px clamp(16px,2.4vw,28px);
+  background:var(--p);border-top:2px solid var(--ac);flex-wrap:wrap;
+}
+.head-l{display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:wrap}
+.brand{flex:0 0 auto}
+.tick{align-items:center;flex-wrap:wrap}
+.tick b,.big,.metric b,.analysis-table,.analysis-grid{font-variant-numeric:tabular-nums}
+.strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+  padding:10px clamp(16px,2.4vw,28px);min-width:0;background:var(--p);
+}
+.strip>div{min-width:0}
+#app-tabs{
+  display:flex;gap:8px;padding:0 clamp(16px,2.4vw,28px);
+  background:var(--p);border-bottom:1px solid var(--ln);flex-wrap:wrap;
+}
+#app-tabs button{
+  min-height:42px;padding:10px 18px;border:0;border-bottom:2px solid transparent;
+  background:transparent;color:var(--mu);font:600 13px var(--ss);cursor:pointer
+}
+#app-tabs button[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+main#monitor-view{
+  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);
+  grid-template-rows:auto auto;grid-auto-flow:row;align-content:start;align-items:stretch;
+  gap:16px;padding:20px clamp(16px,2.4vw,28px) 28px;
+  min-width:0;min-height:0;width:100%;overflow:visible;background:var(--bg)
+}
+#monitor-view[hidden],#analysis-view[hidden]{display:none!important}
+#monitor-view .card{
+  min-width:0;min-height:unset;height:auto;overflow:visible;
+  padding:18px;gap:14px;background:var(--p);border:1px solid var(--ln);
+  border-radius:9px;box-shadow:0 8px 24px #00000018
+}
+#monitor-view .card[aria-label="Price chart"]{
+  grid-column:1;grid-row:1;min-height:500px
+}
+#monitor-view .card[aria-label="Live monitor"]{
+  grid-column:2;grid-row:1;min-height:500px
+}
+#monitor-view .card[aria-label="Rules and alerts"]{
+  grid-column:1/-1;grid-row:2;min-height:300px
+}
+#monitor-view .card[aria-label="Rules and alerts"]>.bld{
+  width:100%;min-width:0;padding:16px;gap:12px;border:1px solid var(--ln);
+  border-radius:8px;background:var(--bg)
+}
+#monitor-view .card[aria-label="Rules and alerts"]>.grow{
+  min-width:0;min-height:100px;max-height:none;overflow:visible
+}
+#monitor-view #list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px
+}
+#monitor-view .ri{
+  min-width:0;padding:12px;border:1px solid var(--ln);border-radius:7px;
+  background:var(--bg);overflow-wrap:anywhere
+}
+#monitor-view .box{
+  position:relative;display:block;width:100%;height:clamp(300px,38vw,470px);
+  min-width:0;min-height:300px;flex:1 1 auto;overflow:hidden;
+  background:var(--bg);border:1px solid var(--ln);border-radius:7px
+}
+#monitor-view .box svg{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:100%;overflow:visible
+}
+#monitor-view .hd{align-items:center;min-width:0}
+#monitor-view .seg{max-width:100%;flex-wrap:wrap}
+#monitor-view .seg button{min-height:34px;white-space:nowrap}
+#monitor-view .row,#monitor-view .lg{min-width:0;max-width:100%}
+#monitor-view select,#monitor-view input{min-height:36px;font-size:13px}
+#monitor-view .btn{min-height:36px;padding:8px 13px}
+#monitor-view .btn.ghost{min-height:36px;padding:7px 11px}
+#monitor-view .big{font-size:clamp(34px,3vw,48px);font-variant-numeric:tabular-nums}
+#monitor-view .grow{min-width:0;overflow:visible}
+#analysis-view{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:min-content;align-content:start;gap:16px;
+  width:100%;min-width:0;min-height:0;height:auto;overflow:visible;
+  padding:20px clamp(16px,2.4vw,28px) 32px;background:var(--bg)
+}
+#analysis-view .analysis-tools{
+  grid-column:1/-1;display:flex;align-items:flex-end;gap:12px 16px;
+  flex-wrap:wrap;margin:0;padding:16px;background:var(--p);
+  border:1px solid var(--ln);border-radius:9px
+}
+#analysis-view .analysis-panel{
+  grid-column:span 6;min-width:0;min-height:260px;margin:0;padding:18px;
+  display:flex;flex-direction:column;gap:12px;overflow:visible;
+  background:var(--p);border:1px solid var(--ln);border-radius:9px
+}
+#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,
+#analysis-view #history-panel{grid-column:1/-1}
+#analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
+#analysis-view .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+#analysis-view .metric{min-width:0;padding:12px;background:var(--bg);border:1px solid var(--ln)}
+#analysis-view .metric b{font-size:clamp(17px,1.6vw,23px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#analysis-view .analysis-chart{
+  position:relative;width:100%;height:clamp(190px,23vw,300px);
+  min-width:0;flex:0 0 auto;overflow:hidden
+}
+#analysis-view .analysis-chart svg{display:block;width:100%;height:100%;max-width:100%;overflow:visible}
+#analysis-view .analysis-table{width:100%;font-variant-numeric:tabular-nums}
+#analysis-view .analysis-table th,#analysis-view .analysis-table td{white-space:normal}
+#analysis-view #seasonality-heatmap,#analysis-view #mc-percentiles,
+#analysis-view #history-table,#analysis-view #seasonality-table{max-width:100%;overflow-x:auto}
+#analysis-view .seasonality-heatmap{min-width:0}
+#analysis-view .note{font-size:12px;line-height:1.5}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--ac);outline-offset:2px
+}
+input,select{min-height:38px;border-radius:6px}
+button{border-radius:6px}
+@media(max-width:980px){
+  main#monitor-view{grid-template-columns:minmax(0,1fr);gap:14px}
+  #monitor-view .card[aria-label="Price chart"],
+  #monitor-view .card[aria-label="Live monitor"],
+  #monitor-view .card[aria-label="Rules and alerts"]{
+    grid-column:1/-1;grid-row:auto;min-height:unset
+  }
+  #monitor-view .card[aria-label="Price chart"]{min-height:450px}
+  #monitor-view .card[aria-label="Live monitor"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #monitor-view .card[aria-label="Live monitor"]>.panel-heading,
+  #monitor-view .card[aria-label="Live monitor"]>h3,
+  #monitor-view .card[aria-label="Live monitor"]>#evl{grid-column:1/-1}
+  #analysis-view .analysis-panel,#analysis-view #momentum-panel,
+  #analysis-view #volatility-panel{grid-column:span 6}
+}
+@media(max-width:640px){
+  header{align-items:flex-start;padding:12px 14px}
+  .head-l{width:100%;gap:10px}
+  .tick{gap:7px}
+  .tick b{font-size:21px}
+  .src-note{margin-left:0}
+  .strip{align-items:flex-start;padding:10px 14px;gap:10px}
+  .strip>div{width:100%}
+  #app-tabs{position:static;padding:0 14px}
+  #app-tabs button{flex:1;min-width:0;padding:10px 8px}
+  main#monitor-view{padding:14px 12px 22px;gap:12px;grid-template-columns:minmax(0,1fr)}
+  #monitor-view .card{padding:14px;gap:12px}
+  #monitor-view .card[aria-label="Price chart"]{min-height:390px}
+  #monitor-view .box{height:300px;min-height:260px}
+  #monitor-view .card[aria-label="Live monitor"]{display:flex}
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld{padding:12px}
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld .row{width:100%}
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld input,
+  #monitor-view .card[aria-label="Rules and alerts"]>.bld select{max-width:100%;min-width:0}
+  #monitor-view .seg{flex-wrap:wrap}
+  #monitor-view .seg button{flex:1 0 auto}
+  #analysis-view{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 12px 24px}
+  #analysis-view .analysis-tools,#analysis-view .analysis-panel,
+  #analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,
+  #analysis-view #momentum-panel,#analysis-view #volatility-panel,
+  #analysis-view #history-panel{grid-column:1/-1;padding:14px}
+  #analysis-view .analysis-tools label{min-width:min(100%,145px)}
+  #analysis-view .analysis-chart{height:220px}
+  #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:minmax(0,1fr)}
+  #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #analysis-view #mc-percentiles table{min-width:620px}
+}
+@media(max-width:360px){
+  #monitor-view .card,#analysis-view .analysis-panel{padding:11px}
+  #analysis-view .analysis-grid{grid-template-columns:minmax(0,1fr)}
+  .tick b{font-size:19px}
+}
+
 </style></head><body>
 <header>
   <div class="head-l">
