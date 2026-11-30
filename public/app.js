@@ -47,12 +47,12 @@ function renderEvs(){$('#evl').innerHTML=EVS.length?EVS.map((x,i)=>`<div class="
 /* ---------- rules ---------- */
 const msg=t=>$('#msg').textContent=t,opt=(l,v)=>l.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('');
 function form(){const l=last(DATA[SYM]),def=l?Math.round(l.c):'';let h;
- if(K=='lvl')h=`<select id="lo" aria-label="Condition">${opt(Object.entries(HZ.OPS))}</select><input class="f" id="lv" value="${def}" size="7" inputmode="decimal" aria-label="Price level"> ${UN(SYM)}`;
+ if(K=='lvl')h=`<select id="lo" aria-label="Condition">${opt(Object.entries(HZ.OPS))}</select><input class="f" id="lvl-val" value="${def}" size="7" inputmode="decimal" aria-label="Price level"> ${UN(SYM)}`;
  else if(K=='mom')h=`<select id="md" aria-label="Direction">${opt([['moves','moves up or down'],['rises','rises'],['falls','falls']])}</select> by <input class="f" id="ma" value="3" size="4" inputmode="decimal" aria-label="Amount"><select id="mu" aria-label="Unit">${opt([['%','%'],['$',UN(SYM)]])}</select> within <select id="mw" aria-label="Time window">${opt(Object.entries(HZ.WIN))}</select>`;
  else{const A=[['price','daily close'],['SMA 20','20-day SMA'],['EMA 9','9-day EMA']],B=[['SMA 50','50-day SMA'],['EMA 21','21-day EMA'],['SMA 200','200-day SMA'],['SMA 20','20-day SMA']];h=`<select id="ta">${opt(A)}</select><select id="to">${opt([['xa','crosses above'],['xb','crosses below']])}</select><select id="tb">${opt(B)}</select>`}
  $('#ff').innerHTML=h}
 function cond(){const v=id=>$('#'+id).value;
- if(K=='lvl'){const x=+v('lv');if(!(x>0)){msg('Enter a price level above zero.');return}return{k:'lvl',op:v('lo'),v:x}}
+ if(K=='lvl'){const x=+v('lvl-val');if(!(x>0)){msg('Enter a price level above zero.');return}return{k:'lvl',op:v('lo'),v:x}}
  if(K=='mom'){const x=+v('ma');if(!(x>0)){msg('Enter an amount above zero.');return}return{k:'mom',dir:v('md'),amt:x,unit:v('mu'),win:+v('mw')}}
  if(v('ta')==v('tb')){msg('Pick two different lines to compare.');return}return{k:'ta',a:v('ta'),op:v('to'),b:v('tb')}}
 function drawD(){$('#dr').innerHTML=draft.map((c,i)=>`<li><span>${i?`<span class="op">${MD=='all'?'AND':'OR'}</span>`:''}${esc(HZ.txt(c,UN(SYM)))}</span><button class="x" data-i="${i}" aria-label="Remove condition">✕</button></li>`).join('')+(draft.length>1?`<li><select id="mdm" aria-label="Combine conditions"><option value="all"${MD=='all'?' selected':''}>All conditions must be met</option><option value="any"${MD=='any'?' selected':''}>Any condition is enough</option></select></li>`:'')}
