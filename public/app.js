@@ -19,9 +19,11 @@ async function tick(){clearTimeout(TM);const syms=new Set([SYM,...RULES.filter(r
 /* ---------- alerts ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,6000)}
 function beep(){if(!SET.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(e){}}
+async function notify(title,body){if(!SET.notif||!('Notification' in window)||Notification.permission!='granted')return false;
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,{body});return true}new Notification(title,{body});return true}catch(e){toast('The browser blocked the notification: '+e.message);return false}}
 function fire(r,e,test,px){const ev={t:Date.now(),n:r.n,sym:r.sym,px,test,d:e.res.map(x=>`${x.txt}: ${x.info}`)};EVS.unshift(ev);EVS=EVS.slice(0,100);SV('hz-evs',EVS);
  toast((test?'Test alert: ':'Alert: ')+r.n+' ('+r.sym+' '+f2(px)+')');beep();
- if(SET.notif&&'Notification' in window&&Notification.permission=='granted'){try{new Notification((test?'[Test] ':'')+'MODULUS alert: '+r.n,{body:`${r.sym} ${f2(px)}\n${ev.d.join('\n')}`})}catch(e){}}renderEvs()}
+ notify((test?'[Test] ':'')+'MODULUS alert: '+r.n,`${r.sym} ${f2(px)}\n${ev.d.join('\n')}`);if(document.hidden)document.title='🔔 '+r.n+' · MODULUS';renderEvs()}
 /* ---------- header, monitor ---------- */
 const dtime=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 function renderHead(){const d=DATA[SYM]||{},l=last(d);$('#inst').textContent=SYM+' · '+(NAMES[SYM]||'custom symbol');
@@ -75,7 +77,8 @@ $('#poll').value=SET.poll;$('#poll').onchange=e=>{SET.poll=+e.target.value;SV('h
 $('#ref').onclick=()=>tick();
 $('#snd').checked=SET.sound;$('#snd').onchange=e=>{SET.sound=e.target.checked;SV('hz-set',SET)};
 function ntLabel(){$('#nt').textContent=!('Notification' in window)?'Notifications not supported':SET.notif&&Notification.permission=='granted'?'Notifications on':Notification.permission=='denied'?'Notifications blocked in browser':'Enable notifications'}
-$('#nt').onclick=async()=>{if(!('Notification' in window))return;if(SET.notif){SET.notif=false}else{const p=await Notification.requestPermission();SET.notif=p=='granted'}SV('hz-set',SET);ntLabel()};
+$('#nt').onclick=async()=>{if(!('Notification' in window)){toast('This browser does not support web notifications.');return}if(SET.notif){SET.notif=false;SV('hz-set',SET);ntLabel();return}const p=await Notification.requestPermission();SET.notif=p=='granted';SV('hz-set',SET);ntLabel();
+ if(p=='granted'){const ok=await notify('MODULUS notifications are on','You will see alerts like this when a rule triggers.');if(!ok)toast('Permission granted, but the browser did not show a notification. Check your system notification and Focus settings.')}else toast('Notifications are blocked for this site. Allow them in the browser site settings, then try again.')};
 $('#rg').onclick=e=>{const b=e.target.closest('button');if(b){CR=b.dataset.r;$$('#rg button').forEach(x=>x.setAttribute('aria-pressed',x==b));chart()}};
 /* ---------- chart ---------- */
 const RNG={'1D':['5m','1d'],'5D':['15m','5d'],'1M':['60m','1mo'],'3M':92,'6M':183,'YTD':'ytd','1Y':0},CC={};
@@ -100,4 +103,6 @@ function draw(x){const el=$('#ch'),W=el.clientWidth,H=el.clientHeight;if(W<60||H
 const RD0='Hover the chart for prices';
 function renderAll(){renderHead();renderMon();drawL();renderEvs();chart()}
 addEventListener('resize',chart);$('#rd').textContent=RD0;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='MODULUS'});
 setSym(SYM);drawD();ntLabel();
