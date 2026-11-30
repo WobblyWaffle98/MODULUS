@@ -42,7 +42,7 @@
     $('#tab-monitor').setAttribute('aria-pressed',String(monitor));
     $('#tab-analysis').setAttribute('aria-selected',String(!monitor));
     $('#tab-analysis').setAttribute('aria-pressed',String(!monitor));
-    if(!monitor){requestAnimationFrame(()=>{history();seasonality();montecarlo();momentum();historicalVolatility();});}
+    if(!monitor){requestAnimationFrame(()=>{load();});}
   }
   $('#tab-monitor').addEventListener('click',()=>setPage('monitor'));
   $('#tab-analysis').addEventListener('click',()=>setPage('analysis'));
