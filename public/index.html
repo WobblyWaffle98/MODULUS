@@ -1,823 +1,1172 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d0e">
 <title>MODULUS</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(() => {
+  try {
+    const t = localStorage.getItem('modulus-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <style>
-:root{
-  --bg:#111413;--p:#171b1a;--p2:#1e2322;--ln:#2b3230;
-  --tx:#eef1ef;--mu:#8f9b97;--ac:#d4a259;--up:#59b882;--dn:#e06c60;
-  --sf:'Newsreader',Georgia,serif;--ss:'Hanken Grotesk',system-ui,sans-serif;
-  color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+/* ==========================================================================
+   MODULUS · PETRONAS EMERALD CARBON DESK THEME
+   ========================================================================== */
+:root {
+  /* Petronas signature emerald-teal & deep obsidian-carbon palette */
+  --bg: #070c0d;
+  --bg-rad: rgba(0, 161, 156, 0.13);
+  --p: #0c1416;
+  --p2: #122023;
+  --p3: #17292d;
+  --ln: #1d3034;
+  --ln-hi: #2b474d;
+  --tx: #ebf5f4;
+  --tx-soft: #c4d7d5;
+  --mu: #799996;
+  --ac: #00a19c;        /* Petronas Emerald Teal */
+  --ac-hi: #00c9c2;     /* Bright highlight */
+  --ac-soft: rgba(0, 161, 156, 0.14);
+  --ac-glow: rgba(0, 161, 156, 0.28);
+  --up: #00d2a0;        /* Emerald gain */
+  --dn: #f06565;        /* Coral loss */
+  --ma50: #5fb4ff;      /* 50-day SMA accent */
+  --btn-tx: #041918;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --sf: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --ss: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media(prefers-color-scheme:light){
-  :root:not([data-theme=dark]){
-    --bg:#f4f2ed;--p:#fbfaf7;--p2:#ece9e2;--ln:#dcd7cd;
-    --tx:#171a19;--mu:#636b68;--ac:#9e691e;--up:#1f7a4c;--dn:#b83b30;
-    color-scheme:light
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme=dark]) {
+    --bg: #eff5f5;
+    --bg-rad: rgba(0, 161, 156, 0.10);
+    --p: #ffffff;
+    --p2: #e6f2f1;
+    --p3: #d9ebea;
+    --ln: #cde0de;
+    --ln-hi: #9bc4c0;
+    --tx: #0a1b1a;
+    --tx-soft: #254240;
+    --mu: #4f6f6c;
+    --ac: #008c87;
+    --ac-hi: #00a19c;
+    --ac-soft: rgba(0, 140, 135, 0.10);
+    --ac-glow: rgba(0, 140, 135, 0.20);
+    --up: #008f6b;
+    --dn: #c93b3b;
+    --ma50: #2979c9;
+    --btn-tx: #ffffff;
+    --shadow: 0 8px 24px rgba(8, 36, 35, 0.07);
+    --shadow-sm: 0 2px 8px rgba(8, 36, 35, 0.05);
+    color-scheme: light;
   }
 }
-:root[data-theme=light]{
-  --bg:#f4f2ed;--p:#fbfaf7;--p2:#ece9e2;--ln:#dcd7cd;
-  --tx:#171a19;--mu:#636b68;--ac:#9e691e;--up:#1f7a4c;--dn:#b83b30;
-  color-scheme:light
-}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html{height:100%}
-body{
-  margin:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
-  display:flex;flex-direction:column;overflow:hidden;
-  background:var(--bg);color:var(--tx);font:13px/1.45 var(--ss);font-variant-numeric:tabular-nums
-}
-header{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px 24px;
-  padding:12px 22px 10px;border-bottom:1px solid var(--ln);flex-wrap:wrap
-}
-.head-l{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.brand{font:500 19px var(--sf);letter-spacing:.14em;text-transform:uppercase}
-.tick{display:flex;gap:10px;align-items:baseline;color:var(--mu);font-size:12px}
-.tick b{font:500 23px var(--sf);color:var(--tx)}
-.strip{
-  display:flex;gap:8px 20px;padding:8px 22px;border-bottom:1px solid var(--ln);
-  flex-wrap:wrap;align-items:center;color:var(--mu);font-size:12px;background:var(--p)
-}
-.strip>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pill{
-  border:1px solid var(--ln);border-radius:3px;padding:2px 8px;
-  background:var(--bg);color:var(--mu);white-space:nowrap
-}
-.pill b{color:var(--tx);font-weight:600}.pill small{font-size:11px}
-.up,.pill b.up{color:var(--up)}.dn,.pill b.dn{color:var(--dn)}.mu{color:var(--mu)}
 
-main{
-  flex:1;min-height:0;display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  align-content:start;gap:12px;padding:14px 18px 28px;background:var(--bg)
-}
-.card{
-  background:var(--p);padding:16px 18px;min-width:0;min-height:360px;
-  display:flex;flex-direction:column;overflow:auto;gap:12px;
-  border:1px solid var(--ln);border-radius:7px;box-shadow:0 5px 20px #00000012
-}
-.card[aria-label="Rules and alerts"]{grid-column:span 3}
-.card[aria-label="Price chart"]{grid-column:span 6}
-.card[aria-label="Live monitor"]{grid-column:span 3}
-.card.chart-pane{background:var(--p)}
-.card.chart-pane{background:var(--bg)}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-h2{font:400 20px var(--sf);margin:0;letter-spacing:-.01em}
-h3{
-  font:500 12px var(--ss);text-transform:uppercase;letter-spacing:.08em;
-  color:var(--mu);margin:4px 0 0;display:flex;justify-content:space-between;align-items:center
-}
-.lg{display:flex;gap:12px;font-size:11px;color:var(--mu);flex-wrap:wrap;align-items:center}
-
-.seg{display:flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:var(--bg)}
-.seg button{
-  flex:1;background:none;border:0;border-right:1px solid var(--ln);color:var(--mu);
-  padding:6px 10px;cursor:pointer;font:500 12px var(--ss);transition:background .15s,color .15s
-}
-.seg button:last-child{border-right:0}
-.seg.sm button{flex:none;padding:4px 10px;font-size:11.5px}
-.seg button[aria-pressed=true]{background:var(--p2);color:var(--tx);box-shadow:inset 0 -2px 0 var(--ac)}
-.seg button:hover{color:var(--tx)}
-
-button:focus-visible,input:focus-visible,select:focus-visible,td:focus-visible{
-  outline:2px solid var(--ac);outline-offset:2px
-}
-.bld{
-  background:var(--bg);border:1px solid var(--ln);border-radius:4px;
-  padding:12px;display:flex;flex-direction:column;gap:9px
-}
-.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.sel2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-select,.f{
-  background:var(--p);border:1px solid var(--ln);border-radius:4px;
-  color:var(--tx);padding:6px 8px;font:12.5px var(--ss);max-width:100%
-}
-.btn{
-  background:var(--ac);color:#14120e;border:0;border-radius:4px;
-  font:600 12.5px var(--ss);padding:7px 13px;cursor:pointer
-}
-.btn:hover{filter:brightness(1.06)}
-.btn.ghost{
-  background:none;color:var(--tx);border:1px solid var(--ln);
-  padding:5px 10px;font-size:12px;font-weight:500
-}
-.btn.ghost:hover{border-color:var(--ac);color:var(--ac)}
-.x{
-  background:none;border:0;color:var(--dn);cursor:pointer;
-  font:500 12px var(--ss);padding:2px 6px;border-radius:3px
-}
-.x:hover{background:color-mix(in srgb,var(--dn) 14%,transparent)}
-
-ol{list-style:none;margin:0;padding:0}
-ol li{
-  background:var(--p);border:1px solid var(--ln);border-radius:4px;
-  padding:6px 8px;margin-bottom:5px;display:flex;justify-content:space-between;gap:8px;align-items:center
-}
-.op{color:var(--ac);font-weight:600;margin-right:8px;font-size:11px;letter-spacing:.04em}
-.grow{flex:1;min-height:90px;overflow:auto}
-.ri{border-top:1px solid var(--ln);padding:10px 0}
-.ri:first-child{border-top:0;padding-top:2px}
-.ri b{font:500 15px var(--sf)}
-.tag{
-  font-size:11px;border:1px solid var(--ln);border-radius:3px;
-  padding:1px 6px;margin-left:6px;color:var(--mu)
-}
-.tag.on{color:var(--up);border-color:color-mix(in srgb,var(--up) 55%,transparent)}
-.acts{display:flex;gap:6px;margin-top:7px;align-items:center}
-#msg{min-height:17px;margin:0;color:var(--mu);font-size:12px}
-
-.box{
-  flex:1;min-height:260px;position:relative;
-  background:var(--bg);border:1px solid var(--ln);border-radius:6px
-}
-.box svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{fill:var(--mu);font:10px var(--ss)}
-.note{color:var(--mu);font-size:11.5px;margin:0}
-.big{font:500 40px var(--sf);line-height:1.05;letter-spacing:-.02em}
-.warn{color:var(--dn);font-size:12px;margin:0}
-.bar{height:2px;background:var(--ln);border-radius:1px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width 1s linear}
-
-.toast{
-  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
-  background:var(--p2);color:var(--tx);border:1px solid var(--ac);border-left:4px solid var(--ac);
-  font-weight:500;padding:10px 15px;border-radius:4px;max-width:360px;z-index:9
-}
-.ri .tag{margin-right:4px}
-.src-note{margin-left:auto;color:var(--mu)}
-
-@media(max-width:1100px){
-  main{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .card[aria-label="Rules and alerts"]{grid-column:span 3}
-  .card[aria-label="Price chart"]{grid-column:span 3}
-  .card[aria-label="Live monitor"]{grid-column:1/-1;min-height:260px}
-}
-@media(max-width:760px){
-  body{height:auto;min-height:100dvh;overflow:auto}
-  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}
-  .card[aria-label="Rules and alerts"],.card[aria-label="Price chart"],.card[aria-label="Live monitor"]{grid-column:1/-1;min-height:unset}
-  .card{overflow:visible}
-  .box{min-height:250px}
+:root[data-theme=light] {
+  --bg: #eff5f5;
+  --bg-rad: rgba(0, 161, 156, 0.10);
+  --p: #ffffff;
+  --p2: #e6f2f1;
+  --p3: #d9ebea;
+  --ln: #cde0de;
+  --ln-hi: #9bc4c0;
+  --tx: #0a1b1a;
+  --tx-soft: #254240;
+  --mu: #4f6f6c;
+  --ac: #008c87;
+  --ac-hi: #00a19c;
+  --ac-soft: rgba(0, 140, 135, 0.10);
+  --ac-glow: rgba(0, 140, 135, 0.20);
+  --up: #008f6b;
+  --dn: #c93b3b;
+  --ma50: #2979c9;
+  --btn-tx: #ffffff;
+  --shadow: 0 8px 24px rgba(8, 36, 35, 0.07);
+  --shadow-sm: 0 2px 8px rgba(8, 36, 35, 0.05);
+  color-scheme: light;
 }
 
-#app-tabs{display:flex;gap:0;padding:0 22px;background:var(--p);border-bottom:1px solid var(--ln)}
-#app-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--mu);padding:10px 15px;font:500 12px var(--ss);cursor:pointer}
-#app-tabs button[aria-pressed=true]{color:var(--tx);border-bottom-color:var(--ac)}
-#analysis-view{flex:1;min-height:0;overflow:auto;padding:18px 22px;background:var(--bg)}
-.analysis-tools{display:flex;gap:8px 12px;align-items:end;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:var(--p);border:1px solid var(--ln);border-radius:4px}
-.analysis-tools label{display:flex;flex-direction:column;gap:4px;color:var(--mu);font-size:11px}
-.analysis-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
-.metric{background:var(--p);border:1px solid var(--ln);border-radius:4px;padding:12px;min-width:0}
-.metric span{display:block;color:var(--mu);font-size:11px}.metric b{display:block;font:500 23px var(--sf);margin-top:5px;overflow-wrap:anywhere}
-.analysis-panel{background:var(--p);border:1px solid var(--ln);border-radius:4px;padding:14px;margin-bottom:12px}
-.analysis-chart{height:290px;position:relative;min-width:0}.analysis-chart svg{width:100%;height:100%}
-.analysis-chart svg text{fill:var(--mu);font:10px var(--ss)}
-.analysis-table{width:100%;border-collapse:collapse;font-size:12px}
-.analysis-table th,.analysis-table td{padding:8px;border-bottom:1px solid var(--ln);text-align:right}
-.analysis-table th:first-child,.analysis-table td:first-child{text-align:left}
-.analysis-table th{color:var(--mu);font-weight:500}
-.analysis-status{color:var(--mu);font-size:12px;min-height:18px}
-@media(max-width:760px){#analysis-view{padding:12px}.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-chart{height:230px}}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
-/* Unified dashboard + restrained PETRONAS-inspired teal */
-:root{--ac:#00a19a;--up:#4fc7a1}
-:root[data-theme=light]{--ac:#008b83;--up:#178b68}
-body{background:var(--bg)}
-header{border-top:3px solid var(--ac);padding-top:10px;background:var(--p)}
-.brand{display:flex;align-items:center;gap:9px;letter-spacing:.16em}
-.brand:before{content:"";display:inline-block;width:8px;height:19px;border-radius:2px;background:var(--ac);transform:skew(-12deg)}
-.tick b{font-size:25px}
-.strip{border-bottom:1px solid var(--ln);padding:9px 18px}
-.analytics-dashboard{display:contents}
-.analysis-tools{grid-column:1/-1;margin:0;display:flex;align-items:end;gap:10px 14px;padding:10px 14px;border-color:color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:7px}
-.analysis-tools select,.analysis-tools input{min-height:34px}
-.analysis-panel{grid-column:span 4;min-width:0;margin:0;padding:14px;border-radius:7px;box-shadow:0 5px 20px #00000012}
-.analysis-panel .hd{align-items:center}
-.analysis-panel h2{font-size:18px}
-.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.metric{padding:9px;border-radius:5px}
-.metric b{font-size:19px}
-.analysis-chart{height:180px}
-.analysis-table{font-size:11px}
-.analysis-table th,.analysis-table td{padding:6px 5px}
-#analysis-status{margin-left:auto}
-.seg button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--ac)}
-.btn{background:var(--ac);color:#071a18}
-.btn.ghost:hover{border-color:var(--ac);color:var(--ac)}
-@media(max-width:1100px){
-  .analysis-panel{grid-column:span 3}
-  .analysis-tools{grid-column:1/-1}
-}
-@media(max-width:760px){
-  .analysis-panel{grid-column:1/-1}
-  .analysis-tools{grid-column:1/-1;align-items:stretch}
-  .analysis-tools label{min-width:130px}
-  #analysis-status{margin-left:0;width:100%}
-  .analysis-chart{height:210px}
-  .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  header{padding-left:12px;padding-right:12px}
-  .strip{padding:8px 12px}
+html {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
-/* Compact single-screen terminal layout */
-:root{--ac:#00a19a;--up:#4fc7a1}
-:root[data-theme=light]{--ac:#008b83;--up:#178b68}
-header{flex:0 0 auto;padding:7px 16px 6px}
-.strip{flex:0 0 auto;padding:5px 12px;gap:6px 12px}
-.strip .analysis-tools{margin:0;padding:0;background:transparent;border:0;flex:1;justify-content:flex-end}
-.strip .analysis-tools label{flex-direction:row;align-items:center;gap:5px}
-.strip .analysis-tools select,.strip .analysis-tools input{padding:3px 6px;min-height:26px}
-main#monitor-view{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.04fr) minmax(0,.96fr);gap:7px;padding:7px 10px}
-.card{min-height:0;overflow:hidden;padding:9px 10px;gap:6px}
-.card[aria-label="Rules and alerts"],.card[aria-label="Price chart"],.card[aria-label="Live monitor"]{grid-column:span 4;grid-row:1}
-.card .box{min-height:0}.card .grow{min-height:0;overflow:hidden}
-#analysis-view{display:contents}
-.analysis-panel{grid-column:span 3;grid-row:2;min-height:0;min-width:0;overflow:hidden;margin:0;padding:8px;display:flex;flex-direction:column;gap:5px}
-.analysis-panel h2{font-size:15px}.analysis-panel .note{font-size:9px;line-height:1.2}
-.analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:2px 0}
-.metric{padding:4px 6px}.metric span{font-size:8px}.metric b{font-size:14px;margin-top:1px}
-.analysis-chart{height:82px;flex:0 0 82px}
-.analysis-table{font-size:8.5px}.analysis-table th,.analysis-table td{padding:2px 3px}
-#seasonality-table{display:none}
-.seasonality-heatmap{display:grid;grid-template-columns:25px repeat(12,minmax(0,1fr));gap:2px;min-height:0}
-.hm-head,.hm-year{font-size:8px;color:var(--mu);text-align:center;align-self:center}
-.hm-cell{height:12px;min-width:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--tx);overflow:hidden;background:var(--p2)}
-.hm-cell.na{opacity:.3}
-#mc-percentiles{min-height:0}#mc-percentiles table{width:100%;border-collapse:collapse;font-size:8px}
-#mc-percentiles td,#mc-percentiles th{padding:2px 3px;text-align:right;border-bottom:1px solid var(--ln)}
-#mc-percentiles th:first-child,#mc-percentiles td:first-child{text-align:left}
-#mc-chart{height:66px;flex:0 0 66px}
-#mc-chart .note{display:none}
-#momentum-table table{width:100%;border-collapse:collapse;font-size:9px}
-#momentum-table th,#momentum-table td{padding:3px;text-align:right;border-bottom:1px solid var(--ln)}
-#momentum-table th:first-child,#momentum-table td:first-child{text-align:left}
-#history-table .note{display:none}
-#analysis-status{margin-left:0}#mc-days{font-size:9px}
-@media(max-height:760px) and (min-width:761px){header{padding:3px 12px}.strip{padding:2px 8px}main#monitor-view{padding:4px;gap:4px}.card,.analysis-panel{padding:5px}.metric{padding:2px 4px}.analysis-chart{height:55px;flex-basis:55px}.hm-cell{height:9px}}
-@media(max-width:760px){body{height:auto;min-height:100dvh;overflow:auto}main#monitor-view{overflow:visible;display:grid;grid-template-columns:1fr;grid-template-rows:auto}.card[aria-label="Rules and alerts"],.card[aria-label="Price chart"],.card[aria-label="Live monitor"],.analysis-panel{grid-column:1/-1;grid-row:auto;min-height:unset;overflow:visible}.card{min-height:240px}.analysis-panel{min-height:210px}.strip{align-items:flex-start}.strip .analysis-tools{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap}.analysis-chart{height:120px;flex-basis:120px}}
-
-/* Two spacious workspaces: Monitor and Analysis */
-#app-tabs{display:flex;gap:4px;padding:0 22px;background:var(--p);border-bottom:1px solid var(--ln);flex:0 0 auto}
-#app-tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mu);padding:12px 18px 10px;font:600 12px var(--ss);letter-spacing:.04em;cursor:pointer}
-#app-tabs button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}
-#monitor-view{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:14px;padding:16px 18px 24px}
-#monitor-view .card{grid-column:span 4;min-height:440px;overflow:auto}
-#monitor-view .card[aria-label="Price chart"]{grid-column:span 4}
-#monitor-view .box{min-height:300px}
-#analysis-view{flex:1;min-height:0;overflow:auto;padding:18px 22px 28px;background:var(--bg);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start;gap:14px}
-#analysis-view[hidden],#monitor-view[hidden]{display:none!important}
-#analysis-view .analysis-tools{grid-column:1/-1;margin:0 0 2px;padding:14px 16px;gap:12px 16px}
-#analysis-view .analysis-panel{grid-column:span 6;min-width:0;margin:0;padding:16px;overflow:hidden}
-#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:span 6}
-#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 4}
-#analysis-view .analysis-chart{height:240px}
-#analysis-view #mc-chart{height:210px}
-#analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#analysis-view .metric{padding:10px}
-#analysis-view .metric span{font-size:11px}
-#analysis-view .metric b{font-size:20px}
-#analysis-view #seasonality-heatmap{overflow-x:auto}
-#analysis-view .seasonality-heatmap{display:grid;grid-template-columns:34px repeat(12,minmax(24px,1fr));gap:3px}
-#analysis-view .hm-cell{height:22px;font-size:9px}
-#analysis-view .hm-head,#analysis-view .hm-year{font-size:10px}
-#analysis-view #mc-percentiles{overflow-x:auto}
-#analysis-view #mc-percentiles table{min-width:660px;width:100%;font-size:10px;border-collapse:collapse}
-#analysis-view #mc-percentiles th,#analysis-view #mc-percentiles td{padding:6px 5px;text-align:right;border-bottom:1px solid var(--ln)}
-#analysis-view #mc-percentiles th:first-child,#analysis-view #mc-percentiles td:first-child{text-align:left}
-#analysis-view .analysis-table{font-size:11px}
-#analysis-view .analysis-table th,#analysis-view .analysis-table td{padding:7px}
-#analysis-view .note{line-height:1.45}
-:root{--ac:#00a19a;--up:#4fc7a1}
-:root[data-theme=light]{--ac:#008b83;--up:#178b68}
-@media(max-width:1050px){
- #monitor-view .card{grid-column:span 6;min-height:390px}
- #monitor-view .card[aria-label="Live monitor"]{grid-column:span 6}
- #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:span 6}
- #analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 6}
-}
-@media(max-width:700px){
- body{height:auto;min-height:100dvh;overflow:auto}
- #app-tabs{position:sticky;top:0;z-index:5;padding:0 10px}
- #monitor-view{overflow:visible;grid-template-columns:1fr;padding:10px}
- #monitor-view .card,#monitor-view .card[aria-label="Price chart"],#monitor-view .card[aria-label="Live monitor"]{grid-column:1/-1;min-height:unset}
- #monitor-view .box{min-height:260px}
- #analysis-view{overflow:visible;grid-template-columns:1fr;padding:12px;gap:10px}
- #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:1/-1;padding:12px}
- #analysis-view .analysis-chart{height:220px}
- #analysis-view .analysis-tools{align-items:flex-start}
- #analysis-view .analysis-tools label{min-width:125px}
- header{padding-left:12px;padding-right:12px}
- .strip{padding:8px 12px}
+body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--bg);
+  background-image: radial-gradient(950px 360px at 14% 0%, var(--bg-rad), transparent 65%);
+  color: var(--tx);
+  font: 13px/1.48 var(--ss);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Responsive workspace refinement */
-:root{--ac:#00a19a;--up:#4fc7a1}
-:root[data-theme=light]{--ac:#008b83;--up:#178b68}
-body{height:100dvh;min-height:0;overflow:hidden}
-header{padding:14px clamp(14px,2.4vw,34px) 12px;flex-wrap:nowrap}
-.head-l{min-width:0}
-.brand{font-size:21px}
-.strip{padding:10px clamp(14px,2.4vw,34px);gap:10px 22px}
-#app-tabs{padding:0 clamp(14px,2.4vw,34px);gap:8px}
-#app-tabs button{padding:13px 20px 11px;font-size:13px}
-#app-tabs button[aria-selected=true]{color:var(--ac)}
-#monitor-view{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(12px,1.4vw,20px);padding:clamp(14px,2vw,28px) clamp(14px,2.4vw,34px) 34px}
-.monitor-intro{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 2px 8px}
-.monitor-intro h1{font:400 clamp(26px,3vw,38px)/1.1 var(--sf);letter-spacing:-.025em;margin:7px 0 5px}
-.monitor-intro p{margin:0;color:var(--mu);font-size:13px}
-.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--ac);font-weight:600}
-.intro-status{display:grid;grid-template-columns:9px auto;gap:2px 9px;align-items:center;padding:11px 14px;border:1px solid var(--ln);border-radius:6px;background:var(--p);font-size:10px;letter-spacing:.1em;color:var(--tx)}
-.intro-status small{grid-column:2;color:var(--mu);font-size:10px;letter-spacing:0}
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 14%,transparent)}
-#monitor-view .card{grid-column:span 4;min-width:0;min-height:320px;padding:clamp(14px,1.5vw,20px);gap:14px;overflow:visible;border-radius:8px}
-#monitor-view .card[aria-label="Price chart"]{grid-column:span 8;grid-row:2;min-height:470px}
-#monitor-view .card[aria-label="Live monitor"]{grid-column:span 4;grid-row:2;min-height:470px}
-#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:3;min-height:300px}
-#monitor-view .card h2{font-size:21px}
-#monitor-view .box{flex:1;min-height:310px}
-#monitor-view .card[aria-label="Rules and alerts"] .bld{display:grid;grid-template-columns:minmax(180px,1fr) minmax(240px,1.2fr);align-items:start;gap:12px}
-#monitor-view #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-#monitor-view #evl{max-height:240px}
-#monitor-view .big{font-size:clamp(34px,3vw,48px)}
-#analysis-view{flex:1;min-height:0;overflow:auto;padding:clamp(14px,2vw,28px) clamp(14px,2.4vw,34px) 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(14px,1.5vw,22px)}
-#analysis-view[hidden],#monitor-view[hidden]{display:none!important}
-#analysis-view .analysis-tools{grid-column:1/-1;margin:0;padding:15px 18px;gap:12px 18px;border-radius:8px}
-#analysis-view .analysis-tools label{font-size:12px}
-#analysis-view .analysis-tools select,#analysis-view .analysis-tools input{min-height:38px}
-#analysis-view .analysis-panel{grid-column:span 6;min-width:0;margin:0;padding:clamp(15px,1.7vw,24px);overflow:visible;border-radius:8px}
-#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:1/-1}
-#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 4}
-#analysis-view .analysis-panel h2{font-size:22px}
-#analysis-view .analysis-chart{height:clamp(220px,27vw,340px);min-width:0}
-#analysis-view #mc-chart{height:clamp(200px,24vw,300px)}
-#analysis-view .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-#analysis-view .metric{padding:13px;min-height:76px}
-#analysis-view .metric span{font-size:11px}
-#analysis-view .metric b{font-size:clamp(18px,1.7vw,24px)}
-#analysis-view .seasonality-heatmap{grid-template-columns:42px repeat(12,minmax(28px,1fr));gap:4px;overflow-x:auto;padding:4px 0}
-#analysis-view .hm-cell{height:28px;font-size:10px}
-#analysis-view .hm-head,#analysis-view .hm-year{font-size:11px}
-#analysis-view #mc-percentiles{overflow-x:auto}
-#analysis-view #mc-percentiles table{min-width:720px;font-size:11px}
-#analysis-view #mc-percentiles th,#analysis-view #mc-percentiles td{padding:9px 7px}
-#analysis-view .analysis-table{font-size:12px}
-#analysis-view .analysis-table th,#analysis-view .analysis-table td{padding:9px 8px}
-#analysis-view .note{line-height:1.5}
-@media(min-width:1500px){
- #monitor-view{grid-template-columns:repeat(12,minmax(0,1fr))}
- #monitor-view .card[aria-label="Price chart"]{min-height:540px}
- #monitor-view .card[aria-label="Live monitor"]{min-height:540px}
- #monitor-view .box{min-height:380px}
- #analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 4}
-}
-@media(max-width:1050px){
- #monitor-view .card[aria-label="Price chart"]{grid-column:span 8}
- #monitor-view .card[aria-label="Live monitor"]{grid-column:span 4}
- #monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1}
- #analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:span 6}
-}
-@media(max-width:700px){
- body{height:auto;min-height:100dvh;overflow:auto}
- header{flex-wrap:wrap;gap:8px;padding:12px}
- .head-l{gap:10px}
- .tick b{font-size:20px}
- .strip{padding:8px 12px}
- #app-tabs{position:sticky;top:0;z-index:10;padding:0 10px}
- #app-tabs button{flex:1;padding:12px 8px}
- #monitor-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 26px;gap:12px}
- .monitor-intro{align-items:flex-start}
- .monitor-intro h1{font-size:27px}
- .intro-status{display:none}
- #monitor-view .card[aria-label="Price chart"],#monitor-view .card[aria-label="Live monitor"],#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:auto;min-height:unset;padding:14px}
- #monitor-view .card[aria-label="Price chart"]{min-height:390px}
- #monitor-view .box{min-height:280px}
- #monitor-view .card[aria-label="Rules and alerts"] .bld{display:flex}
- #monitor-view #list{grid-template-columns:1fr}
- #analysis-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 30px;gap:12px}
- #analysis-view .analysis-tools,#analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:1/-1;padding:14px}
- #analysis-view .analysis-tools{align-items:flex-start}
- #analysis-view .analysis-tools label{min-width:min(100%,140px)}
- #analysis-view .analysis-chart,#analysis-view #mc-chart{height:230px}
- #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #analysis-view .seasonality-heatmap{grid-template-columns:34px repeat(12,minmax(28px,1fr))}
- #analysis-view .hm-cell{height:22px}
- #analysis-view #mc-percentiles{max-width:100%}
-}
-@media(max-width:380px){
- #analysis-view .analysis-grid{grid-template-columns:1fr 1fr}
- #analysis-view .metric{padding:9px}
- #analysis-view .metric b{font-size:16px}
- .monitor-intro h1{font-size:24px}
+/* Custom slim scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ln-hi); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ac); }
+
+/* Focus rings */
+button:focus-visible, input:focus-visible, select:focus-visible, td:focus-visible {
+  outline: 2px solid var(--ac-hi);
+  outline-offset: 2px;
 }
 
-/* ================= USER-CENTRED PANEL SYSTEM ================= */
-:root{--ac:#00a19a;--up:#4fc7a1}
-:root[data-theme=light]{--ac:#008b83;--up:#178b68}
-body{height:100dvh;min-height:0;overflow:hidden}
-header{padding:12px clamp(14px,2.2vw,32px) 10px;flex:0 0 auto}
-.strip{padding:9px clamp(14px,2.2vw,32px);gap:10px 20px;flex:0 0 auto}
-#app-tabs{padding:0 clamp(14px,2.2vw,32px);flex:0 0 auto;gap:8px}
-#app-tabs button{padding:13px 20px 11px;font-size:12px;letter-spacing:.05em}
-#app-tabs button[aria-selected=true]{color:var(--ac)}
-#monitor-view,#analysis-view{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable}
-#monitor-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(12px,1.25vw,18px);padding:clamp(14px,2vw,28px) clamp(14px,2.2vw,32px) 36px}
-#monitor-view[hidden],#analysis-view[hidden]{display:none!important}
-.monitor-intro{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:4px 2px 7px}
-.monitor-hero-main h1,.analysis-intro h1{font:400 clamp(28px,3vw,40px)/1.08 var(--sf);letter-spacing:-.03em;margin:7px 0 6px}
-.monitor-hero-main p,.analysis-intro p{font-size:13px;color:var(--mu);margin:0;max-width:700px}
-.eyebrow{display:block;color:var(--ac);font:600 10px var(--ss);letter-spacing:.17em}
-.intro-status{min-width:170px;grid-template-columns:10px auto;gap:3px 10px;padding:13px 15px;border:1px solid var(--ln);border-radius:8px;background:var(--p);box-shadow:0 8px 24px #00000012}
-.intro-status>span:nth-child(2){font-size:10px;font-weight:600;letter-spacing:.12em}
-.status-dot{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 16%,transparent)}
-#monitor-view .card{grid-column:span 4;min-width:0;min-height:360px;padding:clamp(14px,1.5vw,22px);gap:14px;overflow:visible;border:1px solid var(--ln);border-radius:10px;background:var(--p);box-shadow:0 8px 26px #00000013}
-#monitor-view .card[aria-label="Price chart"]{grid-column:1/span 8;grid-row:2;min-height:510px;background:var(--p)}
-#monitor-view .card[aria-label="Live monitor"]{grid-column:9/span 4;grid-row:2;min-height:510px}
-#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:3;min-height:330px;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;align-items:start}
-#monitor-view .card[aria-label="Rules and alerts"]>.panel-heading{grid-column:1/-1}
-#monitor-view .card[aria-label="Rules and alerts"]>.bld{grid-column:1;grid-row:2;margin:0;min-width:0;padding:14px;border-radius:8px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#monitor-view .card[aria-label="Rules and alerts"]>.bld>#k,
-#monitor-view .card[aria-label="Rules and alerts"]>.bld>#ff,
-#monitor-view .card[aria-label="Rules and alerts"]>.bld>#dr,
-#monitor-view .card[aria-label="Rules and alerts"]>.bld>.row,
-#monitor-view .card[aria-label="Rules and alerts"]>.bld>#msg{grid-column:1/-1}
-#monitor-view .card[aria-label="Rules and alerts"]>.grow{grid-column:2;grid-row:2;min-width:0;max-height:none;overflow:visible;padding-left:18px;border-left:1px solid var(--ln)}
-#monitor-view #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
-#monitor-view .ri{padding:13px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
-#monitor-view .ri:first-child{border-top:1px solid var(--ln);padding-top:13px}
-#monitor-view .card h2{font-size:22px}
-.panel-heading,.panel-heading>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.panel-heading>div{display:block}
-.panel-kicker,.visual-label{font:600 9px var(--ss);letter-spacing:.15em;color:var(--ac)}
-.panel-subtitle{font-size:11px;color:var(--mu);margin:5px 0 0}
-.panel-index{font:400 28px var(--sf);color:color-mix(in srgb,var(--ac) 50%,var(--mu))}
-.live-indicator{display:inline-flex;align-items:center;gap:7px;color:var(--up);font-size:10px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--up) 35%,var(--ln));border-radius:20px;white-space:nowrap}
-.live-indicator i{width:6px;height:6px;border-radius:50%;background:var(--up)}
-#monitor-view .card[aria-label="Price chart"] .hd{align-items:center}
-#monitor-view .card[aria-label="Price chart"] .box{flex:1;min-height:340px;border-radius:8px;background:var(--bg)}
-#monitor-view .card[aria-label="Live monitor"] .big{font-size:clamp(38px,3.3vw,52px)}
-#monitor-view .card[aria-label="Live monitor"] #evl{max-height:170px;overflow:auto;padding-right:4px}
-#monitor-view .card[aria-label="Live monitor"] .bar{height:3px;border-radius:4px}
-#monitor-view .card[aria-label="Live monitor"] .row{gap:8px}
-#monitor-view .card[aria-label="Live monitor"] .btn.ghost{min-height:34px}
-#perf{display:flex;gap:7px;flex-wrap:wrap}
-#perf .pill{background:var(--bg);border-radius:5px;padding:5px 9px;font-size:10px}
-#perf .pill b{margin-left:4px}
-#analysis-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:clamp(14px,1.4vw,20px);padding:clamp(14px,2vw,28px) clamp(14px,2.2vw,32px) 42px;background:var(--bg)}
-.analysis-intro{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:2px 2px 4px}
-.analysis-period-note{font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:10px 12px;background:var(--p)}
-#analysis-view .analysis-tools{grid-column:1/-1;display:flex;align-items:flex-end;gap:12px 18px;flex-wrap:wrap;margin:0;padding:15px 17px;border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:8px;background:var(--p)}
-#analysis-view .analysis-tools label{font-size:11px;gap:5px}
-#analysis-view .analysis-tools select,#analysis-view .analysis-tools input{min-height:36px;padding:7px 9px}
-#analysis-view .analysis-tools #analysis-status{margin-left:auto;align-self:center}
-#analysis-view .analysis-panel{grid-column:span 6;min-width:0;min-height:300px;margin:0;padding:clamp(15px,1.6vw,23px);display:flex;flex-direction:column;gap:13px;overflow:visible;border:1px solid var(--ln);border-radius:10px;background:var(--p);box-shadow:0 8px 26px #00000012}
-#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel{grid-column:1/-1}
-#analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
-#analysis-view #history-panel{grid-column:1/-1}
-#analysis-view .analysis-panel h2{font:400 23px var(--sf);letter-spacing:-.02em}
-#analysis-view .analysis-panel .hd{align-items:flex-start}
-#analysis-view .analysis-panel .hd>div{display:block}
-#analysis-view .analysis-panel .analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:3px 0}
-#analysis-view .metric{min-height:74px;padding:11px 13px;border-radius:7px;background:var(--bg)}
-#analysis-view .metric span{font-size:10px;letter-spacing:.02em}
-#analysis-view .metric b{font-size:clamp(18px,1.7vw,24px);margin-top:4px}
-#analysis-view .seasonality-visuals{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
-#analysis-view .seasonality-chart-wrap,#analysis-view .seasonality-heatmap-wrap,#analysis-view .mc-chart-wrap,#analysis-view .mc-percentile-wrap{min-width:0;padding:13px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
-#analysis-view .visual-label{margin-bottom:9px}
-#analysis-view .analysis-chart{height:250px;min-width:0}
-#analysis-view #seasonality-heatmap{display:grid;grid-template-columns:40px repeat(12,minmax(24px,1fr));gap:4px;align-content:start;overflow-x:auto;padding:7px 0}
-#analysis-view .hm-head,#analysis-view .hm-year{font-size:10px;color:var(--mu);text-align:center;align-self:center}
-#analysis-view .hm-cell{height:27px;border-radius:4px;font-size:9px;min-width:0}
-#analysis-view .seasonality-heatmap-wrap{display:flex;flex-direction:column}
-#analysis-view .seasonality-heatmap{flex:1}
-#analysis-view #seasonality-table{overflow-x:auto}
-#analysis-view #seasonality-table table{width:100%}
-#analysis-view .mc-results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
-#analysis-view .mc-chart-wrap .analysis-chart{height:260px}
-#analysis-view .mc-percentile-wrap{min-width:0;overflow:hidden}
-#analysis-view #mc-percentiles{overflow-x:auto}
-#analysis-view #mc-percentiles table{width:100%;min-width:680px;border-collapse:collapse;font-size:11px}
-#analysis-view #mc-percentiles th,#analysis-view #mc-percentiles td{padding:10px 7px;text-align:right;border-bottom:1px solid var(--ln)}
-#analysis-view #mc-percentiles th:first-child,#analysis-view #mc-percentiles td:first-child{text-align:left}
-#analysis-view #mc-percentiles tr:first-child th{color:var(--mu);font-weight:600}
-#analysis-view .analysis-table{width:100%;border-collapse:collapse;font-size:11px}
-#analysis-view .analysis-table th,#analysis-view .analysis-table td{padding:9px 8px;border-bottom:1px solid var(--ln)}
-#analysis-view .analysis-table th{color:var(--mu);font-weight:600}
-#analysis-view #history-panel .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-#analysis-view #history-table{overflow-x:auto}
-#analysis-view .note{line-height:1.5}
-@media(min-width:1500px){
- #monitor-view .card[aria-label="Price chart"]{min-height:560px}
- #monitor-view .card[aria-label="Live monitor"]{min-height:560px}
- #monitor-view .card[aria-label="Price chart"] .box{min-height:390px}
- #analysis-view .analysis-chart{height:285px}
- #analysis-view .mc-chart-wrap .analysis-chart{height:300px}
+button, input, select { font: inherit; }
+
+/* ==========================================================================
+   HEADER & BRANDING
+   ========================================================================== */
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 12px clamp(16px, 2.4vw, 30px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 6%, var(--p)) 0%, var(--p) 100%);
+  border-bottom: 1px solid var(--ln);
+  flex-wrap: wrap;
 }
-@media(max-width:1100px){
- #monitor-view .card[aria-label="Price chart"]{grid-column:1/-1;grid-row:2;min-height:460px}
- #monitor-view .card[aria-label="Live monitor"]{grid-column:1/-1;grid-row:3;min-height:330px}
- #monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:4}
- #analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
- #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:1fr}
- #analysis-view .seasonality-chart-wrap .analysis-chart,#analysis-view .mc-chart-wrap .analysis-chart{height:240px}
-}
-@media(max-width:700px){
- body{height:auto;min-height:100dvh;overflow:auto}
- header{flex-wrap:wrap;gap:8px;padding:12px}
- .head-l{gap:10px}
- .tick b{font-size:20px}
- .strip{padding:8px 12px}
- #app-tabs{position:sticky;top:0;z-index:10;padding:0 10px}
- #app-tabs button{flex:1;padding:12px 8px}
- #monitor-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 30px;gap:12px}
- .monitor-intro{align-items:flex-start}
- .monitor-hero-main h1{font-size:27px}
- .intro-status{display:none}
- #monitor-view .card[aria-label="Price chart"],#monitor-view .card[aria-label="Live monitor"],#monitor-view .card[aria-label="Rules and alerts"]{grid-column:1/-1;grid-row:auto;min-height:unset;padding:14px}
- #monitor-view .card[aria-label="Price chart"]{min-height:390px}
- #monitor-view .card[aria-label="Price chart"] .box{min-height:280px}
- #monitor-view .card[aria-label="Live monitor"]{min-height:300px}
- #monitor-view .card[aria-label="Rules and alerts"]{display:flex;min-height:unset}
- #monitor-view .card[aria-label="Rules and alerts"]>.bld{display:grid;grid-template-columns:1fr 1fr}
- #monitor-view .card[aria-label="Rules and alerts"]>.grow{padding:0;border:0}
- #monitor-view #list{grid-template-columns:1fr}
- #analysis-view{overflow:visible;grid-template-columns:minmax(0,1fr);padding:14px 12px 32px;gap:12px}
- .analysis-intro{display:block}
- .analysis-intro h1{font-size:27px}
- .analysis-period-note{display:inline-block;margin-top:10px}
- #analysis-view .analysis-tools{align-items:flex-start;padding:12px}
- #analysis-view .analysis-tools label{min-width:min(100%,140px)}
- #analysis-view .analysis-tools #analysis-status{width:100%;margin:0}
- #analysis-view .analysis-panel,#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,#analysis-view #momentum-panel,#analysis-view #volatility-panel,#analysis-view #history-panel{grid-column:1/-1;padding:14px;min-height:unset}
- #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:minmax(0,1fr)}
- #analysis-view .analysis-chart,#analysis-view .mc-chart-wrap .analysis-chart{height:220px}
- #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #analysis-view .seasonality-heatmap{grid-template-columns:34px repeat(12,minmax(25px,1fr))}
- #analysis-view .hm-cell{height:23px}
- #analysis-view #mc-percentiles table{min-width:700px}
-}
-@media(max-width:380px){
- #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #analysis-view .metric{padding:8px}
- #analysis-view .metric b{font-size:16px}
- .monitor-hero-main h1,.analysis-intro h1{font-size:24px}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ac) 0%, var(--up) 45%, color-mix(in srgb, var(--ac) 25%, transparent) 100%);
 }
 
-/* Alert builder visibility and monitor hierarchy fix */
-@media(min-width:701px){
-  #monitor-view{grid-template-rows:auto minmax(430px,1fr);align-content:stretch}
-  #monitor-view .card[aria-label="Rules and alerts"]{
-    grid-column:1/-1;grid-row:1;min-height:300px;overflow:visible;
-    display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.5fr);
-    grid-template-rows:auto minmax(0,1fr);gap:14px
+.head-l {
+  display: flex;
+  align-items: center;
+  gap: 18px 24px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 17px var(--sf);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tx);
+  flex: 0 0 auto;
+}
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 8px var(--ac-glow));
+}
+
+.tick {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--mu);
+  font-size: 12px;
+}
+.tick #inst {
+  order: -1;
+  font: 600 11px var(--sf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ac-hi);
+  background: var(--ac-soft);
+  border: 1px solid color-mix(in srgb, var(--ac) 35%, var(--ln));
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.tick b {
+  font: 600 26px var(--sf);
+  color: var(--tx);
+  letter-spacing: -0.02em;
+}
+.tick #chg {
+  font: 600 13px var(--sf);
+}
+
+.head-r {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.src-note {
+  color: var(--mu);
+  font-size: 11.5px;
+  margin-left: 0;
+}
+#clk {
+  font-family: var(--sf);
+  font-size: 11px;
+  color: var(--tx-soft);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  color: var(--tx-soft);
+  border: 1px solid var(--ln);
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease, background .16s ease;
+}
+.theme-btn:hover {
+  border-color: var(--ac);
+  color: var(--ac-hi);
+  background: var(--ac-soft);
+}
+
+/* ==========================================================================
+   INSTRUMENT & PERFORMANCE STRIP
+   ========================================================================== */
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 8px clamp(16px, 2.4vw, 30px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--ln);
+  flex-wrap: wrap;
+}
+.strip > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.strip .sel2 {
+  order: -1;
+}
+.strip label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mu);
+}
+.strip #perf {
+  margin-left: auto;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  padding: 4px 10px;
+  background: var(--p);
+  color: var(--mu);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pill b {
+  color: var(--tx);
+  font-family: var(--sf);
+  font-weight: 600;
+}
+.pill small { font-size: 10.5px; font-family: var(--sf); }
+.up, .pill b.up { color: var(--up); }
+.dn, .pill b.dn { color: var(--dn); }
+.mu { color: var(--mu); }
+
+/* ==========================================================================
+   ENERGY COMPLEX WATCHLIST BAR
+   ========================================================================== */
+.wlbar {
+  display: flex;
+  gap: 1px;
+  background: var(--ln);
+  border-bottom: 1px solid var(--ln);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.wl {
+  position: relative;
+  flex: 1 0 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 14px;
+  background: var(--p);
+  border: 0;
+  color: var(--tx);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease;
+}
+.wl:not(.sp):hover {
+  background: var(--p2);
+}
+.wl span {
+  color: var(--mu);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.wl b {
+  font: 600 15.5px var(--sf);
+  letter-spacing: -0.01em;
+}
+.wl em {
+  font-style: normal;
+  font-family: var(--sf);
+  font-size: 11px;
+  font-weight: 500;
+}
+.wl.on {
+  background: linear-gradient(180deg, var(--p2) 0%, color-mix(in srgb, var(--ac) 11%, var(--p)) 100%);
+  box-shadow: inset 0 -2px 0 var(--ac-hi);
+}
+.wl.on span { color: var(--ac-hi); }
+.wl.sp {
+  cursor: default;
+  flex-basis: 136px;
+  background: color-mix(in srgb, var(--p) 88%, var(--bg));
+}
+
+/* ==========================================================================
+   WORKSPACE TABS
+   ========================================================================== */
+#app-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 clamp(16px, 2.4vw, 30px);
+  background: var(--p);
+  border-bottom: 1px solid var(--ln);
+  flex-wrap: wrap;
+}
+#app-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--mu);
+  font: 600 12.5px var(--ss);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+#app-tabs button:hover {
+  color: var(--tx);
+  background: var(--ac-soft);
+}
+#app-tabs button[aria-selected=true] {
+  color: var(--ac-hi);
+  border-bottom-color: var(--ac-hi);
+  background: linear-gradient(180deg, transparent 0%, var(--ac-soft) 100%);
+}
+
+/* ==========================================================================
+   SHARED CONTROLS, BUTTONS & INPUTS
+   ========================================================================== */
+select, .f, input[type="date"] {
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  color: var(--tx);
+  padding: 7px 10px;
+  min-height: 36px;
+  font: 13px var(--ss);
+  max-width: 100%;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+select:hover, .f:hover, input[type="date"]:hover {
+  border-color: var(--ln-hi);
+}
+select:focus, .f:focus, input[type="date"]:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px var(--ac-soft);
+  outline: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--ac) 0%, var(--ac-hi) 100%);
+  color: var(--btn-tx);
+  border: 0;
+  border-radius: 6px;
+  font: 600 12.5px var(--ss);
+  min-height: 36px;
+  padding: 7px 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px var(--ac-soft);
+  transition: filter .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 16px var(--ac-glow);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn.ghost {
+  background: var(--bg);
+  color: var(--tx-soft);
+  border: 1px solid var(--ln);
+  box-shadow: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.btn.ghost:hover {
+  border-color: var(--ac);
+  color: var(--ac-hi);
+  background: var(--ac-soft);
+}
+
+.x {
+  background: none;
+  border: 0;
+  color: var(--dn);
+  cursor: pointer;
+  font: 500 11.5px var(--ss);
+  padding: 3px 8px;
+  border-radius: 5px;
+  transition: background .15s ease;
+}
+.x:hover {
+  background: color-mix(in srgb, var(--dn) 14%, transparent);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ln);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.seg button {
+  flex: 1;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--ln);
+  color: var(--mu);
+  min-height: 33px;
+  padding: 5px 11px;
+  cursor: pointer;
+  font: 600 12px var(--sf);
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.seg button:last-child { border-right: 0; }
+.seg.sm button { flex: none; padding: 4px 10px; font-size: 11.5px; }
+.seg button:hover { color: var(--tx); background: var(--p2); }
+.seg button[aria-pressed=true] {
+  background: var(--ac-soft);
+  color: var(--ac-hi);
+  box-shadow: inset 0 -2px 0 var(--ac-hi);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--ac);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   MONITOR WORKSPACE
+   ========================================================================== */
+main#monitor-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  align-items: stretch;
+  gap: 16px;
+  padding: 18px clamp(16px, 2.4vw, 30px) 32px;
+  width: 100%;
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 20px;
+  background: var(--p);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: border-color .2s ease;
+}
+.card:hover {
+  border-color: var(--ln-hi);
+}
+
+#monitor-view #chart-card {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 490px;
+  border-top: 2px solid var(--ac);
+}
+#monitor-view #snap {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 490px;
+  border-top: 2px solid color-mix(in srgb, var(--ac) 55%, var(--ln));
+}
+#monitor-view #rules {
+  grid-column: 1;
+  grid-row: 2;
+}
+#monitor-view #alerts {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.panel-kicker, .visual-label {
+  display: block;
+  font: 700 9.5px var(--sf);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ac-hi);
+  margin-bottom: 3px;
+}
+.panel-subtitle, .panel-index { display: none; }
+
+h2 {
+  font: 600 18px var(--ss);
+  margin: 0;
+  letter-spacing: -0.015em;
+  color: var(--tx);
+}
+
+h3 {
+  font: 600 11px var(--ss);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mu);
+  margin: 4px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.sel2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lg {
+  display: inline-flex;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--mu);
+  flex-wrap: wrap;
+  align-items: center;
+}
+#rd {
+  font-family: var(--sf);
+  font-size: 11.5px;
+  color: var(--tx-soft);
+}
+.note {
+  color: var(--mu);
+  font-size: 11.5px;
+  margin: 0;
+  line-height: 1.45;
+}
+.warn {
+  color: var(--dn);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Chart Container */
+.box {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 37vw, 460px);
+  min-height: 310px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 3%, var(--bg)) 0%, var(--bg) 100%);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+}
+.box svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+svg text {
+  fill: var(--mu);
+  font: 10px var(--sf);
+}
+
+/* Live Snapshot Card */
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--up);
+  font: 600 10.5px var(--sf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--up) 10%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--up) 35%, var(--ln));
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.live-indicator i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 0 rgba(0, 210, 160, 0.7);
+  animation: pulseDot 2.2s infinite;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(0, 210, 160, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(0, 210, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 210, 160, 0); }
+}
+
+.big {
+  font: 600 clamp(34px, 3.1vw, 46px) var(--sf);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+}
+
+.lvt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.lvt td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--ln);
+}
+.lvt tr:last-child td { border-bottom: 0; }
+.lvt tr:hover td { background: var(--ac-soft); }
+.lvt td:first-child { color: var(--tx-soft); }
+.lvt td:nth-child(2) {
+  text-align: right;
+  font-family: var(--sf);
+  font-weight: 600;
+  color: var(--tx);
+}
+.lvt td:nth-child(3) {
+  text-align: right;
+  padding-left: 10px;
+  font-size: 11px;
+  font-family: var(--sf);
+}
+
+/* Rules Builder & List */
+.rules-split {
+  display: grid;
+  grid-template-columns: minmax(275px, 0.95fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+.bld {
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.rules-list {
+  border-left: 1px solid var(--ln);
+  padding-left: 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+ol { list-style: none; margin: 0; padding: 0; }
+ol li {
+  background: var(--p);
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.op {
+  color: var(--ac-hi);
+  font: 700 10.5px var(--sf);
+  margin-right: 8px;
+  letter-spacing: 0.06em;
+  background: var(--ac-soft);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+#msg { min-height: 17px; margin: 0; color: var(--ac-hi); font-size: 12px; }
+
+.grow {
+  flex: 1;
+  min-height: 90px;
+  max-height: 340px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 10px;
+}
+.ri {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+  transition: border-color .16s ease;
+}
+.ri:hover { border-color: var(--ln-hi); }
+.ri b {
+  font: 600 14px var(--ss);
+  color: var(--tx);
+}
+.tag {
+  display: inline-block;
+  font: 600 10.5px var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  color: var(--mu);
+  background: var(--p);
+}
+.tag.on {
+  color: var(--up);
+  background: color-mix(in srgb, var(--up) 10%, var(--p));
+  border-color: color-mix(in srgb, var(--up) 45%, var(--ln));
+}
+.acts {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Alert Center & Countdown Bar */
+.bar {
+  height: 4px;
+  background: var(--ln);
+  border-radius: 99px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--ac) 0%, var(--up) 100%);
+  border-radius: 99px;
+  transition: width 1s linear;
+}
+#evl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   ANALYSIS WORKSPACE
+   ========================================================================== */
+#analysis-view {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px clamp(16px, 2.4vw, 30px) 40px;
+  background: transparent;
+}
+
+.analysis-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 4px 2px;
+}
+.eyebrow {
+  display: block;
+  color: var(--ac-hi);
+  font: 700 10.5px var(--sf);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.analysis-intro h1 {
+  font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--ss);
+  letter-spacing: -0.025em;
+  margin: 6px 0 4px;
+}
+.analysis-intro p {
+  font-size: 13px;
+  color: var(--mu);
+  margin: 0;
+  max-width: 680px;
+}
+.analysis-period-note {
+  font-size: 11.5px;
+  color: var(--tx-soft);
+  border: 1px solid var(--ln);
+  border-radius: 99px;
+  padding: 6px 13px;
+  background: var(--p);
+  white-space: nowrap;
+}
+
+.analysis-tools {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--p);
+  border: 1px solid var(--ln);
+  border-left: 3px solid var(--ac-hi);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.analysis-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--mu);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#analysis-status {
+  margin-left: auto;
+  align-self: center;
+  font-family: var(--sf);
+  font-size: 11.5px;
+  color: var(--ac-hi);
+}
+
+.analysis-panel {
+  grid-column: span 6;
+  min-width: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--p);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+#seasonality-panel, #montecarlo-panel, #history-panel {
+  grid-column: 1 / -1;
+}
+#momentum-panel, #volatility-panel {
+  grid-column: span 6;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.metric {
+  min-width: 0;
+  padding: 12px 13px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  transition: border-color .16s ease;
+}
+.metric:hover { border-color: var(--ac); }
+.metric span {
+  display: block;
+  color: var(--mu);
+  font-size: 11px;
+  font-weight: 500;
+}
+.metric b {
+  display: block;
+  font: 600 clamp(17px, 1.5vw, 21px) var(--sf);
+  margin-top: 5px;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+
+.seasonality-visuals, .mc-results {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.seasonality-chart-wrap, .seasonality-heatmap-wrap, .mc-chart-wrap, .mc-percentile-wrap {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.visual-label { margin-bottom: 10px; }
+
+.analysis-chart {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 23vw, 280px);
+  min-width: 0;
+}
+.analysis-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.seasonality-heatmap {
+  display: grid;
+  grid-template-columns: 42px repeat(12, minmax(24px, 1fr));
+  gap: 4px;
+  align-content: start;
+  overflow-x: auto;
+  padding: 4px 0;
+  flex: 1;
+}
+.hm-head, .hm-year {
+  font: 600 10px var(--sf);
+  color: var(--mu);
+  text-align: center;
+  align-self: center;
+}
+.hm-cell {
+  height: 28px;
+  min-width: 0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 9.5px var(--sf);
+  color: var(--tx);
+  background: var(--p2);
+  overflow: hidden;
+}
+.hm-cell.na { opacity: 0.3; }
+
+#mc-percentiles, #seasonality-table, #history-table, #momentum-table, #volatility-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.analysis-table, #mc-percentiles table, #momentum-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#mc-percentiles table { min-width: 640px; font-size: 11.5px; }
+.analysis-table th, .analysis-table td,
+#mc-percentiles th, #mc-percentiles td,
+#momentum-table th, #momentum-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid var(--ln);
+  text-align: right;
+}
+.analysis-table th:first-child, .analysis-table td:first-child,
+#mc-percentiles th:first-child, #mc-percentiles td:first-child,
+#momentum-table th:first-child, #momentum-table td:first-child {
+  text-align: left;
+}
+.analysis-table th, #mc-percentiles th, #momentum-table th {
+  color: var(--mu);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.analysis-table tbody tr:hover, #mc-percentiles tbody tr:hover, #momentum-table tbody tr:hover {
+  background: var(--ac-soft);
+}
+#mc-percentiles td, .analysis-table td:not(:first-child), #momentum-table td:not(:first-child) {
+  font-family: var(--sf);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--p2);
+  color: var(--tx);
+  border: 1px solid var(--ac-hi);
+  border-left: 4px solid var(--ac-hi);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-weight: 500;
+  padding: 11px 16px;
+  border-radius: 8px;
+  max-width: 370px;
+  z-index: 50;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1100px) {
+  main#monitor-view { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #monitor-view #chart-card { grid-column: 1 / -1; grid-row: 1; }
+  #monitor-view #snap { grid-column: 1 / span 6; grid-row: 2; min-height: auto; }
+  #monitor-view #alerts { grid-column: 7 / span 6; grid-row: 2; }
+  #monitor-view #rules { grid-column: 1 / -1; grid-row: 3; }
+  .seasonality-visuals, .mc-results { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  header { padding: 12px 14px; }
+  .head-r { width: 100%; justify-content: space-between; margin-left: 0; }
+  .strip { padding: 8px 14px; }
+  .strip #perf { margin-left: 0; }
+  #app-tabs { padding: 0 12px; }
+  #app-tabs button { flex: 1; padding: 10px 8px; }
+  main#monitor-view {
+    grid-template-columns: 1fr;
+    padding: 12px 12px 24px;
+    gap: 12px;
   }
-  #monitor-view .card[aria-label="Rules and alerts"]>.panel-heading{grid-column:1/-1}
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld{
-    grid-column:1;grid-row:2;display:flex;min-width:0;overflow:visible
+  #monitor-view #chart-card,
+  #monitor-view #snap,
+  #monitor-view #alerts,
+  #monitor-view #rules {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: auto;
   }
-  #monitor-view .card[aria-label="Rules and alerts"]>.grow{
-    grid-column:2;grid-row:2;min-width:0;max-height:300px;overflow:auto;
-    padding-left:16px;border-left:1px solid var(--ln)
+  .box { height: 290px; min-height: 250px; }
+  .rules-split { grid-template-columns: 1fr; }
+  .rules-list { border-left: 0; padding-left: 0; border-top: 1px solid var(--ln); padding-top: 14px; }
+  #analysis-view {
+    grid-template-columns: 1fr;
+    padding: 14px 12px 28px;
+    gap: 12px;
   }
-  #monitor-view .card[aria-label="Price chart"]{grid-column:1/span 8;grid-row:2;min-height:430px}
-  #monitor-view .card[aria-label="Live monitor"]{grid-column:9/span 4;grid-row:2;min-height:430px}
+  .analysis-intro { flex-direction: column; align-items: flex-start; }
+  #analysis-status { margin-left: 0; width: 100%; }
+  #momentum-panel, #volatility-panel { grid-column: 1 / -1; }
 }
-@media(max-width:700px){
-  #monitor-view .card[aria-label="Rules and alerts"]{display:flex;grid-column:1/-1;grid-row:auto;min-height:unset}
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld{display:flex;width:100%;overflow:visible}
-  #monitor-view .card[aria-label="Rules and alerts"]>.grow{max-height:260px;overflow:auto;padding:0;border:0}
-}
-
-
-/* MODULUS responsive layout repair: document scrolling, unclipped chart, readable panels */
-:root{
-  --bg:#0b0f14;--p:#141b22;--p2:#1b2630;--ln:#273440;
-  --tx:#edf3f5;--mu:#91a0aa;--ac:#00a99d;--up:#42c99a;--dn:#ef786e;
-  color-scheme:dark;
-}
-html{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto}
-body{
-  display:block;width:100%;height:auto;min-height:100vh;min-height:100dvh;
-  margin:0;overflow-x:clip;overflow-y:auto;background:var(--bg);
-  font-variant-numeric:tabular-nums;
-}
-header{
-  position:relative;display:flex;align-items:center;justify-content:space-between;
-  gap:12px 20px;min-width:0;padding:14px clamp(16px,2.4vw,28px);
-  background:var(--p);border-top:2px solid var(--ac);flex-wrap:wrap;
-}
-.head-l{display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:wrap}
-.brand{flex:0 0 auto}
-.tick{align-items:center;flex-wrap:wrap}
-.tick b,.big,.metric b,.analysis-table,.analysis-grid{font-variant-numeric:tabular-nums}
-.strip{
-  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
-  padding:10px clamp(16px,2.4vw,28px);min-width:0;background:var(--p);
-}
-.strip>div{min-width:0}
-#app-tabs{
-  display:flex;gap:8px;padding:0 clamp(16px,2.4vw,28px);
-  background:var(--p);border-bottom:1px solid var(--ln);flex-wrap:wrap;
-}
-#app-tabs button{
-  min-height:42px;padding:10px 18px;border:0;border-bottom:2px solid transparent;
-  background:transparent;color:var(--mu);font:600 13px var(--ss);cursor:pointer
-}
-#app-tabs button[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
-main#monitor-view{
-  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);
-  grid-template-rows:auto auto;grid-auto-flow:row;align-content:start;align-items:stretch;
-  gap:16px;padding:20px clamp(16px,2.4vw,28px) 28px;
-  min-width:0;min-height:0;width:100%;overflow:visible;background:var(--bg)
-}
-#monitor-view[hidden],#analysis-view[hidden]{display:none!important}
-#monitor-view .card{
-  min-width:0;min-height:unset;height:auto;overflow:visible;
-  padding:18px;gap:14px;background:var(--p);border:1px solid var(--ln);
-  border-radius:9px;box-shadow:0 8px 24px #00000018
-}
-#monitor-view .card[aria-label="Price chart"]{
-  grid-column:1;grid-row:1;min-height:500px
-}
-#monitor-view .card[aria-label="Live monitor"]{
-  grid-column:2;grid-row:1;min-height:500px
-}
-#monitor-view .card[aria-label="Rules and alerts"]{
-  grid-column:1/-1;grid-row:2;min-height:300px
-}
-#monitor-view .card[aria-label="Rules and alerts"]>.bld{
-  width:100%;min-width:0;padding:16px;gap:12px;border:1px solid var(--ln);
-  border-radius:8px;background:var(--bg)
-}
-#monitor-view .card[aria-label="Rules and alerts"]>.grow{
-  min-width:0;min-height:100px;max-height:none;overflow:visible
-}
-#monitor-view #list{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px
-}
-#monitor-view .ri{
-  min-width:0;padding:12px;border:1px solid var(--ln);border-radius:7px;
-  background:var(--bg);overflow-wrap:anywhere
-}
-#monitor-view .box{
-  position:relative;display:block;width:100%;height:clamp(300px,38vw,470px);
-  min-width:0;min-height:300px;flex:1 1 auto;overflow:hidden;
-  background:var(--bg);border:1px solid var(--ln);border-radius:7px
-}
-#monitor-view .box svg{
-  position:absolute;inset:0;display:block;width:100%;height:100%;
-  max-width:100%;overflow:visible
-}
-#monitor-view .hd{align-items:center;min-width:0}
-#monitor-view .seg{max-width:100%;flex-wrap:wrap}
-#monitor-view .seg button{min-height:34px;white-space:nowrap}
-#monitor-view .row,#monitor-view .lg{min-width:0;max-width:100%}
-#monitor-view select,#monitor-view input{min-height:36px;font-size:13px}
-#monitor-view .btn{min-height:36px;padding:8px 13px}
-#monitor-view .btn.ghost{min-height:36px;padding:7px 11px}
-#monitor-view .big{font-size:clamp(34px,3vw,48px);font-variant-numeric:tabular-nums}
-#monitor-view .grow{min-width:0;overflow:visible}
-#analysis-view{
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-auto-rows:min-content;align-content:start;gap:16px;
-  width:100%;min-width:0;min-height:0;height:auto;overflow:visible;
-  padding:20px clamp(16px,2.4vw,28px) 32px;background:var(--bg)
-}
-#analysis-view .analysis-tools{
-  grid-column:1/-1;display:flex;align-items:flex-end;gap:12px 16px;
-  flex-wrap:wrap;margin:0;padding:16px;background:var(--p);
-  border:1px solid var(--ln);border-radius:9px
-}
-#analysis-view .analysis-panel{
-  grid-column:span 6;min-width:0;min-height:260px;margin:0;padding:18px;
-  display:flex;flex-direction:column;gap:12px;overflow:visible;
-  background:var(--p);border:1px solid var(--ln);border-radius:9px
-}
-#analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,
-#analysis-view #history-panel{grid-column:1/-1}
-#analysis-view #momentum-panel,#analysis-view #volatility-panel{grid-column:span 6}
-#analysis-view .analysis-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
-#analysis-view .metric{min-width:0;padding:12px;background:var(--bg);border:1px solid var(--ln)}
-#analysis-view .metric b{font-size:clamp(17px,1.6vw,23px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#analysis-view .analysis-chart{
-  position:relative;width:100%;height:clamp(190px,23vw,300px);
-  min-width:0;flex:0 0 auto;overflow:hidden
-}
-#analysis-view .analysis-chart svg{display:block;width:100%;height:100%;max-width:100%;overflow:visible}
-#analysis-view .analysis-table{width:100%;font-variant-numeric:tabular-nums}
-#analysis-view .analysis-table th,#analysis-view .analysis-table td{white-space:normal}
-#analysis-view #seasonality-heatmap,#analysis-view #mc-percentiles,
-#analysis-view #history-table,#analysis-view #seasonality-table{max-width:100%;overflow-x:auto}
-#analysis-view .seasonality-heatmap{min-width:0}
-#analysis-view .note{font-size:12px;line-height:1.5}
-button,input,select{font:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--ac);outline-offset:2px
-}
-input,select{min-height:38px;border-radius:6px}
-button{border-radius:6px}
-@media(max-width:980px){
-  main#monitor-view{grid-template-columns:minmax(0,1fr);gap:14px}
-  #monitor-view .card[aria-label="Price chart"],
-  #monitor-view .card[aria-label="Live monitor"],
-  #monitor-view .card[aria-label="Rules and alerts"]{
-    grid-column:1/-1;grid-row:auto;min-height:unset
-  }
-  #monitor-view .card[aria-label="Price chart"]{min-height:450px}
-  #monitor-view .card[aria-label="Live monitor"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-  #monitor-view .card[aria-label="Live monitor"]>.panel-heading,
-  #monitor-view .card[aria-label="Live monitor"]>h3,
-  #monitor-view .card[aria-label="Live monitor"]>#evl{grid-column:1/-1}
-  #analysis-view .analysis-panel,#analysis-view #momentum-panel,
-  #analysis-view #volatility-panel{grid-column:span 6}
-}
-@media(max-width:640px){
-  header{align-items:flex-start;padding:12px 14px}
-  .head-l{width:100%;gap:10px}
-  .tick{gap:7px}
-  .tick b{font-size:21px}
-  .src-note{margin-left:0}
-  .strip{align-items:flex-start;padding:10px 14px;gap:10px}
-  .strip>div{width:100%}
-  #app-tabs{position:static;padding:0 14px}
-  #app-tabs button{flex:1;min-width:0;padding:10px 8px}
-  main#monitor-view{padding:14px 12px 22px;gap:12px;grid-template-columns:minmax(0,1fr)}
-  #monitor-view .card{padding:14px;gap:12px}
-  #monitor-view .card[aria-label="Price chart"]{min-height:390px}
-  #monitor-view .box{height:300px;min-height:260px}
-  #monitor-view .card[aria-label="Live monitor"]{display:flex}
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld{padding:12px}
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld .row{width:100%}
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld input,
-  #monitor-view .card[aria-label="Rules and alerts"]>.bld select{max-width:100%;min-width:0}
-  #monitor-view .seg{flex-wrap:wrap}
-  #monitor-view .seg button{flex:1 0 auto}
-  #analysis-view{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 12px 24px}
-  #analysis-view .analysis-tools,#analysis-view .analysis-panel,
-  #analysis-view #seasonality-panel,#analysis-view #montecarlo-panel,
-  #analysis-view #momentum-panel,#analysis-view #volatility-panel,
-  #analysis-view #history-panel{grid-column:1/-1;padding:14px}
-  #analysis-view .analysis-tools label{min-width:min(100%,145px)}
-  #analysis-view .analysis-chart{height:220px}
-  #analysis-view .seasonality-visuals,#analysis-view .mc-results{grid-template-columns:minmax(0,1fr)}
-  #analysis-view .analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #analysis-view #mc-percentiles table{min-width:620px}
-}
-@media(max-width:360px){
-  #monitor-view .card,#analysis-view .analysis-panel{padding:11px}
-  #analysis-view .analysis-grid{grid-template-columns:minmax(0,1fr)}
-  .tick b{font-size:19px}
-}
-
-
-/* ---- Trader desk skin ---- */
-:root{--sf:'IBM Plex Mono',ui-monospace,Menlo,monospace;--ss:'IBM Plex Sans',system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0c0d;--p:#101415;--p2:#161b1d;--ln:#232a2d;--ac:#f2a93b;--up:#2ecc8f;--dn:#ff5d52}}
-:root[data-theme=dark]{--bg:#0a0c0d;--p:#101415;--p2:#161b1d;--ln:#232a2d;--ac:#f2a93b;--up:#2ecc8f;--dn:#ff5d52}
-.brand{letter-spacing:.24em;color:var(--ac)}.tick b{font-size:27px}
-.card{border-radius:3px;box-shadow:none;border-top:2px solid var(--ac)}
-.wlbar{display:flex;gap:1px;background:var(--ln);border-bottom:1px solid var(--ln);overflow-x:auto}
-.wl{flex:1 0 112px;display:flex;flex-direction:column;gap:2px;padding:8px 12px;background:var(--p);border:0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
-.wl span{color:var(--mu);font-size:10.5px;letter-spacing:.07em;white-space:nowrap}.wl b{font:600 15px var(--sf)}.wl em{font-style:normal;font-size:11px}
-.wl.on{background:var(--p2);box-shadow:inset 0 -2px var(--ac)}.wl.sp{cursor:default;flex-basis:130px}
-.lvt{width:100%;border-collapse:collapse;font-size:12px}.lvt td{padding:4px 0;border-bottom:1px solid var(--ln)}
-.lvt td:nth-child(2){text-align:right;font-family:var(--sf)}.lvt td:nth-child(3){text-align:right;padding-left:8px;font-size:11px}
-
-/* ---- Desk layout v2: authoritative layout, declutter ---- */
-header{align-items:center;padding:10px 20px;background:var(--p)}
-.head-l{align-items:center;gap:24px}.tick{align-items:baseline;gap:12px}.tick #inst{order:-1;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.strip{padding:6px 20px;background:var(--bg)}.strip .sel2{order:-1}.strip #perf{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-#app-tabs{padding:0 20px}.panel-index,.panel-subtitle{display:none}
-.card{border-top:1px solid var(--ln)}
-#monitor-view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:12px;padding:12px 16px 24px;overflow:auto}
-#monitor-view .card{min-height:0;overflow:visible;padding:14px 16px;gap:10px;border-radius:4px}
-#monitor-view #chart-card{grid-column:1/span 8;grid-row:1;min-height:440px}
-#monitor-view #snap{grid-column:9/span 4;grid-row:1}
-#monitor-view #rules{grid-column:1/span 8;grid-row:2}
-#monitor-view #alerts{grid-column:9/span 4;grid-row:2}
-#monitor-view .box{flex:1;min-height:340px}
-#monitor-view .grow{min-height:0;max-height:320px;overflow:auto}
-#monitor-view h3{margin:6px 0 0;font:600 11px var(--ss);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
-#monitor-view .big{font-size:46px}
-.rules-split{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1fr);gap:22px}
-.rules-list{border-left:1px solid var(--ln);padding-left:22px;min-width:0}
-@media(max-width:1100px){
- #monitor-view #chart-card{grid-column:1/-1;grid-row:1}#monitor-view #snap{grid-column:1/span 6;grid-row:2}
- #monitor-view #alerts{grid-column:7/span 6;grid-row:2}#monitor-view #rules{grid-column:1/-1;grid-row:3}}
-@media(max-width:760px){
- #monitor-view #chart-card,#monitor-view #snap,#monitor-view #alerts,#monitor-view #rules{grid-column:1/-1;grid-row:auto}
- #monitor-view{overflow:visible}.rules-split{grid-template-columns:1fr}.rules-list{border-left:0;padding-left:0}#monitor-view .big{font-size:38px}}
-</style></head><body>
+</style>
+</head>
+<body>
 <header>
   <div class="head-l">
-    <div class="brand">MODULUS</div>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L20 11.5C20 16.5 16.4 21 12 21C7.6 21 4 16.5 4 11.5L12 2Z" fill="url(#pg)" stroke="#00c9c2" stroke-width="1.2"/>
+        <circle cx="12" cy="13.5" r="3.4" fill="#070c0d" fill-opacity="0.72" stroke="#00d2a0" stroke-width="1.1"/>
+        <defs>
+          <linearGradient id="pg" x1="4" y1="2" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00d2a0"/>
+            <stop offset="1" stop-color="#007f7b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>MODULUS</span>
+    </div>
     <div class="tick"><span id="inst"></span><b id="px">—</b><span id="chg"></span></div>
   </div>
-  <span class="note src-note"><span id="clk"></span> · Yahoo Finance, delayed</span>
+  <div class="head-r">
+    <span class="note src-note"><span id="clk"></span> · Yahoo Finance, delayed</span>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
 </header>
+
 <div class="strip">
   <div id="perf"></div>
   <div class="sel2">
@@ -828,10 +1177,15 @@ header{align-items:center;padding:10px 20px;background:var(--p)}
       <button class="btn ghost" id="csg">Load</button>
     </span>
   </div>
-
 </div>
+
 <div class="wlbar" id="wl" aria-label="Energy watchlist"></div>
-<nav id="app-tabs" role="tablist" aria-label="Dashboard pages"><button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button><button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button></nav>
+
+<nav id="app-tabs" role="tablist" aria-label="Dashboard pages">
+  <button id="tab-monitor" role="tab" aria-controls="monitor-view" aria-selected="true" aria-pressed="true">Monitor</button>
+  <button id="tab-analysis" role="tab" aria-controls="analysis-view" aria-selected="false" aria-pressed="false">Analysis</button>
+</nav>
+
 <main id="monitor-view">
   <section class="card chart-pane" id="chart-card" aria-label="Price chart">
     <div class="hd">
@@ -849,8 +1203,8 @@ header{align-items:center;padding:10px 20px;background:var(--p)}
     <div class="row">
       <span class="lg" id="rd"></span>
       <span class="lg" id="lgd" style="margin-left:auto">
-        <span style="color:var(--ac)">━ 20-day</span>
-        <span style="color:#6ea8d6">━ 50-day</span>
+        <span style="color:var(--ac-hi)">━ 20-day</span>
+        <span style="color:var(--ma50)">━ 50-day</span>
         <span style="color:var(--dn)">┅ rule level</span>
       </span>
     </div>
@@ -862,78 +1216,182 @@ header{align-items:center;padding:10px 20px;background:var(--p)}
     <div><div class="big" id="bp">—</div><p class="note" id="bs" style="margin-top:6px"></p></div>
     <h3>Key levels</h3><div id="lv"></div>
   </section>
+
   <section class="card" id="rules" aria-label="Rules and alerts">
     <div class="panel-heading"><div><span class="panel-kicker">AUTOMATION</span><h2>Rules &amp; alerts</h2><p class="panel-subtitle">Build conditions, activate monitoring and review triggered events.</p></div><span class="panel-index">01</span></div>
-    <div class="rules-split"><div class="bld"><h3>New rule</h3>
-      <div class="seg" id="k">
-        <button data-k="lvl" aria-pressed="true">Price</button>
-        <button data-k="mom" aria-pressed="false">Momentum</button>
-        <button data-k="ta" aria-pressed="false">Technical</button>
+    <div class="rules-split">
+      <div class="bld">
+        <h3>New rule</h3>
+        <div class="seg" id="k">
+          <button data-k="lvl" aria-pressed="true">Price</button>
+          <button data-k="mom" aria-pressed="false">Momentum</button>
+          <button data-k="ta" aria-pressed="false">Technical</button>
+        </div>
+        <div class="row" id="ff"></div>
+        <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
+        <ol id="dr"></ol>
+        <div class="row">
+          <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
+          <button class="btn" id="save">Save rule</button>
+        </div>
+        <p id="msg" role="status"></p>
       </div>
-      <div class="row" id="ff"></div>
-      <button class="btn ghost" id="addc" style="align-self:flex-start">Add condition</button>
-      <ol id="dr"></ol>
-      <div class="row">
-        <input class="f" id="rn" placeholder="Rule name" aria-label="Rule name" style="flex:1;min-width:110px">
-        <button class="btn" id="save">Save rule</button>
+      <div class="rules-list">
+        <h3>Your rules</h3>
+        <div class="grow" id="list"></div>
       </div>
-      <p id="msg" role="status"></p>
     </div>
-    <div class="rules-list"><h3>Your rules</h3><div class="grow" id="list"></div></div></div>
   </section>
 
   <section class="card" id="alerts" aria-label="Alert center">
     <div class="panel-heading"><div><span class="panel-kicker">MONITORING</span><h2>Alert center</h2></div></div>
     <p class="note" id="act"></p>
     <div><p class="note" id="cd"></p><div class="bar"><i id="cdb"></i></div></div>
-    <div class="row"><select id="poll" aria-label="Check interval"><option value="30">Every 30 s</option><option value="60">Every 1 min</option><option value="120">Every 2 min</option><option value="300">Every 5 min</option></select><button class="btn ghost" id="ref">Refresh now</button></div>
-    <div class="row"><button class="btn ghost" id="nt">Enable notifications</button><label class="lg"><input type="checkbox" id="snd"> Sound</label></div>
+    <div class="row">
+      <select id="poll" aria-label="Check interval">
+        <option value="30">Every 30 s</option>
+        <option value="60">Every 1 min</option>
+        <option value="120">Every 2 min</option>
+        <option value="300">Every 5 min</option>
+      </select>
+      <button class="btn ghost" id="ref">Refresh now</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="nt">Enable notifications</button>
+      <label class="lg"><input type="checkbox" id="snd"> Sound</label>
+    </div>
     <h3>Triggered alerts <button class="x" id="clr">Clear all</button></h3>
     <div class="grow" id="evl"></div>
   </section>
 </main>
-<section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
-<div class="analysis-intro"><div><span class="eyebrow">MODULUS / RESEARCH</span><h1>Analysis workspace</h1><p>Explore historical behaviour, scenario ranges and market risk using the same selected benchmark.</p></div><span class="analysis-period-note">One shared lookback for all historical panels</span></div>
-<div class="analysis-tools">
-<label>Lookback period<select id="analysis-period">
-<option value="1mo">1 month</option><option value="3mo">3 months</option><option value="6mo">6 months</option><option value="1y" selected>1 year (default)</option><option value="2y">2 years</option><option value="5y">5 years</option><option value="custom">Custom dates</option>
-</select></label>
-<label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
-<label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
-<button class="btn" id="analysis-load">Apply period</button>
-<span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
-</div>
 
-<section id="seasonality-panel" class="analysis-panel">
-<div class="hd"><h2>Seasonality analysis</h2><span class="note">Average calendar-month return across selected history</span></div>
-<div class="analysis-grid" id="seasonality-metrics"></div>
-<div class="seasonality-visuals"><div class="seasonality-chart-wrap"><div class="visual-label">AVERAGE RETURN BY CALENDAR MONTH</div><div class="analysis-chart" id="seasonality-chart"></div></div><div class="seasonality-heatmap-wrap"><div class="visual-label">MONTHLY RETURN HEATMAP</div><div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div></div></div>
-<div id="seasonality-table"></div>
-<p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
+<section id="analysis-view" class="analytics-dashboard" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+  <div class="analysis-intro">
+    <div>
+      <span class="eyebrow">MODULUS / RESEARCH</span>
+      <h1>Analysis workspace</h1>
+      <p>Explore historical behaviour, scenario ranges and market risk using the same selected benchmark.</p>
+    </div>
+    <span class="analysis-period-note">One shared lookback for all historical panels</span>
+  </div>
+  <div class="analysis-tools">
+    <label>Lookback period
+      <select id="analysis-period">
+        <option value="1mo">1 month</option>
+        <option value="3mo">3 months</option>
+        <option value="6mo">6 months</option>
+        <option value="1y" selected>1 year (default)</option>
+        <option value="2y">2 years</option>
+        <option value="5y">5 years</option>
+        <option value="custom">Custom dates</option>
+      </select>
+    </label>
+    <label id="analysis-from-wrap" hidden>From<input id="analysis-from" type="date"></label>
+    <label id="analysis-to-wrap" hidden>To<input id="analysis-to" type="date"></label>
+    <button class="btn" id="analysis-load">Apply period</button>
+    <span class="note" id="analysis-status" role="status">Daily history · Yahoo Finance</span>
+  </div>
+
+  <section id="seasonality-panel" class="analysis-panel">
+    <div class="hd">
+      <div><span class="panel-kicker">CALENDAR PATTERNS</span><h2>Seasonality analysis</h2></div>
+      <span class="note">Average calendar-month return across selected history</span>
+    </div>
+    <div class="analysis-grid" id="seasonality-metrics"></div>
+    <div class="seasonality-visuals">
+      <div class="seasonality-chart-wrap">
+        <div class="visual-label">AVERAGE RETURN BY CALENDAR MONTH</div>
+        <div class="analysis-chart" id="seasonality-chart"></div>
+      </div>
+      <div class="seasonality-heatmap-wrap">
+        <div class="visual-label">MONTHLY RETURN HEATMAP</div>
+        <div class="seasonality-heatmap" id="seasonality-heatmap" aria-label="Monthly return heatmap"></div>
+      </div>
+    </div>
+    <div id="seasonality-table"></div>
+    <p class="note">Monthly returns are calculated from the last available daily close of each calendar month to the previous calendar month's close. A short lookback may contain only one observation per month; use multiple years for a more meaningful seasonal sample.</p>
+  </section>
+
+  <section id="montecarlo-panel" class="analysis-panel">
+    <div class="hd">
+      <div><span class="panel-kicker">SCENARIO MODELING</span><h2>Monte Carlo scenarios</h2></div>
+      <span class="note">Historical daily-return bootstrap</span>
+    </div>
+    <div class="row" style="margin:4px 0">
+      <label class="lg">Forecast end date <input class="f" id="mc-date" type="date"></label>
+      <span class="note" id="mc-days">≈ 90 trading days</span>
+      <label class="lg">Simulations
+        <select id="mc-count">
+          <option>250</option>
+          <option selected>1000</option>
+          <option>2500</option>
+          <option>5000</option>
+        </select>
+      </label>
+      <button class="btn" id="mc-run">Run simulation</button>
+    </div>
+    <div class="analysis-grid" id="mc-metrics"></div>
+    <div class="mc-results">
+      <div class="mc-chart-wrap">
+        <div class="visual-label">MEDIAN SIMULATED PATH</div>
+        <div class="analysis-chart" id="mc-chart"></div>
+      </div>
+      <div class="mc-percentile-wrap">
+        <div class="visual-label">TERMINAL OUTCOME DISTRIBUTION</div>
+        <div id="mc-percentiles"></div>
+      </div>
+    </div>
+    <p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
+  </section>
+
+  <section id="momentum-panel" class="analysis-panel">
+    <div class="hd"><div><span class="panel-kicker">TREND &amp; PERFORMANCE</span><h2>Momentum lookbacks</h2></div></div>
+    <div class="analysis-grid" id="momentum-metrics"></div>
+    <div id="momentum-table"></div>
+  </section>
+
+  <section id="volatility-panel" class="analysis-panel">
+    <div class="hd"><div><span class="panel-kicker">RISK PROFILE</span><h2>Historical volatility</h2></div></div>
+    <div class="analysis-grid" id="volatility-metrics"></div>
+    <div class="analysis-chart" id="volatility-chart"></div>
+    <div id="volatility-table"></div>
+    <p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
+  </section>
+
+  <section id="history-panel" class="analysis-panel">
+    <div class="hd"><div><span class="panel-kicker">PRICE DISTRIBUTION</span><h2>Historical price statistics</h2></div></div>
+    <div class="analysis-grid" id="history-metrics"></div>
+    <div id="history-table"></div>
+  </section>
 </section>
-<section id="montecarlo-panel" class="analysis-panel">
-<div class="hd"><h2>Monte Carlo scenarios</h2><span class="note">Historical daily-return bootstrap</span></div>
-<div class="row" style="margin:12px 0">
-<label class="lg">Forecast end date <input class="f" id="mc-date" type="date"></label><span class="note" id="mc-days">≈ 90 trading days</span>
-<label class="lg">Simulations <select id="mc-count"><option>250</option><option selected>1000</option><option>2500</option><option>5000</option></select></label>
-<button class="btn" id="mc-run">Run simulation</button>
-</div>
-<div class="analysis-grid" id="mc-metrics"></div>
-<div class="mc-results"><div class="mc-chart-wrap"><div class="visual-label">MEDIAN SIMULATED PATH</div><div class="analysis-chart" id="mc-chart"></div></div><div class="mc-percentile-wrap"><div class="visual-label">TERMINAL OUTCOME DISTRIBUTION</div><div id="mc-percentiles"></div></div></div>
-<p class="note">Each path resamples one-day percentage returns from the selected historical period, with replacement. Percentiles describe simulated outcomes, not confidence guarantees or price targets. This simple model does not capture changing volatility, jumps, market regimes or transaction costs.</p>
-</section>
-<section id="momentum-panel" class="analysis-panel"><div class="hd"><div><span class="panel-kicker">TREND &amp; PERFORMANCE</span><h2>Momentum lookbacks</h2><p class="panel-subtitle">Returns, RSI and distance from key moving averages.</p></div></div><div class="analysis-grid" id="momentum-metrics"></div><div id="momentum-table"></div></section>
-<section id="volatility-panel" class="analysis-panel">
-<div class="hd"><div><span class="panel-kicker">RISK PROFILE</span><h2>Historical volatility</h2><p class="panel-subtitle">Annualised realised volatility from daily log returns.</p></div></div>
-<div class="analysis-grid" id="volatility-metrics"></div>
-<div class="analysis-chart" id="volatility-chart"></div>
-<div id="volatility-table"></div>
-<p class="note">Rolling sample standard deviation of daily log returns, annualised by √252. This is backward-looking realised volatility, not an implied-volatility measure or a forecast.</p>
-</section>
-<section id="history-panel" class="analysis-panel">
-<div class="hd"><div><span class="panel-kicker">PRICE DISTRIBUTION</span><h2>Historical price statistics</h2><p class="panel-subtitle">Descriptive range and central-tendency statistics for the selected period.</p></div></div>
-<div class="analysis-grid" id="history-metrics"></div>
-<div id="history-table"></div>
-</section>
-</section><div class="toast" id="toast" hidden role="status"></div>
-<script src="engine.js"></script><script src="app.js"></script><script src="analytics.js"></script></body></html>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(() => {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const effective = () => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  };
+  const sync = () => {
+    const mode = effective();
+    btn.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+    btn.setAttribute('aria-pressed', String(mode === 'light'));
+  };
+  btn.addEventListener('click', () => {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('modulus-theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="analytics.js"></script>
+</body>
+</html>
