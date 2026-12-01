@@ -112,7 +112,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title='MODULUS'});
 /* ---------- trader desk: session clock, watchlist, key levels ---------- */
 function clk(){const n=new Date(),et=new Date(n.toLocaleString('en-US',{timeZone:'America/New_York'})),w=et.getDay(),h=et.getHours()+et.getMinutes()/60,closed=w==6||(w==5&&h>=17)||(w==0&&h<18)||(h>=17&&h<18);
- $('#clk').innerHTML=`<span class="${closed?'dn':'up'}">● CME energy ${closed?'closed / break':'open'}</span> · ${n.toISOString().slice(11,19)} UTC · ${n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} local`}
+ $('#clk').innerHTML=`<span class="${closed?'dn':'up'}">● market ${closed?'closed / break':'open'}</span> · ${n.toISOString().slice(11,19)} UTC · ${n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} local`}
 setInterval(clk,1000);clk();
 const WATCH=['BZ=F','CL=F','NG=F','HO=F','RB=F','TTF=F'];let WQ={};
 async function wl(){try{const r=await fetch('/.netlify/functions/yahoo?symbols='+WATCH.join(',')),j=await r.json();WQ={};j.quotes.forEach(q=>WQ[q.sym]=q);drawWl()}catch(e){}}
